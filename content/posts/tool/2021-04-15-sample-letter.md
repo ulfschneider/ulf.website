@@ -1,28 +1,25 @@
 ---
-title: Sample letter
 draft: true
-tags: tool
 ---
 
-@sender
-:Lucy Letter
-:27 Writing Avenue
-:Garden Town, 12345
+@from
+: Lucy Letter
+: 27 Writing Avenue
+: Garden Town, 12345
 
-@receiver
-:Ernie English
-:78 Reading Lane
-:Read City, 34567
+@to
+: Ernie English
+: 78 Reading Lane
+: Read City, 34567
 
 @date
-:April 15, 2021
+: April 15, 2021
 
 # A letter
 
 Dear Mr. English,
 
 The first paragraph of a typical business letter is used to state the main point of the letter. Begin with a friendly opening, then quickly transition into the purpose of your letter. Use a couple of sentences to explain the purpose, but do not go in to detail until the next paragraph.
-
 
 Beginning with the second paragraph, state the supporting details to justify your purpose. A few short paragraphs within the body of the letter should be enough to support your reasoning.
 
