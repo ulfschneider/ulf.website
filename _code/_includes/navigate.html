@@ -1,7 +1,8 @@
 <nav
   data-pagefind-ignore
-  class="fixed z-50 top-0 left-0 right-0 p-base md:px-xl lg:px-2xl bg-canvas flex flex-row gap-md"
+  class="fixed z-50 top-0 left-0 right-0 p-base md:px-xl lg:px-2xl bg-canvas"
 >
+  <div class="max-w-screen-xl mx-auto w-full flex flex-row gap-md">
   <button id="navigate">
     <span>Navigate</span>{% include "key.html" key: site.nav.navigate
     actionSelector: "#navigate" %}
@@ -15,6 +16,7 @@
       <span>Back to Top</span>{% include "key.html" key: site.nav.top %}
     </span>
   </a>
+  </div>
 </nav>
 <dialog
   data-pagefind-ignore
