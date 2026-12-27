@@ -1,20 +1,22 @@
 @layer base {
   :root {
-    font-size: 17px;
-    --outdent-indent-space: 2rem;
+    /* percentages respect the reader's browser font size (17px at default) */
+    font-size: 106.25%;
+    --outdent-indent-space: 2.25rem; /* the one indentation used everywhere */
     --list-space: 0.5lh;
     --scrollbar-width: 16px;
+    scrollbar-color: theme("colors.write") transparent;
   }
 
   @media (min-width: theme("screens.md")) {
     :root {
-      font-size: 18px;
+      font-size: 112.5%; /* 18px */
     }
   }
 
   @media (min-width: theme("screens.xl")) {
     :root {
-      font-size: 19px;
+      font-size: 118.75%; /* 19px */
     }
   }
 
@@ -26,12 +28,7 @@
     text-underline-offset: 0.15em;
   }
 
-  /* scrollbar */
-  :root {
-    scrollbar-color: theme("colors.write") transparent;
-  }
-
-  /* only for browsers without scrollbar-color */
+  /* scrollbar: only for browsers without scrollbar-color */
   @supports not (scrollbar-color: auto) {
     *::-webkit-scrollbar {
       width: var(--scrollbar-width);
@@ -57,9 +54,15 @@
     @apply bg-select-canvas text-select-write;
   }
 
-  /* view transitions */
-  @view-transition {
-    navigation: auto; /* required to enable cross-document view transitions */
+  /* motion and view transitions */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+      navigation: auto; /* required to enable cross-document view transitions */
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   .appear {
@@ -88,7 +91,6 @@
   }
 
   html {
-    scroll-behavior: smooth;
     /*https://kilianvalkhof.com/2022/css-html/your-css-reset-needs-text-size-adjust-probably/*/
     -moz-text-size-adjust: none;
     -webkit-text-size-adjust: none;
@@ -97,12 +99,14 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* links */
   a:hover {
     @apply text-primary underline;
   }
 
-  a[href*="//"]:not([href*="ulfschneider.io"])::after {
+  a:is([href^="http"], [href^="//"]):not([href*="ulfschneider.io"])::after {
     content: "↗";
+    content: "↗" / ""; /* not read aloud; line above is the fallback */
     @apply font-normal font-mono;
   }
 
@@ -204,30 +208,33 @@
     @apply m-0 p-0 ps-[var(--outdent-indent-space)];
 
     &::before {
-      @apply outdent inline-block whitespace-nowrap tabular-nums !pe-[0.5em] not-italic ps-0;
-      float: left; /* lets the space before a <p> collapse */
+      @apply inline-block whitespace-nowrap tabular-nums not-italic;
+      float: inline-start; /* lets the space before a <p> collapse */
+      min-width: var(--outdent-indent-space); /* grows for long numbers */
+      margin-inline-start: calc(-1 * var(--outdent-indent-space));
+      padding-inline-end: 0.5em;
     }
   }
 
   ul > li::before {
     content: "●"; /*•●*/
+    content: "●" / "";
+  }
+
+  ol {
+    counter-reset: ol-counter; /* every list starts its own count */
   }
 
   ol > li {
     counter-increment: ol-counter;
   }
 
-  li > ol {
-    counter-reset: ol-counter;
-  }
-
   ol > li::before {
-    content: counters(ol-counter, ".", decimal) ". ";
-    @apply text-sm;
+    content: counters(ol-counter, ".", decimal) ".";
   }
 
   ol > li > ol > li::before {
-    content: counters(ol-counter, ".", decimal) " ";
+    content: counters(ol-counter, ".", decimal);
   }
 
   li > p:first-child {
@@ -243,8 +250,7 @@
     }
 
     > li::before {
-      content: "";
-      @apply hidden;
+      content: none;
     }
   }
 
@@ -258,6 +264,7 @@
   }
 
   dd {
+    margin-inline-start: 0;
     padding-inline-start: var(--outdent-indent-space);
   }
 
@@ -305,6 +312,7 @@
   }
 
   blockquote {
+    margin-inline: 0;
     padding-inline-start: calc(
       var(--outdent-indent-space) - theme("borderWidth.2")
     );
@@ -318,7 +326,7 @@
 
   /* figure */
   figure {
-    @apply my-lg;
+    @apply mx-0 my-lg;
 
     figcaption {
       @apply sm:text-pretty meta;
@@ -362,12 +370,12 @@
     @apply font-bold not-italic;
   }
 
-  kbd {
-    @apply meta text-smaller border border-current shadow-sm rounded-sm leading-none px-[0.2em] font-normal font-mono;
-  }
-
   .text-smaller {
     font-size: 0.875em;
+  }
+
+  kbd {
+    @apply meta text-smaller border border-current shadow-sm rounded-sm leading-none px-[0.2em] font-normal font-mono;
   }
 
   mark,
@@ -398,6 +406,7 @@
     mark,
     .mark {
       border-radius: 0;
+      background-image: none; /* removes the light-mode gradient */
       @apply bg-mark-canvas text-mark-write;
     }
   }
@@ -429,7 +438,7 @@
   blockquote :is(ol, ul),
   blockquote :is(dt, dd),
   blockquote dd > :is(p, pre, blockquote, table, figure, dl, ol, ul),
-  blockquote li:nth-child(n),
+  blockquote li:nth-child(n), /* :nth-child(n) only raises specificity */
   blockquote li > :is(p, pre, blockquote, table, figure, dl, ol, ul) {
     margin-block: 0;
   }
@@ -450,6 +459,7 @@
 
   hr::before {
     content: "* * *";
+    content: "* * *" / "";
     @apply block my-xl text-center;
   }
 
@@ -488,22 +498,19 @@
     }
   }
 
+  /* code */
   pre {
     @apply overflow-x-auto flow-y;
+    font-size: 0.9em;
   }
 
   pre,
   pre > code {
     @apply whitespace-pre-wrap break-long-words font-mono leading-normal font-normal;
     word-spacing: normal;
-    word-wrap: normal;
     tab-size: 4;
     -webkit-hyphens: none;
     hyphens: none;
-  }
-
-  pre {
-    font-size: 0.9em;
   }
 
   pre > code {
