@@ -82,23 +82,23 @@
     margin-block-start: var(--list-space);
   }
 
-  /* :where() keeps p + p spacing intact */
-  dd > :where(p, pre, blockquote, table, figure, dl, ol, ul) {
+  dd > :is(p, pre, blockquote, table, figure, dl, ol, ul) {
     margin-block: var(--list-space);
   }
 
-  dd > :first-child {
+  /* Not for other blocks: they may follow plain text, which selectors cannot see */
+  dd > :is(p, figure):first-child {
     margin-block-start: 0;
   }
 
-  dd > :last-child {
+  dd > :is(p, figure):last-child {
     margin-block-end: 0;
   }
 
   /* dl.row: terms and descriptions side by side */
   dl.row {
     display: grid;
-    grid-template-columns: fit-content(40%) 1fr;
+    grid-template-columns: fit-content(40%) minmax(0, 1fr); /* lets wide content scroll */
     column-gap: 1em;
     row-gap: var(--list-space);
 
@@ -124,11 +124,17 @@
     margin-block: var(--list-space);
   }
 
-  blockquote :is(ol, ul),
+  /* lists in quotes are compact */
+  blockquote :is(ol, ul, dl),
   blockquote :is(dt, dd),
   blockquote dd > :is(p, pre, blockquote, table, figure, dl, ol, ul),
   blockquote li:nth-child(n), /* :nth-child(n) only raises specificity */
   blockquote li > :is(p, pre, blockquote, table, figure, dl, ol, ul) {
     margin-block: 0;
+  }
+
+  /* but paragraphs of one entry stay recognizable */
+  blockquote :is(li, dd) > p + p {
+    margin-block-start: var(--list-space);
   }
 }
