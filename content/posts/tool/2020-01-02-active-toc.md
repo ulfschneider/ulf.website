@@ -50,7 +50,7 @@ abstract: Highlight the entries of your table of contents while scrolling
 </style>
 
 <div class="return text-sm">
-Return to <a href="/blog/tools/" class="mrb-2">tools</a>
+Return to <a href="/blog/tool/" class="mrb-2">tools</a>
 </div>
 <div class="table-of-contents text-sm">
 <a href="#one-morning">One morning</a>
