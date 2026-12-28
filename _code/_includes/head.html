@@ -9,8 +9,8 @@
 <title>{{site.title}}</title>
 {%- endif -%}
 <script>
-  /* import the site data */
-  window.site = {{ site | jsonify }}
+  /* import the site data, only what scripts need, because everything here is public */
+  window.site = { nav: {{ site.nav | jsonify }} }
 
   const html = document.querySelector("html")
   html.classList.remove("no-js")

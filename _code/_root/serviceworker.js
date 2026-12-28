@@ -1,9 +1,14 @@
 //this will be processed during the build
 let site = {}
 
-const IGNORE_CACHE_PATTERN = site.cache?.ignoreCacheRegex || ""
+const CACHE_VERSION = site.buildTimestamp || ""
 
 const CACHE_NAME = site.cache?.name || ""
+
+//a string in the site data, because regular expressions do not survive the build
+const IGNORE_CACHE_PATTERN = site.cache?.ignoreCacheRegex
+  ? new RegExp(site.cache.ignoreCacheRegex)
+  : undefined
 
 const OFFLINE_URL = site.cache?.offlineUrl || "/offline/"
 
@@ -13,16 +18,21 @@ const CACHE_FIRST_URLS = site.cache?.cacheFirstUrls || []
 
 const PRE_CACHE_URLS = site.cache?.preCacheUrls || []
 
-const CACHE_VERSION = site.buildTimestamp || ""
+//The search index entry has a fixed name, but points to files that change with every deploy
+const NETWORK_FIRST_URLS = [/^\/pagefind\/pagefind-entry\.json/]
+
+//The dev server keeps the build timestamp while files are changing
+const IS_DEVELOPMENT = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(
+  location.hostname
+)
+
+//Use a cached copy, when there is one, if the network takes longer than this
+const NETWORK_TIMEOUT_MILLIS = 3000
+
+const REVALIDATE_AFTER_MINUTES = 5
 
 function makeCacheName(cacheType) {
-  let name = ""
-  if (CACHE_NAME) {
-    name = CACHE_NAME + "-"
-  }
-  name += cacheType
-  name += CACHE_VERSION
-  return name
+  return `${CACHE_NAME ? CACHE_NAME + "-" : ""}${cacheType}${CACHE_VERSION}`
 }
 
 const SCRIPT_CACHE_NAME = makeCacheName("script")
@@ -32,552 +42,335 @@ const IMAGE_CACHE_NAME = makeCacheName("image")
 const FONT_CACHE_NAME = makeCacheName("font")
 const JSON_CACHE_NAME = makeCacheName("json")
 
-const CACHE_NAMES = [
-  SCRIPT_CACHE_NAME,
-  HTML_CACHE_NAME,
-  CSS_CACHE_NAME,
-  IMAGE_CACHE_NAME,
-  FONT_CACHE_NAME,
-  JSON_CACHE_NAME
-]
-
-const CACHE_FIRST_FOR_EXPIRED = false
-const NO_REVALIDATE_WITHIN_MINUTES = 5
-
 //maxAgeMinutes < 0: do not use the cache
 //maxAgeMinutes = 0: cache forever
 //maxAgeMinutes > 0: cache for the amount of minutes
-
+//networkFirst: use the cache only if the network fails or is too slow
+//revalidate: respond from the cache and refresh the entry in the background
 const CACHE_SETTINGS = {
   [SCRIPT_CACHE_NAME]: {
-    cacheName: SCRIPT_CACHE_NAME,
     maxAgeMinutes: 60 * 24 * 30, //expire scripts after 30 days
-    serveCacheFirst: true, //true is default
     revalidate: true
   },
   [FONT_CACHE_NAME]: {
-    cacheName: FONT_CACHE_NAME,
-    maxAgeMinutes: 60 * 24 * 300, //expire fonts after 300 days
-    serveCacheFirst: true, //true is default
-    revalidate: false
+    maxAgeMinutes: 60 * 24 * 300 //expire fonts after 300 days
   },
   [HTML_CACHE_NAME]: {
-    cacheName: HTML_CACHE_NAME,
-    maxAgeMinutes: 60 * 24 * 30 //expire html entries after 30 days
-    //serveCacheFirst: no matter what is configured, it will always be treated as false! HTML must be network first, except for CACHE_FIRST_URLS
+    maxAgeMinutes: 60 * 24 * 30, //expire html entries after 30 days
+    networkFirst: true
   },
   [CSS_CACHE_NAME]: {
-    cacheName: CSS_CACHE_NAME,
     maxAgeMinutes: 60 * 24, //expire css after one day
-    // Serve CSS from the network first so rebuilt styles are picked up
-    // immediately after a deploy. Falling back to cache only when the
-    // network is unavailable avoids serving stale or missing styles.
-    serveCacheFirst: false,
-    revalidate: true
+    networkFirst: true //except for the site styles, see isVersioned
   },
   [JSON_CACHE_NAME]: {
-    cacheName: JSON_CACHE_NAME,
-    maxAgeMinutes: 60 * 24, //expire json after one day
-    serveCacheFirst: true, //true is default
-    revalidate: false
+    maxAgeMinutes: 60 * 24 //expire json after one day
   },
   [IMAGE_CACHE_NAME]: {
-    cacheName: IMAGE_CACHE_NAME,
     maxAgeMinutes: 60 * 24 * 10, //expire images after 10 days
-    maxItems: 100, //cache this amount of images, not more
-    serveCacheFirst: true, //true is default
-    revalidate: false
+    maxItems: 100 //cache this amount of images, not more
   }
 }
 
-//// helpers
+//// events
 
-function isNetworkFirst(request) {
-  // If this is a URL we explicitly want cache-first (e.g. navigation menu, offline page)
-  if (isCacheFirstUrl(request) || isPreCacheUrl(request)) {
-    log(`Treating as cache-first: ${request.url}`)
-    return false
-  }
-
-  if (isHtmlRequest(request)) {
-    return true
-  }
-
-  const cacheName = getCacheNameForRequest(request)
-  let cacheSettings = CACHE_SETTINGS[cacheName]
-  if (cacheSettings?.serveCacheFirst === false) {
-    return true
-  }
-
-  if (cacheSettings?.serveNetworkFirst) {
-    return true
-  }
-
-  return false
-}
-
-function isHtmlRequest(request) {
-  let url = makeURL(request.url)
-
-  return (
-    request.mode == "navigate" ||
-    request.destination == "document" ||
-    url.pathname.endsWith("/") // heuristic
-  )
-}
-
-//service worker install event
 addEventListener("install", (event) => {
   event.waitUntil(preCache())
   skipWaiting()
 })
 
-//service worker activate event
 addEventListener("activate", (event) => {
-  event.waitUntil(Promise.all([clearOldCaches(), clients.claim()]))
+  event.waitUntil(
+    Promise.all([
+      clearOldCaches(),
+      //request pages while the service worker is still starting
+      registration.navigationPreload?.enable(),
+      clients.claim()
+    ])
+  )
 })
 
 addEventListener("message", (event) => {
-  var data = event.data
-  if (data.command == "trimCache") {
-    //the trimCache command must be sent from the onload event of
-    //the page where the service worker is registered
-    //https://medium.com/@brandonrozek/limiting-the-cache-in-service-workers-revisited-f0245713e67e
-    for (let cacheName of CACHE_NAMES) {
-      if (CACHE_SETTINGS[cacheName]) {
-        const maxItems = CACHE_SETTINGS[cacheName].maxItems
-        if (maxItems) {
-          log(`Trimming ${cacheName} to a max limit of ${maxItems} items`)
-          trimCache({ cacheName: cacheName, maxItems: maxItems })
-        }
-      }
-    }
+  //the trimCache command is sent by the page where the service worker is registered
+  //https://medium.com/@brandonrozek/limiting-the-cache-in-service-workers-revisited-f0245713e67e
+  if (event.data?.command == "trimCache") {
+    event.waitUntil(trimCaches())
   }
 })
 
-//react on requests
 addEventListener("fetch", (event) => {
-  const request = event.request
+  const { request } = event
 
-  const handleEvent = async function () {
-    if (isNetworkFirst(request)) {
-      let networkFirstResponse = await networkFirst(event)
-      if (networkFirstResponse) {
-        return networkFirstResponse
-      }
-    }
-    const cacheName = getCacheNameForRequest(request)
-    let cacheSettings = Object.assign({}, CACHE_SETTINGS[cacheName]) //clone
-    return cacheFirst(event, cacheSettings)
+  //the browser handles everything that would never be cached,
+  //for instance videos that are requested in parts
+  if (
+    request.method != "GET" ||
+    request.headers.has("range") ||
+    !request.url.startsWith("http") ||
+    !getCacheName(request)
+  ) {
+    return
   }
 
   log(`Requesting ${request.url}`)
-  event.respondWith(handleEvent())
+  event.respondWith(
+    isNetworkFirst(request) ? networkFirst(event) : cacheFirst(event)
+  )
 })
 
-async function preCache() {
-  log("Pre-caching")
-  for (let url of PRE_CACHE_URLS) {
-    try {
-      await fetchAndCache(makeURL(url))
-    } catch (err) {
-      errorlog(`Failure when pre-caching ${url}:` + err)
+//// strategies
+
+async function networkFirst(event) {
+  const { request } = event
+  const fromNetwork = fetchAndCache(event)
+  //keep going when a cached copy is used, to have a fresh copy next time
+  event.waitUntil(fromNetwork.catch(() => {}))
+
+  const cached = await matchCache(request)
+  try {
+    if (!cached) {
+      return await fromNetwork
     }
+    return (await Promise.race([fromNetwork, networkTimeout()])) || cached
+  } catch (error) {
+    log(`Network failed for ${request.url}: ${error}`)
+    //an expired copy is better than nothing
+    return cached || fallback(request)
   }
 }
 
-async function clearOldCaches() {
-  return caches
-    .keys()
-    .then((cacheNames) =>
-      cacheNames.filter((name) => {
-        if (IGNORE_CACHE_PATTERN && IGNORE_CACHE_PATTERN.test(name)) {
-          //if the given cache name contains the ignore pattern, well, ignore it
-          log(`Ignoring cache ${name}`)
-          return false
-        }
-        //if the cache name is not part of the cache names of this service worker, delete the cache
-        if (CACHE_NAMES.indexOf(name) == -1) {
-          log(`Clearing cache ${name}`)
-          return true
-        }
-      })
-    )
-    .then((cacheNames) =>
-      Promise.allSettled(cacheNames.map((name) => caches.delete(name)))
-    )
+async function cacheFirst(event) {
+  const { request } = event
+  const cached = await matchCache(request)
+
+  if (cached && !isExpired(cached)) {
+    log(`Responding from cache ${request.url}`)
+    if (shouldRevalidate(request, cached)) {
+      event.waitUntil(
+        fetchAndCache(event).catch((error) =>
+          log(`Could not refresh ${request.url}: ${error}`)
+        )
+      )
+    }
+    return cached
+  }
+
+  try {
+    const response = await fetchAndCache(event)
+    return !response.ok && cached ? cached : response
+  } catch (error) {
+    log(`Network failed for ${request.url}: ${error}`)
+    return cached || fallback(request)
+  }
 }
 
-async function networkFirst(event) {
-  const request = event.request
+//Respond as soon as the network does, the cache is written in the background
+async function fetchAndCache(event) {
+  const { request } = event
+  const response = (await event.preloadResponse) || (await fetch(request))
 
-  return fetchAndCache(request).catch((error) =>
-    log("Failure in network first operation: " + error)
+  if (isValidToCache(request, response)) {
+    event.waitUntil(putIntoCache(request, response.clone()))
+  }
+  return response
+}
+
+function networkTimeout() {
+  return new Promise((resolve) => setTimeout(resolve, NETWORK_TIMEOUT_MILLIS))
+}
+
+async function fallback(request) {
+  const offlinePage =
+    request.mode == "navigate" &&
+    (await caches.match(OFFLINE_URL, { cacheName: HTML_CACHE_NAME }))
+  return offlinePage || Response.error()
+}
+
+//// rules
+
+function isNetworkFirst(request) {
+  if (IS_DEVELOPMENT && isScriptOrStyle(request)) {
+    return true
+  }
+  if (matchesUrl(NETWORK_FIRST_URLS, request)) {
+    return true
+  }
+  if (
+    matchesUrl(CACHE_FIRST_URLS, request) ||
+    matchesUrl(PRE_CACHE_URLS, request) ||
+    isVersioned(request)
+  ) {
+    return false
+  }
+  return CACHE_SETTINGS[getCacheName(request)].networkFirst === true
+}
+
+function shouldRevalidate(request, cached) {
+  if (
+    !CACHE_SETTINGS[getCacheName(request)].revalidate ||
+    isVersioned(request)
+  ) {
+    return false
+  }
+  const cachedAt = Date.parse(cached.headers.get("date")) || 0
+  return cachedAt + REVALIDATE_AFTER_MINUTES * 60 * 1000 < Date.now()
+}
+
+//Files with the build timestamp in their name never change,
+//a deploy creates new names
+function isVersioned(request) {
+  const url = new URL(request.url)
+  return (
+    CACHE_VERSION != "" &&
+    url.origin == location.origin &&
+    url.pathname.includes(CACHE_VERSION)
   )
 }
 
-async function cacheFirst(event, options) {
-  const request = event.request
-
-  let responseFromCache
-  if (options.cacheName) {
-    responseFromCache = await caches.match(request, options)
-  }
-
-  if (
-    responseFromCache &&
-    (CACHE_FIRST_FOR_EXPIRED || !isExpired(responseFromCache))
-  ) {
-    log(
-      `Responding from ${options.cacheName} ${request.url}, ${options.revalidate ? "revalidates immediately" : "revalidates after expiry"}`
-    )
-
-    if (
-      (isExpired(responseFromCache) || options.revalidate) &&
-      isBelowRevalidateThreshold(responseFromCache, request.url)
-    ) {
-      //clone response and call without await
-      options.responseFromCache = responseFromCache.clone()
-      fetchAndCache(request, options).catch((error) =>
-        log("Could not refresh expired cache: " + error)
-      )
-    }
-
-    return responseFromCache
-  } else {
-    return fetchAndCache(request, options).catch((error) => {
-      if (responseFromCache) {
-        log(
-          "Returning expired cache because network operation was not successful"
-        )
-        //use an outdated cache response,
-        //because that is better than nothing
-        return responseFromCache
-      } else {
-        return caches.match(OFFLINE_URL, options)
-      }
-    })
-  }
+function isScriptOrStyle(request) {
+  return [SCRIPT_CACHE_NAME, CSS_CACHE_NAME].includes(getCacheName(request))
 }
 
-function getCacheNameForRequest(request) {
-  let url = makeURL(request.url)
+function isHtmlRequest(request) {
+  return (
+    request.mode == "navigate" ||
+    request.destination == "document" ||
+    //pages requested by a script
+    (request.destination == "" && new URL(request.url).pathname.endsWith("/"))
+  )
+}
+
+//undefined for everything that is not cached
+function getCacheName(request) {
+  const { pathname } = new URL(request.url)
   if (isHtmlRequest(request)) {
     return HTML_CACHE_NAME
-  } else if (/\/.*\.(json|(web)?manifest)$/i.test(url.pathname)) {
+  } else if (/\.(json|(web)?manifest)$/i.test(pathname)) {
     return JSON_CACHE_NAME
-  } else if (/\.(js|mjs)$/i.test(url.pathname)) {
+  } else if (/\.(js|mjs)$/i.test(pathname)) {
     return SCRIPT_CACHE_NAME
-  } else if (/\.css(2)?$/i.test(url.pathname)) {
+  } else if (/\.css2?$/i.test(pathname)) {
     return CSS_CACHE_NAME
-  } else if (/\.(woff(2)?|ttf|otf|sfnt)$/i.test(url.pathname)) {
+  } else if (/\.(woff2?|ttf|otf|sfnt)$/i.test(pathname)) {
     return FONT_CACHE_NAME
-  } else if (/\.(jpg|jpeg|webp|ico|png|gif|svg)$/i.test(url.pathname)) {
+  } else if (/\.(jpg|jpeg|webp|ico|png|gif|svg)$/i.test(pathname)) {
     return IMAGE_CACHE_NAME
   }
 }
 
-async function fetchAndCache(request, options) {
-  options = options ? options : {}
-  if (
-    options.responseFromCache &&
-    isHtmlRequest(request) &&
-    !isExpired(options.responseFromCache) &&
-    !options.revalidate
-  ) {
-    //we have a cache entry that's not expired
-    //and we do not enforce a revalidation
-    //no need to bother the network
-    return options.responseFromCache
+function isValidToCache(request, response) {
+  return (
+    //only complete and successful responses,
+    //this also excludes opaque responses, which have the status 0
+    response.ok &&
+    response.status != 206 &&
+    CACHE_SETTINGS[getCacheName(request)].maxAgeMinutes >= 0 &&
+    !matchesUrl(NO_CACHE_URLS, request)
+  )
+}
+
+//The urls can be strings or regular expressions
+function matchesUrl(urls, request) {
+  const { origin, pathname, search } = new URL(request.url)
+  return (
+    origin == location.origin &&
+    urls.some((url) =>
+      url instanceof RegExp
+        ? url.test(pathname + search)
+        : url == pathname || url == pathname + search
+    )
+  )
+}
+
+//// cache
+
+//The search index entry is requested with a changing timestamp,
+//without removing it, each search would add another cache entry
+function getCacheKey(request) {
+  return matchesUrl(NETWORK_FIRST_URLS, request)
+    ? request.url.split("?")[0]
+    : request
+}
+
+function matchCache(request) {
+  return caches
+    .match(getCacheKey(request), { cacheName: getCacheName(request) })
+    .catch((error) => log(`Could not read cache: ${error}`))
+}
+
+//A failure, for instance because the storage is full, must not affect the response
+async function putIntoCache(request, response) {
+  const cacheName = getCacheName(request)
+  try {
+    const cache = await caches.open(cacheName)
+    await cache.put(
+      getCacheKey(request),
+      withExpiration(response, CACHE_SETTINGS[cacheName].maxAgeMinutes)
+    )
+  } catch (error) {
+    console.warn(`Could not cache ${request.url}: ${error}`)
   }
+}
 
-  if (
-    typeof request == "string" ||
-    request instanceof String ||
-    request instanceof URL
-  ) {
-    request = new Request(request)
+//Stores the expiration in the self-invented `cache-expires` header
+function withExpiration(response, maxAgeMinutes) {
+  const headers = new Headers(response.headers)
+  if (maxAgeMinutes > 0) {
+    const expires = new Date(Date.now() + maxAgeMinutes * 60 * 1000)
+    headers.set("cache-expires", expires.toUTCString())
   }
-
-  let url = new URL(request.url)
-
-  if (options.responseFromCache) {
-    //we have a cache entry, but it's expired
-    //or we have no expiration date for the entry
-    //or we enforce a revalidation
-    //therefore we have to update from the network
-    log(`Revalidating cache ${url}`)
-  } else {
-    //we have no cache and therefore have
-    //to fetch a response from the network
-    log(`Responding from network ${url}`)
-  }
-
-  return fetch(request).then(async (responseFromNetwork) => {
-    let cacheName = getCacheNameForRequest(request)
-
-    if (cacheName) {
-      await stashInCache({
-        cacheName: cacheName,
-        request: request,
-        response: responseFromNetwork.clone(),
-        options
-      })
-    }
-    return responseFromNetwork
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers
   })
 }
 
-function log(...message) {
-  console.log(...message)
-}
-
-function warnlog(...message) {
-  console.warn(...message)
-}
-
-function errorlog(...message) {
-  console.error(...message)
-}
-
-//ensure to get a nice URL
-function makeURL(url) {
-  if (
-    (typeof url == "string" || url instanceof String) &&
-    !url.startsWith("http")
-  ) {
-    return new URL(url, location.origin)
-  }
-  return new URL(url)
-}
-
-//extract the expiration timestamp
-//from the self-invented `cache-expires` header
-function getExpireTimestamp(response) {
-  const expires = response?.headers?.get("cache-expires")
-  return expires ? Date.parse(expires) : 0
-}
-
-//extract the timestamp from the
-//http date header
-function getDateTimestamp(response) {
-  const date = response?.headers?.get("date")
-  return date ? Date.parse(date) : 0
-}
-
-async function maintainExpiration({ response, maxAgeMinutes }) {
-  cloneHeaders = function (response) {
-    let headers = new Headers()
-    for (var kv of response.headers.entries()) {
-      headers.append(kv[0], kv[1])
-    }
-    return headers
-  }
-
-  cloneResponse = async function (response) {
-    try {
-      let headers = cloneHeaders(response)
-
-      let expires = new Date()
-      expires.setMinutes(expires.getMinutes() + maxAgeMinutes)
-      headers.append("cache-expires", expires.toUTCString())
-
-      let blob = await response.blob()
-      return new Response(blob, {
-        status: response.status,
-        statusText: response.statusText,
-        headers: headers ? headers : response.headers
-      })
-    } catch (error) {
-      errorlog(
-        (response ? response.url + " status " + response.status + ": " : "") +
-          error
-      )
-      return response
-    }
-  }
-
-  if (
-    maxAgeMinutes > 0 &&
-    !response.type.includes("opaque") &&
-    response.type != "error"
-  ) {
-    //unfortunately, for opaque response types
-    //the expiration cannot be controlled here
-    return cloneResponse(response)
-  } else {
-    return response
-  }
-}
-
-//https://medium.com/@adactio/cache-limiting-in-service-workers-d6741361ca19
-async function trimCache({ cacheName, maxItems }) {
-  try {
-    let cache = await caches.open(cacheName)
-    let keys = await cache.keys()
-    if (keys.length > maxItems) {
-      await cache.delete(keys[0])
-      await trimCache({ cacheName: cacheName, maxItems: maxItems })
-    }
-  } catch (error) {
-    errorlog(error)
-  }
-}
-
-function hasMatchingUrl(urls, url) {
-  for (let n of urls) {
-    if (n instanceof RegExp) {
-      if (n.test(url.pathname + url.search)) {
-        return true
-      }
-    } else if (n == url.pathname + url.search) {
-      return true
-    }
-  }
-  if (urls.includes(url.pathname)) {
-    return true
-  }
-}
-
-function isPreCacheUrl(request) {
-  let url = new URL(request.url)
-
-  for (let p of PRE_CACHE_URLS) {
-    if (p instanceof RegExp) {
-      if (p.test(url.pathname + url.search)) {
-        log(
-          `isPreCacheUrl matched RegExp ${p} for ${url.pathname}${url.search}`
-        )
-        return true
-      }
-    } else if (p == url.pathname + url.search) {
-      log(`isPreCacheUrl matched ${p} for ${url.pathname}${url.search}`)
-      return true
-    }
-  }
-  return false
-}
-
-function isCacheFirstUrl(request) {
-  let url = new URL(request.url)
-
-  for (let p of CACHE_FIRST_URLS) {
-    if (p instanceof RegExp) {
-      if (p.test(url.pathname + url.search)) {
-        log(
-          `isCacheFirstUrl matched RegExp ${p} for ${url.pathname}${url.search}`
-        )
-        return true
-      }
-    } else if (p == url.pathname + url.search) {
-      log(`isCacheFirstUrl matched ${p} for ${url.pathname}${url.search}`)
-      return true
-    }
-  }
-  return false
-}
-
-function isValidToCache({ request, response, cacheName, options }) {
-  if (isPreCacheUrl(request) || isCacheFirstUrl(request)) {
-    //pre cache urls and cache first urls are always valid to cahce
-    return true
-  }
-
-  if (!options.maxAgeMinutes && CACHE_SETTINGS[cacheName]) {
-    options.maxAgeMinutes = CACHE_SETTINGS[cacheName].maxAgeMinutes
-  }
-
-  if (options.maxAgeMinutes < 0) {
-    log(
-      `Refusing to cache because ${cacheName} maxAgeMinutes is negative: ${request.url}`
-    )
-    return false
-  }
-
-  const url = new URL(request.url)
-  if (hasMatchingUrl(NO_CACHE_URLS, url)) {
-    log(`Refusing to cache because of NO_CACHE_URL: ${request.url}`)
-    return false
-  }
-  if (/^\/browser-sync\//.test(url.pathname)) {
-    log(`Refusing to cache because of browser-sync request: ${request.url}`)
-    return false
-  }
-  if (request.method == "POST") {
-    log(`Refusing to cache because of POST request: ${request.url}`)
-    return false
-  }
-  if (request.method == "PUT") {
-    log(`Refusing to cache because of PUT request: ${request.url}`)
-    return false
-  }
-  if (response.type == "error") {
-    log(`Refusing to cache because of error response: ${request.url}`)
-    return false
-  }
-  if (response.type == "opaque") {
-    log(`Refusing to cache because of opaque response: ${request.url}`)
-    return false
-  }
-  return true
-}
-
-//put the response into the cache
-//if it is valid to cache
-async function stashInCache({ request, response, cacheName, options }) {
-  options = options ? options : {}
-  try {
-    if (
-      isValidToCache({
-        request: request,
-        response: response,
-        cacheName: cacheName,
-        options: options
-      })
-    ) {
-      let metaResponse = await maintainExpiration({
-        response: response,
-        maxAgeMinutes: options.maxAgeMinutes
-      })
-      let cache = await caches.open(cacheName)
-      log(`Putting into ${cacheName}: ${request.url}`)
-      return cache.put(request, metaResponse)
-    }
-  } catch (error) {
-    errorlog(error)
-  }
-}
-
-//is the cache entry expired according
-//to this response expiration settings?
 function isExpired(response) {
-  const expires = getExpireTimestamp(response)
-
-  if (expires > 0) {
-    const now = new Date()
-    if (expires < now) {
-      return true //response is expired
-    }
-  }
-  return false
+  const expires = Date.parse(response.headers.get("cache-expires"))
+  return expires < Date.now() //false without an expiration
 }
 
-//only revalidate if the last cache update
-//is more than NO_REVALIDATE_WITHIN_MINUTES ago
-function isBelowRevalidateThreshold(response, url) {
-  let date = getDateTimestamp(response)
+//The installation fails if one of the urls is not available,
+//the browser will try again later
+async function preCache() {
+  await Promise.all(
+    PRE_CACHE_URLS.map(async (url) => {
+      const request = new Request(url, { cache: "no-cache" })
+      const response = await fetch(request)
+      if (!response.ok) {
+        throw new Error(`Pre-caching ${url} failed: ${response.status}`)
+      }
+      await putIntoCache(request, response)
+    })
+  )
+}
 
-  if (date > 0) {
-    date += NO_REVALIDATE_WITHIN_MINUTES * 1000 * 60
-    const now = new Date()
-    if (date < now) {
-      return true
-    } else {
-      log(
-        `Not revalidating ${url} because it has been cached within the last ${NO_REVALIDATE_WITHIN_MINUTES} minutes`
-      )
-      return false
+async function clearOldCaches() {
+  const cacheNames = await caches.keys()
+  await Promise.allSettled(
+    cacheNames
+      .filter((name) => !CACHE_SETTINGS[name])
+      .filter((name) => !IGNORE_CACHE_PATTERN?.test(name))
+      .map((name) => caches.delete(name))
+  )
+}
+
+//Removes the oldest entries
+//https://medium.com/@adactio/cache-limiting-in-service-workers-d6741361ca19
+async function trimCaches() {
+  for (const [cacheName, { maxItems }] of Object.entries(CACHE_SETTINGS)) {
+    if (maxItems) {
+      const cache = await caches.open(cacheName)
+      const keys = await cache.keys()
+      const surplus = keys.slice(0, Math.max(0, keys.length - maxItems))
+      await Promise.all(surplus.map((key) => cache.delete(key)))
     }
   }
-  return true
+}
+
+function log(...message) {
+  if (IS_DEVELOPMENT) {
+    console.log(...message)
+  }
 }

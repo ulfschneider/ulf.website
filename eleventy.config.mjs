@@ -155,10 +155,12 @@ export default async function (eleventyConfig) {
         return through((chunk, enc, done) => {
           let content = chunk.toString()
 
-          //get the site data settings into the service worker
+          //get the site data settings into the service worker,
+          //only what it needs, because the file is public
+          const { cache, buildTimestamp } = site
           content = content.replace(
             /let site = \{\}/,
-            `let site = ${JSON.stringify(site)}`
+            `let site = ${JSON.stringify({ cache, buildTimestamp })}`
           )
           minify(content).then((result) => done(null, result.code))
         })

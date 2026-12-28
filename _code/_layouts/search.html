@@ -109,21 +109,26 @@ showTitle: false
     return getQueryParameterByName("query")
   }
 
-  function humanHtmlQuery() {
-    return `<mark>${humanQuery()}</mark>`
+  //The query comes from the URL and must never be used as HTML
+  function markedQuery() {
+    const mark = document.createElement("mark")
+    mark.textContent = humanQuery()
+    return mark
   }
 
   function printResultCount(searchResults, results) {
     let count = document.createElement("div")
     count.classList.add("max-w-prose")
     if (results.length == 0) {
-      count.innerHTML =
-        "Your search for " + humanHtmlQuery() + " did not return any results."
+      count.append(
+        "Your search for ",
+        markedQuery(),
+        " did not return any results."
+      )
     } else if (results.length == 1) {
-      count.innerHTML = "One result for " + humanHtmlQuery() + ":"
+      count.append("One result for ", markedQuery(), ":")
     } else {
-      count.innerHTML =
-        results.length + " results for " + humanHtmlQuery() + ":"
+      count.append(`${results.length} results for `, markedQuery(), ":")
     }
     searchResults.append(count)
   }
@@ -136,7 +141,7 @@ showTitle: false
       )
       return
     }
-    searchResults.innerHTML = "Searching " + humanHtmlQuery() + " ..."
+    searchResults.replaceChildren("Searching ", markedQuery(), " ...")
   }
 
   function printSearchResults(results) {
@@ -169,14 +174,16 @@ showTitle: false
     }
     removeChildren(searchResults)
     let errorMessage = document.createElement("div")
-    errorMessage.innerHTML =
-      "Your search for " +
-      humanHtmlQuery() +
+    errorMessage.append(
+      "Your search for ",
+      markedQuery(),
       " could not be completed because of a failure."
+    )
     if (error && error.status && error.statusText) {
-      errorMessage.innerHTML += "</br>"
-      errorMessage.innerHTML +=
-        "Status code " + error.status + ": " + error.statusText
+      errorMessage.append(
+        document.createElement("br"),
+        `Status code ${error.status}: ${error.statusText}`
+      )
     }
     searchResults.append(errorMessage)
   }
