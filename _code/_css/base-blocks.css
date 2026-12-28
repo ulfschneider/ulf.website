@@ -4,7 +4,7 @@
   /* details summary */
   details > summary {
     /* Keep the existing indentation width; wrapped text aligns after the sign. */
-    @apply relative block cursor-pointer list-none ps-[var(--outdent-indent-space)];
+    @apply relative block cursor-pointer list-none ps-(--outdent-indent-space);
 
     &::-webkit-details-marker {
       display: none;

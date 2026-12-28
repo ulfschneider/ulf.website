@@ -18,7 +18,7 @@
     @apply ms-[calc(var(--line-list-marker-size)/2-var(--line-list-line-width)/2)]! ps-[calc(var(--outdent-indent-space)-var(--line-list-line-width)/2-var(--line-list-marker-size)/2)]!;
     > dt::before {
       content: "";
-      @apply w-[var(--line-list-marker-size)] h-[var(--line-list-marker-size)] inline-block rounded-full bg-current -ms-[var(--outdent-indent-space)] me-[calc(var(--outdent-indent-space)-var(--line-list-marker-size))];
+      @apply w-(--line-list-marker-size) h-(--line-list-marker-size) inline-block rounded-full bg-current -ms-(--outdent-indent-space) me-[calc(var(--outdent-indent-space)-var(--line-list-marker-size))];
     }
   }
 
@@ -39,7 +39,7 @@
     @apply ms-[calc(var(--line-list-marker-size)/2-var(--line-list-line-width)/2)];
     > li::before {
       content: "";
-      @apply w-[var(--line-list-marker-size)] h-[var(--line-list-marker-size)] min-w-0 inline-block rounded-full bg-current -ms-[calc(var(--line-list-marker-size)/2+var(--line-list-line-width)/2)] me-[calc(var(--outdent-indent-space)-var(--line-list-marker-size))];
+      @apply w-(--line-list-marker-size) h-(--line-list-marker-size) min-w-0 inline-block rounded-full bg-current -ms-[calc(var(--line-list-marker-size)/2+var(--line-list-line-width)/2)] me-[calc(var(--outdent-indent-space)-var(--line-list-marker-size))];
     }
     > li {
       @apply ps-0;
@@ -59,7 +59,7 @@
     > li::before {
       content: counter(ol-marker);
       border: var(--line-list-line-width) solid currentColor;
-      @apply shrink-0 my-0 flex w-[var(--line-list-ol-marker-diameter)] h-[var(--line-list-ol-marker-diameter)] min-w-0 rounded-full p-0 justify-center items-center bg-canvas;
+      @apply shrink-0 my-0 flex w-(--line-list-ol-marker-diameter) h-(--line-list-ol-marker-diameter) min-w-0 rounded-full p-0 justify-center items-center bg-canvas;
     }
     > li.current::before,
     > li.check::before {
