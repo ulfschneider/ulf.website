@@ -22,6 +22,7 @@ import markdownItScrolltable from "markdown-it-scrolltable"
 import markdownItTableOfContents from "markdown-it-table-of-contents"
 import markdownItTrimmer from "markdown-it-trimmer"
 import { execSync } from "node:child_process"
+import fs from "node:fs"
 import path from "node:path"
 import { minify } from "terser"
 import through from "through2"
@@ -37,6 +38,8 @@ import {
 } from "./_code/_11ty/collections.mjs"
 import prismLanguages from "./_code/_data/prism-languages.mjs"
 import site from "./_code/_data/site.mjs"
+
+const imageCacheDir = ".cache/img/"
 
 export default async function (eleventyConfig) {
   eleventyConfig.setServerOptions({
@@ -184,6 +187,10 @@ export default async function (eleventyConfig) {
   eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
     formats: ["webp", "svg"],
 
+    // keep converted images outside of _site, so they survive a clean build
+    urlPath: "/img/",
+    outputDir: imageCacheDir,
+
     sharpOptions: {
       animated: true,
       limitInputPixels: false
@@ -191,10 +198,6 @@ export default async function (eleventyConfig) {
 
     // output image widths
     widths: [200, "auto"],
-
-    sharpOptions: {
-      animated: true
-    },
 
     failOnError: false,
 
@@ -560,9 +563,36 @@ export default async function (eleventyConfig) {
           "******** eleventy after build event, configured in .eleventy.js config file"
         )
       )
+      if (runMode == "build") {
+        copyCachedImages(results)
+      }
       preparePagefind()
     }
   )
+}
+
+// copy only images that are used on a page, the cache may contain old ones
+function copyCachedImages(results) {
+  const used = new Set()
+  for (const { content } of results) {
+    for (const [, name] of String(content).matchAll(
+      /\/img\/([\w-]+-\d+\.(?:webp|svg))/g
+    )) {
+      used.add(name)
+    }
+  }
+  const outputDir = path.join(config.dir.output, "img")
+  fs.mkdirSync(outputDir, { recursive: true })
+  for (const name of used) {
+    const cached = path.join(imageCacheDir, name)
+    if (fs.existsSync(cached)) {
+      fs.copyFileSync(
+        cached,
+        path.join(outputDir, name),
+        fs.constants.COPYFILE_FICLONE
+      )
+    }
+  }
 }
 
 function preparePagefind() {
