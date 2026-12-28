@@ -34,7 +34,7 @@
     <ul id="{{id}}-autocomplete-search" class="shadow-xl"></ul>
 
     <script type="module">
-      import { AutoComplete } from "/js/autocomplete{{site.buildTimestamp}}.mjs"
+      import { AutoComplete } from "{{ '/js/autocomplete.mjs' | asset }}"
       let pagefind
       let debouncedSearch
 

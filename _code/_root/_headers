@@ -1,5 +1,4 @@
-# CSS and JS have the build timestamp in their name and never change.
-# Fonts keep their name, a changed font needs a new file name.
+# These files have a fingerprint of their content in their name and never change
 /css/*
   Cache-Control: public, max-age=31536000, immutable
 /fonts/*

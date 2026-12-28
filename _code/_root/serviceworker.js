@@ -1,7 +1,11 @@
 //this will be processed during the build
 let site = {}
 
-const CACHE_VERSION = site.buildTimestamp || ""
+const BUILD_VERSION = site.buildTimestamp || ""
+
+//The current styles, scripts and fonts, and a version that changes with them
+const ASSET_URLS = site.assets || []
+const ASSET_VERSION = site.assetVersion || ""
 
 const CACHE_NAME = site.cache?.name || ""
 
@@ -18,10 +22,10 @@ const CACHE_FIRST_URLS = site.cache?.cacheFirstUrls || []
 
 const PRE_CACHE_URLS = site.cache?.preCacheUrls || []
 
-//The search index entry has a fixed name, but points to files that change with every deploy
-const NETWORK_FIRST_URLS = [/^\/pagefind\/pagefind-entry\.json/]
+//The search has fixed names, but points to files that change with every deploy
+const NETWORK_FIRST_URLS = [/^\/pagefind\//]
 
-//The dev server keeps the build timestamp while files are changing
+//The dev server uses the same names while files are changing
 const IS_DEVELOPMENT = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(
   location.hostname
 )
@@ -31,17 +35,18 @@ const NETWORK_TIMEOUT_MILLIS = 3000
 
 const REVALIDATE_AFTER_MINUTES = 5
 
-//Caches without a version survive a deploy
+//Caches without a version survive a deploy. Saved pages are kept
+//until styles or scripts change, because they would not fit together.
 function makeCacheName(cacheType, version = "") {
   return `${CACHE_NAME ? CACHE_NAME + "-" : ""}${cacheType}${version}`
 }
 
-const SCRIPT_CACHE_NAME = makeCacheName("script", CACHE_VERSION)
-const HTML_CACHE_NAME = makeCacheName("html", CACHE_VERSION)
-const CSS_CACHE_NAME = makeCacheName("css", CACHE_VERSION)
+const SCRIPT_CACHE_NAME = makeCacheName("script")
+const HTML_CACHE_NAME = makeCacheName("html", ASSET_VERSION)
+const CSS_CACHE_NAME = makeCacheName("css")
 const IMAGE_CACHE_NAME = makeCacheName("image")
 const FONT_CACHE_NAME = makeCacheName("font")
-const JSON_CACHE_NAME = makeCacheName("json", CACHE_VERSION)
+const JSON_CACHE_NAME = makeCacheName("json", BUILD_VERSION)
 
 //maxAgeMinutes < 0: do not use the cache
 //maxAgeMinutes = 0: cache forever
@@ -58,6 +63,7 @@ const CACHE_SETTINGS = {
   },
   [HTML_CACHE_NAME]: {
     maxAgeMinutes: 60 * 24 * 30, //expire html entries after 30 days
+    maxItems: 200,
     networkFirst: true
   },
   [CSS_CACHE_NAME]: {
@@ -218,14 +224,13 @@ function shouldRevalidate(request, cached) {
   return cachedAt + REVALIDATE_AFTER_MINUTES * 60 * 1000 < Date.now()
 }
 
-//Files with the build timestamp in their name never change,
-//a deploy creates new names. The same is true for converted images,
-//their name depends on the content, like /img/zvzBBZsIPb-900.webp
+//Files with a fingerprint of their content in their name never change,
+//like /css/style-1a2b3c4d.css or the converted image /img/zvzBBZsIPb-900.webp
 function isVersioned(request) {
   const { origin, pathname } = new URL(request.url)
   return (
     origin == location.origin &&
-    ((CACHE_VERSION != "" && pathname.includes(CACHE_VERSION)) ||
+    (/^\/(css|js|fonts)\/[\w-]+-[0-9a-f]{8}\.\w+$/.test(pathname) ||
       /^\/img\/[\w-]{10}-\d+\.(webp|svg)$/.test(pathname))
   )
 }
@@ -287,7 +292,7 @@ function matchesUrl(urls, request) {
 
 //// cache
 
-//The search index entry is requested with a changing timestamp,
+//The search index is requested with a changing timestamp,
 //without removing it, each search would add another cache entry
 function getCacheKey(request) {
   return matchesUrl(NETWORK_FIRST_URLS, request)
@@ -340,6 +345,9 @@ async function preCache() {
   await Promise.all(
     PRE_CACHE_URLS.map(async (url) => {
       const request = new Request(url, { cache: "no-cache" })
+      if (isVersioned(request) && (await matchCache(request))) {
+        return
+      }
       const response = await fetch(request)
       if (!response.ok) {
         throw new Error(`Pre-caching ${url} failed: ${response.status}`)
@@ -357,6 +365,25 @@ async function clearOldCaches() {
       .filter((name) => !IGNORE_CACHE_PATTERN?.test(name))
       .map((name) => caches.delete(name))
   )
+  await clearOldAssets()
+}
+
+//Removes styles, scripts and fonts that are not part of the current build
+async function clearOldAssets() {
+  for (const cacheName of [
+    SCRIPT_CACHE_NAME,
+    CSS_CACHE_NAME,
+    FONT_CACHE_NAME
+  ]) {
+    const cache = await caches.open(cacheName)
+    const outdated = (await cache.keys()).filter(
+      ({ url }) =>
+        /^\/(css|js|fonts)\//.test(new URL(url).pathname) &&
+        new URL(url).origin == location.origin &&
+        !ASSET_URLS.includes(new URL(url).pathname)
+    )
+    await Promise.all(outdated.map((key) => cache.delete(key)))
+  }
 }
 
 //Removes the oldest entries
@@ -365,7 +392,9 @@ async function trimCaches() {
   for (const [cacheName, { maxItems }] of Object.entries(CACHE_SETTINGS)) {
     if (maxItems) {
       const cache = await caches.open(cacheName)
-      const keys = await cache.keys()
+      const keys = (await cache.keys()).filter(
+        (key) => !matchesUrl(PRE_CACHE_URLS, key)
+      )
       const surplus = keys.slice(0, Math.max(0, keys.length - maxItems))
       await Promise.all(surplus.map((key) => cache.delete(key)))
     }

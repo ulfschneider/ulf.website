@@ -42,39 +42,39 @@
     ]
   }
 </script>
-<script src="/js/site{{site.buildTimestamp}}.js"></script>
+<script src="{{ '/js/site.js' | asset }}"></script>
 <script>
   //challenge the crawler!
   const s = document.createElement("script")
-  s.src = "/js/mail{{site.buildTimestamp}}.js"
+  s.src = "{{ '/js/mail.js' | asset }}"
   document.head.appendChild(s)
 </script>
-<link rel="stylesheet" href="/css/style{{site.buildTimestamp}}.css" />
+<link rel="stylesheet" href="{{ '/css/style.css' | asset }}" />
 <!-- preload fonts -->
 <link
   rel="preload"
-  href="/fonts/iAWriterQuattroS-Regular.woff2"
+  href="{{ '/fonts/iAWriterQuattroS-Regular.woff2' | asset }}"
   as="font"
   type="font/woff2"
   crossorigin="anonymous"
 />
 <link
   rel="preload"
-  href="/fonts/iAWriterQuattroS-Bold.woff2"
+  href="{{ '/fonts/iAWriterQuattroS-Bold.woff2' | asset }}"
   as="font"
   type="font/woff2"
   crossorigin="anonymous"
 />
 <link
   rel="preload"
-  href="/fonts/iAWriterQuattroS-Italic.woff2"
+  href="{{ '/fonts/iAWriterQuattroS-Italic.woff2' | asset }}"
   as="font"
   type="font/woff2"
   crossorigin="anonymous"
 />
 <link
   rel="preload"
-  href="/fonts/iAWriterMonoS-Regular.woff2"
+  href="{{ '/fonts/iAWriterMonoS-Regular.woff2' | asset }}"
   as="font"
   type="font/woff2"
   crossorigin="anonymous"

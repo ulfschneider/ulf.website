@@ -25,8 +25,17 @@ import { execSync } from "node:child_process"
 import fs from "node:fs"
 import path from "node:path"
 import { minify } from "terser"
-import through from "through2"
 
+import {
+  allAssetUrls,
+  assetUrl,
+  assetVersion,
+  copyOptions,
+  isScript,
+  resetAssets,
+  transformAsset,
+  transformFile
+} from "./_code/_11ty/assets.mjs"
 import {
   getImagesByTag,
   getItemsByTagAndYear,
@@ -61,94 +70,33 @@ export default async function (eleventyConfig) {
   // ignore the assets folder for templating
   eleventyConfig.ignores.add("content/assets/**")
 
-  eleventyConfig.addPassthroughCopy({ "_code/_fonts": "fonts" })
+  eleventyConfig.addPassthroughCopy(
+    { "_code/_fonts": "fonts" },
+    copyOptions("fonts")
+  )
   eleventyConfig.addPassthroughCopy(
     { "_code/_css/": "css" },
     {
-      overwrite: true,
+      ...copyOptions("css"),
       filter: ["style.css"],
-      transform: (src, dest, stats) => {
-        return through((chunk, enc, done) => {
-          let content = chunk.toString()
-
-          //get the site data settings into the service worker
-
-          content = content.replace(
-            /\{\{site.buildTimestamp\}\}/gi,
-            site.buildTimestamp
-          )
-
-          done(null, content)
-        })
-      },
-      rename: (filePath) => {
-        if (!path.basename(filePath)) {
-          return filePath
-        }
-
-        return `style${site.buildTimestamp}.css`
-      }
+      transform: transformAsset
     }
   )
-
   eleventyConfig.addPassthroughCopy(
     { "_code/_js/": "js" },
     {
-      overwrite: true,
-      transform: (src, dest, stats) => {
-        if (path.extname(src) != ".js" && path.extname(src) != ".mjs") {
-          return null
-        }
-
-        return through((chunk, enc, done) => {
-          let content = chunk.toString()
-          content = content.replace(
-            /\{\{site.buildTimestamp\}\}/g,
-            site.buildTimestamp
-          )
-          content = content.replace(
-            /const parts = \[\]/,
-            `const parts = ${JSON.stringify(site.ownership.email.split(""))}`
-          )
-          minify(content).then((result) => done(null, result.code))
-        })
-      },
-      rename: (filePath) => {
-        if (!path.basename(filePath)) {
-          return filePath
-        }
-
-        return (
-          path.basename(filePath, path.extname(filePath)) +
-          site.buildTimestamp +
-          path.extname(filePath)
-        )
-      }
+      ...copyOptions("js"),
+      transform: (src) => (isScript(src) ? transformAsset(src) : null)
     }
   )
+  eleventyConfig.addFilter("asset", assetUrl)
 
   eleventyConfig.addPassthroughCopy(
     { "_code/_root": "." },
     {
       overwrite: true,
-      transform: (src, dest, stats) => {
-        if (path.extname(src) != ".js" && path.extname(src) != ".mjs") {
-          return null
-        }
-
-        return through((chunk, enc, done) => {
-          let content = chunk.toString()
-
-          //get the site data settings into the service worker,
-          //only what it needs, because the file is public
-          const { cache, buildTimestamp } = site
-          content = content.replace(
-            /let site = \{\}/,
-            `let site = ${JSON.stringify({ cache, buildTimestamp })}`
-          )
-          minify(content).then((result) => done(null, result.code))
-        })
-      }
+      transform: (src) =>
+        isScript(src) ? transformFile(prepareServiceWorker) : null
     }
   )
 
@@ -538,6 +486,7 @@ export default async function (eleventyConfig) {
         )
       )
       prepareTailwind()
+      resetAssets()
     }
   )
 
@@ -587,6 +536,24 @@ function preparePagefind() {
     encoding: "utf-8",
     stdio: "inherit"
   })
+}
+
+// get the settings into the service worker,
+// only what it needs, because the file is public
+async function prepareServiceWorker(content) {
+  const settings = {
+    cache: {
+      ...site.cache,
+      preCacheUrls: [...site.cache.preCacheUrls, assetUrl("/css/style.css")]
+    },
+    buildTimestamp: site.buildTimestamp,
+    assets: allAssetUrls(),
+    assetVersion: assetVersion()
+  }
+  const prepared = content
+    .toString()
+    .replace(/let site = \{\}/, () => `let site = ${JSON.stringify(settings)}`)
+  return (await minify(prepared)).code
 }
 
 function prepareTailwind() {

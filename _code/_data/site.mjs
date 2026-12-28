@@ -55,8 +55,8 @@ export default {
     ignore: undefined,
     offlineUrl: "/offline/",
     noCacheUrls: ["/feed.xml"],
-    //the offline page and its styles
-    preCacheUrls: ["/offline/", `/css/style${buildTimestamp}.css`],
+    //the build adds the styles
+    preCacheUrls: ["/offline/"],
     cacheFirstUrls: [],
     ignoreCacheRegex: ""
   },
