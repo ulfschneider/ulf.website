@@ -4,7 +4,7 @@
   pre[data-language]:not([data-language=""]) {
     &::before {
       content: attr(data-language);
-      margin-block-end: theme("spacing.sm");
+      margin-block-end: var(--spacing-sm);
       border-block-end-width: 2px;
       @apply font-body inline-block text-sm border-current pe-base;
     }

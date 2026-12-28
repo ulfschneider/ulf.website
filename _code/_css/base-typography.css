@@ -62,9 +62,7 @@
 
   blockquote {
     margin-inline: 0;
-    padding-inline-start: calc(
-      var(--outdent-indent-space) - theme("borderWidth.2")
-    );
+    padding-inline-start: calc(var(--outdent-indent-space) - 2px);
     @apply flow-y border-s-2 border-current italic;
   }
 
@@ -82,12 +80,8 @@
     @apply font-bold not-italic;
   }
 
-  .text-smaller {
-    font-size: 0.875em;
-  }
-
   kbd {
-    @apply meta border border-current shadow-sm rounded-sm px-[0.2em] font-normal;
+    @apply meta border border-current shadow-xs rounded-xs px-[0.2em] font-normal;
   }
 
   mark,

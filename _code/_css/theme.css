@@ -1,0 +1,108 @@
+/* Tailwind theme: maps the design tokens to Tailwind classes.
+The colors point to the tokens in tokens.css, which handle light and dark. */
+
+@theme {
+  /* remove the Tailwind defaults, only the values below exist */
+  --color-*: initial;
+  --spacing: initial;
+  --spacing-*: initial;
+  --text-*: initial;
+  --leading-*: initial;
+  --font-sans: initial;
+  --font-serif: initial;
+  --font-mono: initial;
+
+  /* horizontal spacing scale, golden ratio */
+  --spacing-0: 0px;
+  --spacing-1: 1px;
+  --spacing-2: 2px;
+  --spacing-3: 3px;
+  --spacing-xs: 0.38rem;
+  --spacing-sm: 0.62rem;
+  --spacing-base: 1rem;
+  --spacing-md: 1.625rem;
+  --spacing-lg: 2.62rem;
+  --spacing-xl: 4.25rem;
+  --spacing-2xl: 6.88rem;
+  --spacing-3xl: 11.16rem;
+  --spacing-4xl: 18.06rem;
+
+  /* breakpoints in px: in rem, max-w-screen-xl would grow with the root font size */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  /* max-w-*: without these, max-w-sm would use the spacing scale */
+  --max-width-xs: 20rem;
+  --max-width-sm: 24rem;
+  --max-width-md: 28rem;
+  --max-width-lg: 32rem;
+  --max-width-xl: 36rem;
+  --max-width-2xl: 42rem;
+  --max-width-3xl: 48rem;
+  --max-width-4xl: 56rem;
+
+  /* line heights, in steps of one eighth */
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+  --leading-base: 1.625;
+  --leading-loose: 2;
+
+  /* font sizes with their line height */
+  --text-sm: 0.8rem;
+  --text-sm--line-height: 1.625;
+  --text-base: 1rem;
+  --text-base--line-height: 1.625;
+  --text-md: 1.2rem;
+  --text-md--line-height: 1.5;
+  --text-lg: 1.44rem;
+  --text-lg--line-height: 1.375;
+  --text-xl: 1.728rem;
+  --text-xl--line-height: 1.25;
+  --text-2xl: 2.074rem;
+  --text-2xl--line-height: 1.25;
+  --text-3xl: 2.488rem;
+  --text-3xl--line-height: 1.25;
+  --text-hero: 8rem;
+  --text-hero--line-height: 1.25;
+  --text-smaller: smaller;
+  --text-larger: larger;
+
+  /* fonts */
+  --font-sans: "iA Writer Quattro", sans-serif;
+  --font-serif: "iA Writer Quattro", sans-serif;
+  --font-mono: "iA Writer Mono", "iA Writer Quattro", monospace;
+  --font-display: "iA Writer Quattro", sans-serif;
+  --font-body: "iA Writer Quattro", sans-serif;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-write: var(--write);
+  --color-code-canvas: var(--code-canvas);
+  --color-code-write: var(--code-write);
+  --color-mark-canvas: var(--mark-canvas);
+  --color-mark-write: var(--mark-write);
+  --color-button-canvas: var(--button-canvas);
+  --color-button-write: var(--button-write);
+  --color-active-button-canvas: var(--active-button-canvas);
+  --color-active-button-write: var(--active-button-write);
+  --color-primary: var(--primary);
+  --color-meta: var(--meta);
+  --color-field-canvas: var(--field-canvas);
+  --color-field-write: var(--field-write);
+  --color-select-canvas: var(--select-canvas);
+  --color-select-write: var(--select-write);
+  --color-orange: var(--orange);
+  --color-red: var(--red);
+  --color-green: var(--green);
+  --color-purple: var(--purple);
+  --color-blue: var(--blue);
+  --color-yellow: var(--yellow);
+  --color-white: white;
+  --color-black: black;
+}

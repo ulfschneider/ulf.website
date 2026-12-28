@@ -102,7 +102,7 @@
     @apply text-start border-collapse border-y border-write;
 
     caption {
-      padding-block-end: theme("spacing.sm");
+      padding-block-end: var(--spacing-sm);
       @apply sm:text-pretty meta;
       text-align: inherit;
     }

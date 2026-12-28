@@ -37,10 +37,6 @@ import {
 } from "./_code/_11ty/collections.mjs"
 import prismLanguages from "./_code/_data/prism-languages.mjs"
 import site from "./_code/_data/site.mjs"
-import resolveConfig from "./node_modules/tailwindcss/resolveConfig.js"
-import myTailwindConfig from "./tailwind.config.js"
-
-const tailwindConfig = resolveConfig(myTailwindConfig)
 
 export default async function (eleventyConfig) {
   eleventyConfig.setServerOptions({
@@ -52,7 +48,7 @@ export default async function (eleventyConfig) {
     // Accepts an Array of file paths or globs (passed to `chokidar.watch`).
     // Works great with a separate bundler writing files to your output folder.
     // e.g. `watch: ["_site/**/*.css"]`
-    watch: ["tailwind.config.js"]
+    watch: []
   })
 
   eleventyConfig.setDataDeepMerge(true)
@@ -388,7 +384,7 @@ export default async function (eleventyConfig) {
 
     mdLib.use(markdownItAttrs)
     mdLib.use(markdownItFitVids, {
-      applyStyle: ` width:${tailwindConfig.theme.maxWidth.prose};`
+      applyStyle: " width:65ch;" // same as the Tailwind class max-w-prose
     })
     mdLib.use(markdownItCooklang, {
       cookware: {

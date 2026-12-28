@@ -1,6 +1,6 @@
 /* Design tokens: every value shared across files lives here.
 Tokens used by a single component are defined at the top of that component.
-The color names are mapped to Tailwind classes in tailwind.config.js. */
+The color names are mapped to Tailwind classes in theme.css. */
 
 :root {
   /* horizontal spacing: use this indent and the Tailwind spacing scale */

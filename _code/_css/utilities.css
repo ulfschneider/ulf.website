@@ -1,128 +1,162 @@
-/* Utilities: available as classes and via @apply */
+/* Utilities: available as classes and via @apply. Tailwind leaves out the
+ones that are not used. */
 
-@layer utilities {
-  /* flow: vertical rhythm
-     flow                    one line of the element's own text between children
-     flow-xs to flow-2xl     a fixed step of the flow scale between children
-     flow-t, flow-b, flow-y  one line of margin on the element itself
-     flow-t-0, -b-0, -y-0    no margin on the element itself */
-  .flow > * + *,
-  .flow-t {
+/* flow: vertical rhythm
+   flow                    one line of the element's own text between children
+   flow-xs to flow-2xl     a fixed step of the flow scale between children
+   flow-t, flow-b, flow-y  one line of margin on the element itself
+   flow-t-0, -b-0, -y-0    no margin on the element itself */
+@utility flow {
+  > * + * {
     margin-block-start: var(--flow-space);
   }
+}
 
-  .flow-t-0 {
-    margin-block-start: 0;
-  }
+@utility flow-t {
+  margin-block-start: var(--flow-space);
+}
 
-  .flow-b {
-    margin-block-end: var(--flow-space);
-  }
+@utility flow-t-0 {
+  margin-block-start: 0;
+}
 
-  .flow-b-0 {
-    margin-block-end: 0;
-  }
+@utility flow-b {
+  margin-block-end: var(--flow-space);
+}
 
-  .flow-y {
-    margin-block: var(--flow-space);
-  }
+@utility flow-b-0 {
+  margin-block-end: 0;
+}
 
-  .flow-y-0 {
-    margin-block: 0;
-  }
+@utility flow-y {
+  margin-block: var(--flow-space);
+}
 
-  .flow-xs > * + * {
+@utility flow-y-0 {
+  margin-block: 0;
+}
+
+@utility flow-xs {
+  > * + * {
     margin-block-start: var(--flow-xs);
   }
+}
 
-  .flow-sm > * + * {
+@utility flow-sm {
+  > * + * {
     margin-block-start: var(--flow-sm);
   }
+}
 
-  .flow-base > * + * {
+@utility flow-base {
+  > * + * {
     margin-block-start: var(--flow-base);
   }
+}
 
-  .flow-md > * + * {
+@utility flow-md {
+  > * + * {
     margin-block-start: var(--flow-md);
   }
+}
 
-  .flow-lg > * + * {
+@utility flow-lg {
+  > * + * {
     margin-block-start: var(--flow-lg);
   }
+}
 
-  .flow-xl > * + * {
+@utility flow-xl {
+  > * + * {
     margin-block-start: var(--flow-xl);
   }
+}
 
-  .flow-2xl > * + * {
+@utility flow-2xl {
+  > * + * {
     margin-block-start: var(--flow-2xl);
   }
+}
 
-  /* text and focus */
-  .meta {
-    @apply text-sm font-mono;
+/* text and focus */
+@utility meta {
+  @apply text-sm font-mono;
+}
+
+@utility text-smaller {
+  font-size: 0.875em;
+}
+
+@utility outline-indicator {
+  @apply outline-primary outline-4 outline-offset-2;
+}
+
+@utility outline-indicator-lg {
+  @apply outline-primary outline-8 outline-offset-2;
+}
+
+/* motion, the keyframes are in base-document.css */
+@utility appear {
+  animation: fade 0.4s linear reverse;
+}
+
+@utility disappear {
+  animation: fade 0.2s linear forwards;
+}
+
+/* hero */
+@utility hero {
+  width: calc(100vw - 2 * var(--spacing-base));
+  margin-inline-start: calc(50% - 50vw + var(--spacing-base));
+  @apply flex flex-col items-center overflow-x-hidden;
+
+  > * {
+    @apply w-fit max-w-full;
   }
+}
 
-  .outline-indicator {
-    @apply outline-primary outline-4 outline-offset-2 outline;
-  }
+/* grid masonry */
+@utility grid-masonry {
+  grid-template-rows: masonry;
+}
 
-  .outline-indicator-lg {
-    @apply outline-primary outline-8 outline-offset-2 outline;
-  }
+/* split */
+@utility split {
+  @apply grid auto-cols-fr grid-flow-col gap-lg;
 
-  /* hero */
-  .hero {
-    width: calc(100vw - 2 * theme("spacing.base"));
-    margin-inline-start: calc(50% - 50vw + theme("spacing.base"));
-    @apply flex flex-col items-center overflow-x-hidden;
-
-    > * {
-      @apply w-fit max-w-full;
-    }
-  }
-
-  /* grid masonry */
-  .grid-masonry {
-    grid-template-rows: masonry;
-  }
-
-  /* split */
-  .split {
-    @apply grid auto-cols-fr grid-flow-col gap-lg;
-  }
-  .split img {
+  img {
     @apply object-scale-down;
   }
-  .split > * {
+  > :not(figcaption) {
     @apply m-0;
   }
-  .split:is(.start, .center, .end) > * {
+  &:is(.start, .center, .end) > * {
     @apply flex flex-col;
   }
-  .split.reverse:is(.start, .center, .end) > * {
+  &.reverse:is(.start, .center, .end) > * {
     @apply flex-col-reverse;
   }
-  .split.start > *,
-  .split.end.reverse > * {
+  &.start > *,
+  &.end.reverse > * {
     @apply justify-start;
   }
-  .split.center > * {
+  &.center > * {
     @apply justify-center;
   }
-  .split.end > *,
-  .split.start.reverse > * {
+  &.end > *,
+  &.start.reverse > * {
     @apply justify-end;
   }
+}
 
-  /* outdent and prose */
-  .outdent {
-    margin-inline-start: calc(-1 * var(--outdent-indent-space));
-    min-width: var(--outdent-indent-space);
-  }
+/* outdent and prose */
+@utility outdent {
+  margin-inline-start: calc(-1 * var(--outdent-indent-space));
+  min-width: var(--outdent-indent-space);
+}
 
-  .prose-measure {
+@utility prose-measure {
+  :is(
     h1,
     h2,
     h3,
@@ -138,24 +172,25 @@
     caption,
     blockquote,
     hr,
-    figcaption {
-      @apply max-w-prose;
-    }
+    figcaption
+  ) {
+    @apply max-w-prose;
   }
+}
 
-  .prose-justify {
-    p {
-      @apply text-justify hyphens-auto;
-      hyphenate-limit-chars: 7;
-    }
+@utility prose-justify {
+  p {
+    @apply text-justify hyphens-auto;
+    hyphenate-limit-chars: 7;
   }
+}
 
-  .outdent-prose-measure {
-    @apply outdent !max-w-[calc(theme(maxWidth.prose)+var(--outdent-indent-space))];
-  }
+@utility outdent-prose-measure {
+  @apply outdent;
+  max-width: calc(65ch + var(--outdent-indent-space)) !important;
+}
 
-  .break-long-words {
-    overflow-wrap: break-word;
-    word-break: break-word;
-  }
+@utility break-long-words {
+  overflow-wrap: break-word;
+  word-break: break-word;
 }

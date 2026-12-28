@@ -3,7 +3,11 @@
 @layer components {
   /* tag */
   a.tag {
-    @apply meta border font-normal border-current rounded py-[.2em] px-[.4em] no-underline inline-block hover:!bg-active-button-canvas hover:!text-active-button-write hover:!border-active-button-canvas hover:no-underline;
+    @apply meta border font-normal border-current rounded-sm py-[.2em] px-[.4em] no-underline inline-block;
+
+    &:hover {
+      @apply bg-active-button-canvas! text-active-button-write! border-active-button-canvas! no-underline;
+    }
   }
 
   a.tag[aria-current="true"] {

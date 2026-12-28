@@ -4,19 +4,17 @@
   :root {
     /* percentages respect the reader's browser font size (17px at default) */
     font-size: 106.25%;
-    line-height: theme(
-      "lineHeight.base"
-    ); /* makes 1rlh one line of body text */
+    line-height: var(--leading-base); /* makes 1rlh one line of body text */
     scrollbar-color: var(--write) transparent;
   }
 
-  @media (min-width: theme("screens.md")) {
+  @media (min-width: theme(--breakpoint-md)) {
     :root {
       font-size: 112.5%; /* 18px */
     }
   }
 
-  @media (min-width: theme("screens.xl")) {
+  @media (min-width: theme(--breakpoint-xl)) {
     :root {
       font-size: 118.75%; /* 19px */
     }
@@ -45,7 +43,9 @@
 
   /* focus */
   *:focus {
-    @apply outline-none;
+    /* transparent instead of none: stays visible in forced colors mode */
+    outline: 2px solid transparent;
+    outline-offset: 2px;
   }
   *:focus-visible:not(:disabled),
   *:focus[autofocus] {
@@ -65,14 +65,6 @@
     html {
       scroll-behavior: smooth;
     }
-  }
-
-  .appear {
-    animation: fade 0.4s linear reverse;
-  }
-
-  .disappear {
-    animation: fade 0.2s linear forwards;
   }
 
   ::view-transition-old(main) {
@@ -99,6 +91,10 @@
     text-size-adjust: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
+  }
+
+  dialog {
+    margin: auto; /* centered, Tailwind resets it */
   }
 
   /* links */

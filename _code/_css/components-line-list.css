@@ -3,7 +3,7 @@
 @layer components {
   :root {
     --line-list-line-width: var(--line-width);
-    --line-list-marker-size: theme("spacing.sm");
+    --line-list-marker-size: var(--spacing-sm);
     --line-list-ol-marker-diameter: var(--outdent-indent-space);
   }
 
@@ -11,11 +11,11 @@
 
   dl.line-list {
     border-inline-start: var(--line-list-line-width) solid currentColor;
-    @apply !ps-[calc(var(--outdent-indent-space)-var(--line-list-line-width))];
+    @apply ps-[calc(var(--outdent-indent-space)-var(--line-list-line-width))]!;
   }
 
   dl.line-list.marker {
-    @apply !ms-[calc(var(--line-list-marker-size)/2-var(--line-list-line-width)/2)] !ps-[calc(var(--outdent-indent-space)-var(--line-list-line-width)/2-var(--line-list-marker-size)/2)];
+    @apply ms-[calc(var(--line-list-marker-size)/2-var(--line-list-line-width)/2)]! ps-[calc(var(--outdent-indent-space)-var(--line-list-line-width)/2-var(--line-list-marker-size)/2)]!;
     > dt::before {
       content: "";
       @apply w-[var(--line-list-marker-size)] h-[var(--line-list-marker-size)] inline-block rounded-full bg-current -ms-[var(--outdent-indent-space)] me-[calc(var(--outdent-indent-space)-var(--line-list-marker-size))];
