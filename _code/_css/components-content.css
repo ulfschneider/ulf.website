@@ -30,7 +30,7 @@
   .mermaid {
     svg {
       background: var(--mermaid-canvas);
-      @apply max-h-[var(--embed-max-height)] max-w-full;
+      @apply max-h-(--embed-max-height) max-w-full;
     }
     svg[aria-roledescription="xychart"] > g > rect {
       fill: var(--mermaid-canvas) !important;
@@ -42,12 +42,12 @@
 
   /* echarts */
   .echarts-container {
-    @apply h-[var(--embed-max-height)] w-full;
+    @apply h-(--embed-max-height) w-full;
     &.pie,
     &.radar {
       height: unset;
       aspect-ratio: 1 / 1;
-      @apply max-w-prose max-h-[var(--embed-max-height)];
+      @apply max-w-prose max-h-(--embed-max-height);
     }
   }
 
@@ -151,11 +151,11 @@
 
   section.footnotes {
     ol.footnotes-list {
-      @apply md:-ms-[var(--outdent-indent-space)];
+      @apply md:-ms-(--outdent-indent-space);
     }
 
     ol.footnotes-list:before {
-      @apply md:ps-[var(--outdent-indent-space)];
+      @apply md:ps-(--outdent-indent-space);
     }
   }
 }
