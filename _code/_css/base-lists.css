@@ -77,6 +77,7 @@
   }
 
   /* same spacing as other lists */
+  dt + dd,
   dd + dt,
   dd + dd {
     margin-block-start: var(--list-space);
@@ -134,7 +135,8 @@
   }
 
   /* but paragraphs of one entry stay recognizable */
-  blockquote :is(li, dd) > p + p {
+  blockquote :is(li, dd) > p + p,
+  blockquote :where(dl:has(> dd > p + p)) > dt + dd {
     margin-block-start: var(--list-space);
   }
 }
