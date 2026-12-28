@@ -1,10 +1,25 @@
-/*imports must come first*/
-@import "colors";
+/* Imports must come first. Within a layer, later files win over earlier ones. */
+
+/* design tokens and fonts */
+@import "tokens";
 @import "fonts";
-@import "extend-base";
-@import "extend-components.css";
-@import "extend-utilities";
-@import "forms";
+
+/* base: plain HTML elements, base-lists must be last */
+@import "base-document";
+@import "base-typography";
+@import "base-blocks";
+@import "base-lists";
+
+/* components */
+@import "components-content";
+@import "components-line-list";
+@import "components-controls";
+@import "components-syntax";
+@import "components-forms";
+
+/* utilities */
+@import "utilities";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

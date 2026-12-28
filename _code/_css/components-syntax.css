@@ -1,0 +1,132 @@
+/* Code blocks and PrismJS syntax highlighting */
+
+@layer components {
+  pre[data-language]:not([data-language=""]) {
+    &::before {
+      content: attr(data-language);
+      margin-block-end: theme("spacing.sm");
+      border-block-end-width: 2px;
+      @apply font-body inline-block text-sm border-current pe-base;
+    }
+  }
+
+  pre[data-language] {
+    > code {
+      @apply whitespace-pre block overflow-x-auto;
+    }
+  }
+
+  /* Token colors are defined in tokens.css as --syntax-*.
+     Based on the PrismJS 1.29.0 default theme by Lea Verou (light)
+     and the PrismJS tomorrow theme (dark). */
+
+  .token.comment,
+  .token.block-comment,
+  .token.prolog,
+  .token.doctype,
+  .token.cdata {
+    color: var(--syntax-comment);
+  }
+
+  .token.punctuation {
+    color: var(--syntax-punctuation);
+  }
+
+  .token.namespace {
+    color: var(--syntax-namespace);
+    opacity: 0.7;
+  }
+
+  .token.tag,
+  .token.deleted {
+    color: var(--syntax-tag);
+  }
+
+  .token.boolean,
+  .token.number {
+    color: var(--syntax-number);
+  }
+
+  .token.property,
+  .token.constant,
+  .token.symbol {
+    color: var(--syntax-property);
+  }
+
+  .token.attr-name {
+    color: var(--syntax-attribute);
+  }
+
+  .token.selector,
+  .token.builtin {
+    color: var(--syntax-selector);
+  }
+
+  .token.string,
+  .token.char {
+    color: var(--syntax-string);
+  }
+
+  .token.inserted {
+    color: var(--syntax-inserted);
+  }
+
+  .token.operator,
+  .token.entity,
+  .token.url {
+    color: var(--syntax-operator);
+  }
+
+  .token.atrule,
+  .token.keyword {
+    color: var(--syntax-keyword);
+  }
+
+  .token.attr-value {
+    color: var(--syntax-value);
+  }
+
+  .token.function-name {
+    color: var(--syntax-function-name);
+  }
+
+  .token.function {
+    color: var(--syntax-function);
+  }
+
+  .token.class-name {
+    color: var(--syntax-class);
+  }
+
+  .token.regex,
+  .token.variable {
+    color: var(--syntax-variable);
+  }
+
+  .token.important {
+    color: var(--syntax-important);
+  }
+
+  .token.builtin.class-name {
+    color: var(--syntax-builtin-class);
+  }
+
+  /* strings inside CSS keep one color in both schemes */
+  .language-css .token.string,
+  .style .token.string {
+    color: var(--syntax-css-string);
+  }
+
+  .token.important,
+  .token.bold {
+    font-weight: bold;
+  }
+
+  .token.italic {
+    font-style: italic;
+  }
+
+  .token.entity {
+    cursor: help;
+  }
+}

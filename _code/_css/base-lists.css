@@ -1,0 +1,134 @@
+/* Lists: ul, ol, dl and the spacing of everything inside them */
+
+@layer base {
+  /* ul, ol */
+  ol,
+  ul {
+    @apply flow-y mx-0 list-none p-0;
+  }
+
+  li > ol,
+  li > ul {
+    @apply my-0;
+  }
+
+  li {
+    @apply m-0 p-0 ps-[var(--outdent-indent-space)];
+
+    &::before {
+      @apply inline-block whitespace-nowrap tabular-nums not-italic;
+      float: inline-start; /* lets the space before a <p> collapse */
+      min-width: var(--outdent-indent-space); /* grows for long numbers */
+      margin-inline-start: calc(-1 * var(--outdent-indent-space));
+      padding-inline-end: 0.5em;
+    }
+  }
+
+  ul > li::before {
+    content: "●"; /*•●*/
+    content: "●" / "";
+  }
+
+  ol {
+    counter-reset: ol-counter; /* every list starts its own count */
+  }
+
+  ol > li {
+    counter-increment: ol-counter;
+  }
+
+  ol > li::before {
+    content: counters(ol-counter, ".", decimal) ".";
+  }
+
+  ol > li > ol > li::before {
+    content: counters(ol-counter, ".", decimal);
+  }
+
+  li > p:first-child {
+    @apply inline;
+  }
+
+  ul.reset,
+  ol.reset {
+    @apply my-0 list-none p-0;
+
+    > li {
+      @apply p-0;
+    }
+
+    > li::before {
+      content: none;
+    }
+  }
+
+  /* dl */
+  dl {
+    @apply flow-y mx-0 p-0;
+  }
+
+  dt {
+    @apply font-bold;
+  }
+
+  dd {
+    margin-inline-start: 0;
+    padding-inline-start: var(--outdent-indent-space);
+  }
+
+  /* same spacing as other lists */
+  dd + dt,
+  dd + dd {
+    margin-block-start: var(--list-space);
+  }
+
+  /* :where() keeps p + p spacing intact */
+  dd > :where(p, pre, blockquote, table, figure, dl, ol, ul) {
+    margin-block: var(--list-space);
+  }
+
+  dd > :first-child {
+    margin-block-start: 0;
+  }
+
+  dd > :last-child {
+    margin-block-end: 0;
+  }
+
+  /* dl.row: terms and descriptions side by side */
+  dl.row {
+    display: grid;
+    grid-template-columns: fit-content(40%) 1fr;
+    column-gap: 1em;
+    row-gap: var(--list-space);
+
+    > dt {
+      grid-column: 1;
+      margin: 0;
+    }
+
+    > dd {
+      grid-column: 2;
+      margin: 0;
+      padding: 0;
+    }
+  }
+
+  /* list spacing: relies on this file being imported last of the base files */
+  li:where(:not(.reset > li)) + li {
+    margin-block-start: var(--list-space);
+  }
+
+  li:where(:not(.reset > li))
+    > :is(p, pre, blockquote, table, figure, dl, ol, ul) {
+    margin-block: var(--list-space);
+  }
+
+  blockquote :is(ol, ul),
+  blockquote :is(dt, dd),
+  blockquote dd > :is(p, pre, blockquote, table, figure, dl, ol, ul),
+  blockquote li:nth-child(n), /* :nth-child(n) only raises specificity */
+  blockquote li > :is(p, pre, blockquote, table, figure, dl, ol, ul) {
+    margin-block: 0;
+  }
+}

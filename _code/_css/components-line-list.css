@@ -1,0 +1,80 @@
+/* Line lists: dl, ul and ol connected by a vertical line */
+
+@layer components {
+  :root {
+    --line-list-line-width: var(--line-width);
+    --line-list-marker-size: theme("spacing.sm");
+    --line-list-ol-marker-diameter: var(--outdent-indent-space);
+  }
+
+  /* line list */
+
+  dl.line-list {
+    border-inline-start: var(--line-list-line-width) solid currentColor;
+    @apply !ps-[calc(var(--outdent-indent-space)-var(--line-list-line-width))];
+  }
+
+  dl.line-list.marker {
+    @apply !ms-[calc(var(--line-list-marker-size)/2-var(--line-list-line-width)/2)] !ps-[calc(var(--outdent-indent-space)-var(--line-list-line-width)/2-var(--line-list-marker-size)/2)];
+    > dt::before {
+      content: "";
+      @apply w-[var(--line-list-marker-size)] h-[var(--line-list-marker-size)] inline-block rounded-full bg-current -ms-[var(--outdent-indent-space)] me-[calc(var(--outdent-indent-space)-var(--line-list-marker-size))];
+    }
+  }
+
+  ul.line-list {
+    border-inline-start: var(--line-list-line-width) solid currentColor;
+    @apply ms-0;
+    > li::before {
+      content: "";
+      @apply hidden;
+    }
+
+    > li {
+      @apply ps-[calc(var(--outdent-indent-space)-var(--line-list-line-width))];
+    }
+  }
+
+  ul.line-list.marker {
+    @apply ms-[calc(var(--line-list-marker-size)/2-var(--line-list-line-width)/2)];
+    > li::before {
+      content: "";
+      @apply w-[var(--line-list-marker-size)] h-[var(--line-list-marker-size)] min-w-0 inline-block rounded-full bg-current -ms-[calc(var(--line-list-marker-size)/2+var(--line-list-line-width)/2)] me-[calc(var(--outdent-indent-space)-var(--line-list-marker-size))];
+    }
+    > li {
+      @apply ps-0;
+    }
+  }
+
+  /* ol marker list */
+
+  ol.marker,
+  ol.line-list {
+    counter-reset: ol-marker;
+    margin-inline-start: 0;
+    > li {
+      counter-increment: ol-marker;
+      @apply flex flex-row items-baseline gap-[calc(2*var(--outdent-indent-space)-var(--line-list-ol-marker-diameter))] my-base;
+    }
+    > li::before {
+      content: counter(ol-marker);
+      border: var(--line-list-line-width) solid currentColor;
+      @apply shrink-0 my-0 flex w-[var(--line-list-ol-marker-diameter)] h-[var(--line-list-ol-marker-diameter)] min-w-0 rounded-full p-0 justify-center items-center bg-canvas;
+    }
+    > li.current::before,
+    > li.check::before {
+      @apply text-canvas border-write bg-write text-larger font-bold;
+    }
+    > li.check::before {
+      content: "⎷";
+    }
+  }
+
+  ol.line-list {
+    border-inline-start: var(--line-list-line-width) solid currentColor;
+    @apply ms-[calc((var(--line-list-ol-marker-diameter))/2)];
+    > li {
+      @apply -ms-[calc((var(--line-list-ol-marker-diameter)+var(--line-list-line-width))/2)];
+    }
+  }
+}

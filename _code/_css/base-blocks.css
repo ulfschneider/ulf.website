@@ -1,0 +1,136 @@
+/* Block elements: details, figure, img, table */
+
+@layer base {
+  /* details summary */
+  details > summary {
+    /* Keep the existing indentation width; wrapped text aligns after the sign. */
+    @apply relative block cursor-pointer list-none ps-[var(--outdent-indent-space)];
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      top: 0.5lh;
+      width: 0.75em;
+      border-block-start: 0.1em solid currentColor;
+      transform: translateY(-50%);
+    }
+
+    &::after {
+      transform: translateY(-50%) rotate(90deg);
+    }
+  }
+
+  details[open] > summary::after {
+    transform: translateY(-50%) rotate(0deg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    details > summary::after {
+      transition: transform 150ms ease;
+    }
+  }
+
+  details > summary.marker-end {
+    padding-inline-start: 0;
+    padding-inline-end: var(--outdent-indent-space);
+
+    &::before,
+    &::after {
+      inset-inline-start: auto;
+      inset-inline-end: 0;
+    }
+  }
+
+  /* figure */
+  figure {
+    margin-block: var(--flow-lg);
+    @apply mx-0;
+
+    figcaption {
+      @apply sm:text-pretty meta;
+    }
+
+    figcaption:first-child {
+      @apply flow-b;
+    }
+
+    figcaption:last-child {
+      @apply flow-t;
+    }
+  }
+
+  .split.reverse figure {
+    figcaption:first-child {
+      margin-block-end: 0;
+      @apply flow-t;
+    }
+
+    figcaption:last-child {
+      margin-block-start: 0;
+      @apply flow-b ms-0;
+    }
+  }
+
+  figcaption + * {
+    margin-block-start: 0;
+  }
+
+  /* img */
+  img + img,
+  picture + picture {
+    margin-block-start: var(--flow-md);
+    @apply inline-block;
+  }
+
+  img {
+    @apply object-contain object-left sm:max-h-[80vh] dark:brightness-90 dark:contrast-125 dark:filter;
+  }
+
+  img:dir(rtl) {
+    @apply object-right;
+  }
+
+  /* table */
+  table {
+    margin-block: var(--flow-lg);
+    @apply text-start border-collapse border-y border-write;
+
+    caption {
+      padding-block-end: theme("spacing.sm");
+      @apply sm:text-pretty meta;
+      text-align: inherit;
+    }
+
+    tr {
+      border-block-end-width: 0.5px;
+      @apply border-write;
+    }
+
+    th,
+    td {
+      @apply p-sm align-baseline break-normal;
+    }
+
+    th {
+      @apply font-bold flow-t;
+    }
+
+    th:not([align]) {
+      text-align: inherit;
+    }
+
+    td {
+      @apply font-normal;
+    }
+
+    thead :is(th, td) {
+      @apply align-bottom;
+    }
+  }
+}

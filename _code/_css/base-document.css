@@ -1,0 +1,119 @@
+/* Page-wide defaults: root font size, scrollbar, focus, motion, links */
+
+@layer base {
+  :root {
+    /* percentages respect the reader's browser font size (17px at default) */
+    font-size: 106.25%;
+    line-height: theme(
+      "lineHeight.base"
+    ); /* makes 1rlh one line of body text */
+    scrollbar-color: var(--write) transparent;
+  }
+
+  @media (min-width: theme("screens.md")) {
+    :root {
+      font-size: 112.5%; /* 18px */
+    }
+  }
+
+  @media (min-width: theme("screens.xl")) {
+    :root {
+      font-size: 118.75%; /* 19px */
+    }
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    text-decoration-thickness: 0.05em;
+    text-underline-offset: 0.15em;
+  }
+
+  /* scrollbar: only for browsers without scrollbar-color */
+  @supports not (scrollbar-color: auto) {
+    *::-webkit-scrollbar {
+      width: var(--scrollbar-width);
+    }
+    *::-webkit-scrollbar-thumb {
+      background: var(--write);
+    }
+    *::-webkit-scrollbar-track {
+      background: transparent;
+    }
+  }
+
+  /* focus */
+  *:focus {
+    @apply outline-none;
+  }
+  *:focus-visible:not(:disabled),
+  *:focus[autofocus] {
+    @apply outline-indicator;
+  }
+
+  ::selection {
+    @apply bg-select-canvas text-select-write;
+  }
+
+  /* motion and view transitions */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+      navigation: auto; /* required to enable cross-document view transitions */
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  .appear {
+    animation: fade 0.4s linear reverse;
+  }
+
+  .disappear {
+    animation: fade 0.2s linear forwards;
+  }
+
+  ::view-transition-old(main) {
+    @apply disappear;
+  }
+
+  ::view-transition-new(main) {
+    @apply appear;
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  html {
+    /*https://kilianvalkhof.com/2022/css-html/your-css-reset-needs-text-size-adjust-probably/*/
+    -moz-text-size-adjust: none;
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* links */
+  a:hover {
+    @apply text-primary underline;
+  }
+
+  a:is([href^="http"], [href^="//"]):not([href*="ulfschneider.io"])::after {
+    content: "↗";
+    content: "↗" / ""; /* not read aloud; line above is the fallback */
+    @apply font-normal font-mono;
+  }
+
+  [id],
+  [name] {
+    @apply scroll-my-md;
+  }
+}

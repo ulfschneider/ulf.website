@@ -1,0 +1,159 @@
+/* Rendered content: page layout, contents, footnotes, alerts, embeds */
+
+@layer components {
+  /* content */
+  .content {
+    > :first-child {
+      margin-block-start: 0;
+    }
+    > :last-child {
+      margin-block-end: 0;
+    }
+    > ul,
+    > ol,
+    > details > summary,
+    > blockquote {
+      @apply md:outdent-prose-measure;
+    }
+    a {
+      @apply underline;
+    }
+  }
+
+  /* cooklang */
+
+  .cooklang-ingredients .amount-and-unit {
+    @apply font-bold inline-block;
+  }
+
+  .mermaid {
+    svg {
+      background: var(--mermaid-canvas);
+      @apply max-h-[var(--embed-max-height)] max-w-full;
+    }
+    svg[aria-roledescription="xychart"] > g > rect {
+      fill: var(--mermaid-canvas) !important;
+    }
+    svg[data-aspect-ratio="1"] {
+      @apply max-w-prose;
+    }
+  }
+
+  /* echarts */
+  .echarts-container {
+    @apply h-[var(--embed-max-height)] w-full;
+    &.pie,
+    &.radar {
+      height: unset;
+      aspect-ratio: 1 / 1;
+      @apply max-w-prose max-h-[var(--embed-max-height)];
+    }
+  }
+
+  /* page layout */
+  html:is(.post, .page) {
+    h1,
+    .h1 {
+      @apply text-xl sm:text-3xl tracking-tight;
+    }
+    h2,
+    .h2 {
+      @apply text-lg tracking-tight;
+    }
+    h3,
+    .h3 {
+      @apply text-md tracking-tight;
+    }
+
+    article {
+      h1,
+      h2,
+      h3,
+      .h1,
+      .h2,
+      .h3 {
+        @apply text-base;
+      }
+    }
+  }
+
+  /* table of contents */
+
+  .table-of-contents {
+    margin-block: var(--flow-xl);
+    @apply flex flex-col gap-[.5lh];
+    &::before {
+      content: "Contents";
+      @apply meta;
+    }
+    > ol {
+      @apply md:outdent-prose-measure flow-y-0;
+    }
+  }
+
+  /* scroll table */
+  .scroll-table {
+    margin-block: var(--flow-lg);
+    > table {
+      @apply !my-0;
+    }
+  }
+
+  /* nojs */
+  html.no-js .js {
+    @apply hidden;
+  }
+
+  html.js .no-js {
+    @apply hidden;
+  }
+
+  /* markdown alert */
+  blockquote.markdown-alert * {
+    @apply not-italic;
+  }
+
+  /* markdown-it footnotes */
+
+  hr.footnotes-sep {
+    @apply hidden;
+  }
+
+  .footnote-ref a,
+  .footnote-backref {
+    @apply no-underline;
+  }
+
+  ol.footnotes-list {
+    counter-reset: footnote-counter;
+  }
+
+  ol.footnotes-list::before {
+    content: "Footnotes";
+    @apply h2 block;
+  }
+
+  ol.footnotes-list li {
+    counter-increment: footnote-counter;
+    @apply relative;
+  }
+
+  ol.footnotes-list li::before {
+    content: counter(footnote-counter);
+    @apply normal-nums font-normal;
+  }
+
+  ol.footnotes-list li > p {
+    @apply inline;
+  }
+
+  section.footnotes {
+    ol.footnotes-list {
+      @apply md:-ms-[var(--outdent-indent-space)];
+    }
+
+    ol.footnotes-list:before {
+      @apply md:ps-[var(--outdent-indent-space)];
+    }
+  }
+}

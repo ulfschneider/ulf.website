@@ -1,0 +1,33 @@
+/* Small interactive components: tag, auto complete */
+
+@layer components {
+  /* tag */
+  a.tag {
+    @apply meta border font-normal border-current rounded py-[.2em] px-[.4em] no-underline inline-block hover:!bg-active-button-canvas hover:!text-active-button-write hover:!border-active-button-canvas hover:no-underline;
+  }
+
+  a.tag[aria-current="true"] {
+    @apply bg-button-canvas border-button-canvas text-button-write;
+  }
+
+  /* auto complete */
+  ul.auto-complete-suggestion {
+    @apply border border-current absolute z-10 w-full m-0;
+
+    &::after {
+      content: "";
+      @apply absolute -end-xl h-xl w-1;
+    }
+
+    > li {
+      @apply m-0 px-xs py-sm leading-tight bg-field-canvas cursor-pointer font-normal;
+    }
+    > li::before {
+      @apply hidden;
+    }
+    > li:hover,
+    > li[aria-selected="true"] {
+      @apply bg-active-button-canvas text-active-button-write;
+    }
+  }
+}

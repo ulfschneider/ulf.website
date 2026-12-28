@@ -1,0 +1,142 @@
+/* Design tokens: every value shared across files lives here.
+Tokens used by a single component are defined at the top of that component.
+The color names are mapped to Tailwind classes in tailwind.config.js. */
+
+:root {
+  /* horizontal spacing: use this indent and the Tailwind spacing scale */
+  --outdent-indent-space: 2.25rem; /* the one indentation used everywhere */
+
+  /* vertical spacing: one line of body text, whatever the font size of the
+  element, 1rlh where supported */
+  --text-line: 1.625rem;
+
+  /* The flow scale, in eighths of a line: 2, 3, 5, 8, 13, 21, 34 (Fibonacci).
+  Same steps and proportions as the Tailwind spacing scale, but tied to the
+  line height. Available as classes: flow-xs to flow-2xl. */
+  --flow-xs: calc(2 / 8 * var(--text-line));
+  --flow-sm: calc(3 / 8 * var(--text-line));
+  --flow-base: calc(5 / 8 * var(--text-line));
+  --flow-md: var(--text-line);
+  --flow-lg: calc(13 / 8 * var(--text-line));
+  --flow-xl: calc(21 / 8 * var(--text-line));
+  --flow-2xl: calc(34 / 8 * var(--text-line));
+
+  /* below headings, close to their text */
+  --heading-space: var(--flow-base);
+
+  /* one line and half a line of the element's own text, lh where supported */
+  --flow-space: 1em;
+  --list-space: 0.5em;
+
+  /* sizes */
+  --line-width: 1px; /* thin lines: line lists, inputs, radio, checkbox */
+  --scrollbar-width: 16px;
+  --code-font-size: 0.9em;
+  --embed-max-height: 60vh; /* diagrams and charts */
+
+  /* surfaces and text */
+  --canvas: #f3f8f5;
+  --write: #262626;
+  --meta: #777;
+  --code-canvas: #ddd;
+  --code-write: #262626;
+  --mark-canvas: #f7f7f7;
+  --mark-write: #262626;
+  --mark-highlight: 255 221 64; /* rgb channels, used with varying opacity */
+  --mermaid-canvas: #f3f8f5;
+
+  /* interaction */
+  --primary: #007aff;
+  --select-canvas: var(--primary);
+  --select-write: white;
+  --button-canvas: #262626;
+  --button-write: white;
+  --active-button-canvas: var(--primary);
+  --active-button-write: white;
+  --field-canvas: white;
+  --field-write: var(--write);
+
+  /* palette */
+  --blue: var(--primary);
+  --green: green;
+  --orange: orange;
+  --purple: mediumpurple;
+  --red: red;
+  --yellow: gold;
+
+  /* syntax highlighting */
+  --syntax-comment: slategray;
+  --syntax-punctuation: #999;
+  --syntax-namespace: currentColor;
+  --syntax-tag: #905;
+  --syntax-number: #905;
+  --syntax-property: #905;
+  --syntax-attribute: #690;
+  --syntax-selector: #690;
+  --syntax-string: #690;
+  --syntax-inserted: #690;
+  --syntax-operator: #9a6e3a;
+  --syntax-keyword: #07a;
+  --syntax-value: #07a;
+  --syntax-function-name: currentColor;
+  --syntax-function: #dd4a68;
+  --syntax-class: #dd4a68;
+  --syntax-builtin-class: #dd4a68;
+  --syntax-variable: #e90;
+  --syntax-important: #e90;
+  --syntax-css-string: #9a6e3a;
+}
+
+@supports (height: 1lh) {
+  :root {
+    --flow-space: 1lh;
+    --list-space: 0.5lh;
+  }
+}
+
+@supports (height: 1rlh) {
+  :root {
+    --text-line: 1rlh;
+  }
+}
+
+/* Progressive enhancement: light and dark scheme for browsers that support
+light-dark(). Only tokens that differ between the schemes are listed, so no
+other CSS needs to know about the color scheme. */
+@supports (color: light-dark(black, white)) {
+  :root {
+    color-scheme: light dark;
+
+    --canvas: light-dark(#f7f7f7, #171717);
+    --write: light-dark(#262626, #c3c3c3);
+    --meta: light-dark(#777, #999);
+    --code-canvas: light-dark(#ddd, #333);
+    --code-write: light-dark(#262626, #c3c3c3);
+
+    --primary: light-dark(#007aff, #29c1ff);
+    --button-canvas: light-dark(#262626, #c3c3c3);
+    --button-write: light-dark(white, #262626);
+    --active-button-write: light-dark(white, black);
+    --field-canvas: light-dark(white, #272727);
+
+    --syntax-comment: light-dark(slategray, #999);
+    --syntax-punctuation: light-dark(#999, #ccc);
+    --syntax-namespace: light-dark(currentColor, #e2777a);
+    --syntax-tag: light-dark(#905, #e2777a);
+    --syntax-number: light-dark(#905, #f08d49);
+    --syntax-property: light-dark(#905, #f8c555);
+    --syntax-attribute: light-dark(#690, #e2777a);
+    --syntax-selector: light-dark(#690, #cc99cd);
+    --syntax-string: light-dark(#690, #7ec699);
+    --syntax-inserted: light-dark(#690, var(--green));
+    --syntax-operator: light-dark(#9a6e3a, #67cdcc);
+    --syntax-keyword: light-dark(#07a, #cc99cd);
+    --syntax-value: light-dark(#07a, #7ec699);
+    --syntax-function-name: light-dark(currentColor, #6196cc);
+    --syntax-function: light-dark(#dd4a68, #f08d49);
+    --syntax-class: light-dark(#dd4a68, #f8c555);
+    --syntax-builtin-class: light-dark(#dd4a68, #cc99cd);
+    --syntax-variable: light-dark(#e90, #7ec699);
+    --syntax-important: light-dark(#e90, #cc99cd);
+  }
+}

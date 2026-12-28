@@ -55,7 +55,7 @@ export default {
       xs: "0.38rem",
       sm: "0.62rem",
       base: "1rem",
-      md: "1.62rem",
+      md: "1.625rem",
       lg: "2.62rem",
       xl: "4.25rem",
       "2xl": "6.88rem",

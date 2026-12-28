@@ -1,0 +1,162 @@
+/* Text: headings, paragraphs, quotes, inline elements, rules, code */
+
+@layer base {
+  /* headings */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .h1,
+  .h2,
+  .h3,
+  .h4,
+  .h5,
+  .h6 {
+    @apply text-base font-semibold font-display sm:text-balance;
+  }
+
+  h2,
+  .h2 {
+    margin-block-start: var(--flow-xl);
+    margin-block-end: var(--heading-space);
+  }
+
+  h3,
+  h4,
+  h5,
+  h6,
+  .h3,
+  .h4,
+  .h5,
+  .h6 {
+    margin-block-start: var(--flow-lg);
+    margin-block-end: var(--heading-space);
+  }
+
+  /* a heading directly below another one belongs to it */
+  :is(h2, h3, h4, h5) + :is(h3, h4, h5, h6) {
+    margin-block-start: 0;
+  }
+
+  /* text blocks start as close to their heading as a paragraph does */
+  :is(h2, h3, h4, h5, h6) + :is(ul, ol, dl, blockquote, pre) {
+    margin-block-start: 0;
+  }
+
+  /* paragraphs */
+  p {
+    @apply my-0 indent-0 sm:text-pretty;
+  }
+
+  p + p {
+    margin-block-start: var(--flow-space);
+  }
+
+  /* quote and blockquote */
+  q {
+    @apply italic;
+    quotes: auto; /* follows the lang attribute */
+  }
+
+  blockquote {
+    margin-inline: 0;
+    padding-inline-start: calc(
+      var(--outdent-indent-space) - theme("borderWidth.2")
+    );
+    @apply flow-y border-s-2 border-current italic;
+  }
+
+  blockquote > header,
+  blockquote > footer {
+    @apply flow-y sm:text-pretty meta not-italic;
+  }
+
+  address {
+    @apply not-italic font-normal;
+  }
+
+  /* typography */
+  cite {
+    @apply font-bold not-italic;
+  }
+
+  .text-smaller {
+    font-size: 0.875em;
+  }
+
+  kbd {
+    @apply meta border border-current shadow-sm rounded-sm px-[0.2em] font-normal;
+  }
+
+  mark,
+  .mark {
+    background:
+      linear-gradient(
+        100deg,
+        rgb(var(--mark-highlight) / 0) 0.9%,
+        rgb(var(--mark-highlight) / 1) 2.4%,
+        rgb(var(--mark-highlight) / 0.5) 5.8%,
+        rgb(var(--mark-highlight) / 0.2) 93%,
+        rgb(var(--mark-highlight) / 0.7) 96%,
+        rgb(var(--mark-highlight) / 0) 98%
+      ),
+      linear-gradient(
+        180deg,
+        rgb(var(--mark-highlight) / 0) 0%,
+        rgb(var(--mark-highlight) / 0.3) 7.9%,
+        rgb(var(--mark-highlight) / 0) 15%
+      );
+    @apply text-mark-write;
+    border-radius: 0.125em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    mark,
+    .mark {
+      border-radius: 0;
+      background-image: none; /* removes the light-mode gradient */
+      @apply bg-mark-canvas text-mark-write;
+    }
+  }
+
+  /* hr */
+  hr {
+    @apply border-0 block h-fit;
+  }
+
+  hr::before {
+    content: "* * *";
+    content: "* * *" / "";
+    margin-block: var(--flow-xl);
+    @apply block text-center;
+  }
+
+  /* code */
+  pre {
+    @apply overflow-x-auto;
+    margin-block: var(--flow-md);
+    font-size: var(--code-font-size);
+  }
+
+  pre,
+  pre > code {
+    @apply whitespace-pre-wrap break-long-words font-mono leading-normal font-normal;
+    word-spacing: normal;
+    tab-size: 4;
+    -webkit-hyphens: none;
+    hyphens: none;
+  }
+
+  pre > code {
+    font-size: 1em; /* avoids shrinking twice */
+  }
+
+  code:not(pre code) {
+    font-size: var(--code-font-size);
+    @apply font-mono font-normal bg-code-canvas text-code-write;
+  }
+}
