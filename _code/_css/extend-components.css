@@ -190,7 +190,7 @@
   /* table of contents */
 
   .table-of-contents {
-    @apply my-xl;
+    @apply my-xl flex flex-col gap-[.5lh];
     &::before {
       content: "Contents";
       @apply meta;
