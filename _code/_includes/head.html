@@ -100,6 +100,12 @@
 <link rel="manifest" href="/site.webmanifest" />
 
 <!-- SEO and feed -->
+{%- comment -%} lists of posts have no text of their own {%- endcomment -%} {%-
+assign description = "" -%} {%- if abstract or docType != "blog" and docType !=
+"gallery" -%} {%- assign description = content | description: abstract -%} {%-
+endif -%} {%- if description != "" -%}
+<meta name="description" content="{{description}}" />
+{%- endif -%}
 <link rel="canonical" href="{{site.origin}}{{page.url}}" />
 <link
   rel="alternate"
@@ -115,11 +121,8 @@
 <meta property="og:type" content="website" />
 
 <meta property="og:locale" content="{{site.locale}}" />
-{%- if abstract != nil and abstract != "" -%}
-<meta
-  property="og:description"
-  content="{{abstract | strip_html | strip_quotes }}"
-/>
+{%- if description != "" -%}
+<meta property="og:description" content="{{description}}" />
 {%- endif -%} {%- assign ogimg = content | og_image -%}
 <meta property="og:image" content="{{ogimg.src}}" />
 {%- if ogimg.alt != nil and ogimg.alt != "" -%}

@@ -2,6 +2,7 @@ import dayjs from "dayjs"
 import { capitalize } from "lodash-es"
 import site from "../_data/site.mjs"
 import { isGallery, openGraphImage } from "./collections.mjs"
+import { getDescription } from "./description.mjs"
 
 export function configureFilters(eleventyConfig) {
   eleventyConfig.addFilter("iso_date", (date) => dayjs(date).format())
@@ -31,6 +32,7 @@ export function configureFilters(eleventyConfig) {
     }
   })
   eleventyConfig.addFilter("og_image", (html) => openGraphImage(html))
+  eleventyConfig.addFilter("description", getDescription)
   eleventyConfig.addFilter("strip_quotes", (content) =>
     content.replace(/"|'/gi, "")
   )
