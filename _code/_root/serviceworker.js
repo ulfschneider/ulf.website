@@ -31,16 +31,17 @@ const NETWORK_TIMEOUT_MILLIS = 3000
 
 const REVALIDATE_AFTER_MINUTES = 5
 
-function makeCacheName(cacheType) {
-  return `${CACHE_NAME ? CACHE_NAME + "-" : ""}${cacheType}${CACHE_VERSION}`
+//Caches without a version survive a deploy
+function makeCacheName(cacheType, version = "") {
+  return `${CACHE_NAME ? CACHE_NAME + "-" : ""}${cacheType}${version}`
 }
 
-const SCRIPT_CACHE_NAME = makeCacheName("script")
-const HTML_CACHE_NAME = makeCacheName("html")
-const CSS_CACHE_NAME = makeCacheName("css")
+const SCRIPT_CACHE_NAME = makeCacheName("script", CACHE_VERSION)
+const HTML_CACHE_NAME = makeCacheName("html", CACHE_VERSION)
+const CSS_CACHE_NAME = makeCacheName("css", CACHE_VERSION)
 const IMAGE_CACHE_NAME = makeCacheName("image")
 const FONT_CACHE_NAME = makeCacheName("font")
-const JSON_CACHE_NAME = makeCacheName("json")
+const JSON_CACHE_NAME = makeCacheName("json", CACHE_VERSION)
 
 //maxAgeMinutes < 0: do not use the cache
 //maxAgeMinutes = 0: cache forever
@@ -68,7 +69,8 @@ const CACHE_SETTINGS = {
   },
   [IMAGE_CACHE_NAME]: {
     maxAgeMinutes: 60 * 24 * 10, //expire images after 10 days
-    maxItems: 100 //cache this amount of images, not more
+    maxItems: 100, //cache this amount of images, not more
+    revalidate: true //except for converted images, see isVersioned
   }
 }
 
@@ -217,13 +219,14 @@ function shouldRevalidate(request, cached) {
 }
 
 //Files with the build timestamp in their name never change,
-//a deploy creates new names
+//a deploy creates new names. The same is true for converted images,
+//their name depends on the content, like /img/zvzBBZsIPb-900.webp
 function isVersioned(request) {
-  const url = new URL(request.url)
+  const { origin, pathname } = new URL(request.url)
   return (
-    CACHE_VERSION != "" &&
-    url.origin == location.origin &&
-    url.pathname.includes(CACHE_VERSION)
+    origin == location.origin &&
+    ((CACHE_VERSION != "" && pathname.includes(CACHE_VERSION)) ||
+      /^\/img\/[\w-]{10}-\d+\.(webp|svg)$/.test(pathname))
   )
 }
 

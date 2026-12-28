@@ -61,23 +61,7 @@ export default async function (eleventyConfig) {
   // ignore the assets folder for templating
   eleventyConfig.ignores.add("content/assets/**")
 
-  eleventyConfig.addPassthroughCopy(
-    { "_code/_fonts": "fonts" },
-    {
-      overwrite: true,
-      rename: (filePath) => {
-        if (!path.basename(filePath)) {
-          return filePath
-        }
-
-        return (
-          path.basename(filePath, path.extname(filePath)) +
-          site.buildTimestamp +
-          path.extname(filePath)
-        )
-      }
-    }
-  )
+  eleventyConfig.addPassthroughCopy({ "_code/_fonts": "fonts" })
   eleventyConfig.addPassthroughCopy(
     { "_code/_css/": "css" },
     {
