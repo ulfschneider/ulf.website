@@ -1,3 +1,5 @@
+import chalk from "chalk"
+import { execSync } from "node:child_process"
 import { createHash } from "node:crypto"
 import fs from "node:fs"
 import path from "node:path"
@@ -16,13 +18,45 @@ const useFingerprints = process.env.ELEVENTY_RUN_MODE === "build"
 
 const fingerprints = new Map()
 
+export function configureAssets(eleventyConfig) {
+  eleventyConfig.addPassthroughCopy(
+    { "_code/_fonts": "fonts" },
+    copyOptions("fonts")
+  )
+  eleventyConfig.addPassthroughCopy(
+    { "_code/_css/": "css" },
+    {
+      ...copyOptions("css"),
+      filter: ["style.css"],
+      transform: transformAsset
+    }
+  )
+  eleventyConfig.addPassthroughCopy(
+    { "_code/_js/": "js" },
+    {
+      ...copyOptions("js"),
+      transform: (src) => (isScript(src) ? transformAsset(src) : null)
+    }
+  )
+  eleventyConfig.addFilter("asset", assetUrl)
+
+  eleventyConfig.addPassthroughCopy(
+    { "_code/_root": "." },
+    {
+      overwrite: true,
+      transform: (src) =>
+        isScript(src) ? transformFile(prepareServiceWorker) : null
+    }
+  )
+}
+
 //Must be called when a build starts
 export function resetAssets() {
   fingerprints.clear()
 }
 
 //"/css/style.css" -> "/css/style-1a2b3c4d.css"
-export function assetUrl(url) {
+function assetUrl(url) {
   if (!useFingerprints) {
     return url
   }
@@ -39,7 +73,7 @@ export function assetUrl(url) {
 }
 
 //The urls of all styles, scripts and fonts
-export function allAssetUrls() {
+function allAssetUrls() {
   const list = (folder, pattern) =>
     fs
       .readdirSync(FOLDERS[folder])
@@ -54,7 +88,7 @@ export function allAssetUrls() {
 }
 
 //Changes when any style, script or font changes
-export function assetVersion() {
+function assetVersion() {
   return createHash("sha256")
     .update(allAssetUrls().join())
     .digest("hex")
@@ -62,7 +96,7 @@ export function assetVersion() {
 }
 
 //For the passthrough copy of a folder
-export function copyOptions(folder) {
+function copyOptions(folder) {
   return {
     overwrite: true,
     rename: (filePath) =>
@@ -90,20 +124,20 @@ function prepareContent(file, content) {
   return content
 }
 
-export function transformAsset(file) {
+function transformAsset(file) {
   return transformFile(async (content) => {
     const prepared = prepareContent(file, content)
     return isScript(file) ? (await minify(prepared)).code : prepared
   })
 }
 
-export function isScript(file) {
+function isScript(file) {
   return /\.m?js$/.test(file)
 }
 
 //Transforms a file as a whole. Streams deliver large files in pieces,
 //which would break replacements and minification.
-export function transformFile(transform) {
+function transformFile(transform) {
   const chunks = []
   return through(
     (chunk, enc, done) => {
@@ -117,4 +151,31 @@ export function transformFile(transform) {
       }, done)
     }
   )
+}
+
+// get the settings into the service worker,
+// only what it needs, because the file is public
+async function prepareServiceWorker(content) {
+  const settings = {
+    cache: {
+      ...site.cache,
+      preCacheUrls: [...site.cache.preCacheUrls, assetUrl("/css/style.css")]
+    },
+    buildTimestamp: site.buildTimestamp,
+    assets: allAssetUrls(),
+    assetVersion: assetVersion()
+  }
+  const prepared = content
+    .toString()
+    .replace(/let site = \{\}/, () => `let site = ${JSON.stringify(settings)}`)
+  return (await minify(prepared)).code
+}
+
+export function prepareTailwind() {
+  console.log(chalk.cyan.bold("\nPrepare Tailwind CSS"))
+  execSync("npm run build:css", {
+    cwd: "./",
+    encoding: "utf-8",
+    stdio: "inherit"
+  })
 }

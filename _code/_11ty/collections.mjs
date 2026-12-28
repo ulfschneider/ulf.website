@@ -1,6 +1,7 @@
 import dayjs from "dayjs"
 import path from "node:path"
 import site from "../_data/site.mjs"
+import { getMarkdownLib } from "./markdown.mjs"
 
 const tagIntros = new Map()
 
@@ -358,4 +359,110 @@ export function getImagesByTag(collection, collectionsApi, markdownLib) {
   }
 
   return formatResults(dataByTag)
+}
+
+function getRecent(collectionsApi) {
+  let recentPublishedDate
+  return collectionsApi
+    .getAllSorted()
+    .reverse()
+    .filter((item) => {
+      if (!isLive(item)) {
+        return false
+      }
+      if (!recentPublishedDate) {
+        recentPublishedDate = dayjs(item.data.publishedDate).format(
+          "YYYY-MM-DD"
+        )
+        return true
+      } else if (
+        recentPublishedDate ==
+        dayjs(item.data.publishedDate).format("YYYY-MM-DD")
+      ) {
+        return true
+      } else {
+        return false
+      }
+    })
+}
+
+export function configureCollections(eleventyConfig) {
+  eleventyConfig.addCollection("livePosts", (collectionsApi) => {
+    //all live posts
+    return collectionsApi
+      .getAllSorted()
+      .filter((item) => isLive(item))
+      .reverse()
+  })
+
+  eleventyConfig.addCollection("pinned", (collectionsApi) => {
+    let recent = getRecent(collectionsApi)
+    //all pinned posts
+    return collectionsApi
+      .getAllSorted()
+      .filter((item) => isLive(item))
+      .filter((item) => isPinned(item))
+      .filter((item) => !recent.includes(item))
+      .reverse()
+  })
+
+  eleventyConfig.addCollection("rssPosts", (collectionsApi) => {
+    //all live posts
+    return [
+      ...collectionsApi
+        .getAllSorted()
+        .filter((item) => isLive(item) && item.data.rss)
+        .reverse()
+    ].slice(0, 50)
+  })
+
+  eleventyConfig.addCollection("siteTags", (collectionsApi) => {
+    //all live posts
+    const tags = new Set()
+    collectionsApi
+      .getAllSorted()
+      .filter((item) => isLive(item))
+      .map((item) => {
+        if (item.data.tags?.length) {
+          tags.add(...item.data.tags)
+        }
+      })
+
+    return sortTags(["", ...tags])
+  })
+
+  eleventyConfig.addCollection("postsByTagAndYear", (collectionsApi) => {
+    //all live posts
+    const livePosts = collectionsApi
+      .getAllSorted()
+      .filter((item) => isLive(item))
+      .reverse()
+
+    const postsByTagAndYear = getItemsByTagAndYear(
+      livePosts,
+      collectionsApi,
+      getMarkdownLib()
+    )
+
+    return postsByTagAndYear
+  })
+
+  eleventyConfig.addCollection("imagesByTag", (collectionsApi) => {
+    const livePosts = collectionsApi
+      .getAllSorted()
+      .filter((item) => isLive(item))
+      .reverse()
+
+    const imagesByTag = getImagesByTag(
+      livePosts,
+      collectionsApi,
+      getMarkdownLib()
+    )
+
+    return imagesByTag
+  })
+
+  eleventyConfig.addCollection("recentNotes", (collectionsApi) => {
+    return getRecent(collectionsApi)
+  })
 }
