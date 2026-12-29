@@ -5,26 +5,24 @@ draft: true
 @from
 : Lucy Letter
 : 27 Writing Avenue
-: Garden Town, 12345
+: 12345 Garden Town
 
 @to
 : Ernie English
 : 78 Reading Lane
-: Read City, 34567
+: 34567 Read City
 
 @date
 : April 15, 2021
 
-# A letter
+Dear Ernie,
 
-Dear Mr. English,
+thank you for your last letter. It arrived on a rainy morning, and I read it twice before the kettle had boiled. You asked how the garden is doing, and I am happy to report that the beans have finally reached the top of the fence.
 
-The first paragraph of a typical business letter is used to state the main point of the letter. Begin with a friendly opening, then quickly transition into the purpose of your letter. Use a couple of sentences to explain the purpose, but do not go in to detail until the next paragraph.
+I have started to write in the mornings again. One page a day, by the open window, before anyone else is awake. Some of these pages are for you, and I will send them once they are worth the postage.
 
-Beginning with the second paragraph, state the supporting details to justify your purpose. A few short paragraphs within the body of the letter should be enough to support your reasoning.
+Please bring your old dictionary when you visit in May. We have a word to settle.
 
-Finally, in the closing paragraph, briefly restate your purpose and why it is important. If the purpose of your letter is employment related, consider ending your letter with your contact information. However, if the purpose is informational, think about closing with gratitude for the reader's time.
-
-Sincerely,
+Yours sincerely,
 
 Lucy Letter
