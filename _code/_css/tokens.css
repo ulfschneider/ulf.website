@@ -4,7 +4,8 @@ The color names are mapped to Tailwind classes in theme.css. */
 
 :root {
   /* horizontal spacing: use this indent and the Tailwind spacing scale */
-  --outdent-indent-space: 2.25rem; /* the one indentation used everywhere */
+  --outdent-indent-space: 2.62rem; /* the one indentation used everywhere: the
+  golden ratio squared, wide enough for numbers with two digits */
 
   /* vertical spacing: one line of body text, whatever the font size of the
   element, 1rlh where supported */
@@ -24,7 +25,11 @@ The color names are mapped to Tailwind classes in theme.css. */
   /* below headings, close to their text */
   --heading-space: var(--flow-base);
 
-  /* one line and half a line of the element's own text, lh where supported */
+  /* between a caption and its figure */
+  --caption-space: calc(var(--text-line) / 2);
+
+  /* one line of the element's own text, and half a line inside of lists and
+  quotes, lh where supported */
   --flow-space: 1em;
   --list-space: 0.5em;
 

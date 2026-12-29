@@ -94,7 +94,10 @@
 
   /* scroll table */
   .scroll-table {
-    margin-block: var(--flow-lg);
+    margin-block: var(--block-space, var(--flow-lg));
+    :is(h2, h3, h4, h5, h6) + & {
+      margin-block-start: 0;
+    }
     > table {
       @apply my-0!;
     }

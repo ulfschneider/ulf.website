@@ -4,7 +4,7 @@
   :root {
     --line-list-line-width: var(--line-width);
     --line-list-marker-size: var(--spacing-sm);
-    --line-list-ol-marker-diameter: var(--outdent-indent-space);
+    --line-list-ol-marker-diameter: 2.25rem;
   }
 
   /* line list */

@@ -49,7 +49,7 @@
 
   /* figure */
   figure {
-    margin-block: var(--flow-lg);
+    margin-block: var(--block-space, var(--flow-lg));
     @apply mx-0;
 
     figcaption {
@@ -57,23 +57,22 @@
     }
 
     figcaption:first-child {
-      @apply flow-b;
+      margin-block-end: var(--caption-space);
     }
 
     figcaption:last-child {
-      @apply flow-t;
+      margin-block-start: var(--caption-space);
     }
   }
 
   .split.reverse figure {
     figcaption:first-child {
-      margin-block-end: 0;
-      @apply flow-t;
+      margin-block: var(--caption-space) 0;
     }
 
     figcaption:last-child {
-      margin-block-start: 0;
-      @apply flow-b ms-0;
+      margin-block: 0 var(--caption-space);
+      @apply ms-0;
     }
   }
 
@@ -98,7 +97,7 @@
 
   /* table */
   table {
-    margin-block: var(--flow-lg);
+    margin-block: var(--block-space, var(--flow-lg));
     @apply text-start border-collapse border-y border-write;
 
     caption {

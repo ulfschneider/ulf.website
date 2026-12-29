@@ -1,15 +1,38 @@
-/* Lists: ul, ol, dl and the spacing of everything inside them */
+/* Lists: ul, ol, dl and the spacing of everything inside lists and quotes */
 
 @layer base {
+  /* Lists and quotes set --block-space for everything inside of them.
+  Outside of them it is not set, and each block uses its own default. */
+  li,
+  dt,
+  dd,
+  blockquote > * {
+    --block-space: var(--list-space);
+  }
+
+  li + li,
+  dt + dd,
+  dd + dt,
+  dd + dd {
+    margin-block-start: var(--block-space);
+  }
+
+  /* not for other blocks in dd: they may follow plain text, which selectors cannot see */
+  dd > :is(p, figure):first-child,
+  blockquote > :first-child {
+    margin-block-start: 0;
+  }
+
+  dd > :is(p, figure):last-child,
+  blockquote > :last-child {
+    margin-block-end: 0;
+  }
+
   /* ul, ol */
   ol,
   ul {
-    @apply flow-y mx-0 list-none p-0;
-  }
-
-  li > ol,
-  li > ul {
-    @apply my-0;
+    margin-block: var(--block-space, var(--flow-space));
+    @apply mx-0 list-none p-0;
   }
 
   li {
@@ -54,6 +77,8 @@
     @apply my-0 list-none p-0;
 
     > li {
+      --block-space: initial;
+      margin-block: 0;
       @apply p-0;
     }
 
@@ -64,7 +89,8 @@
 
   /* dl */
   dl {
-    @apply flow-y mx-0 p-0;
+    margin-block: var(--block-space, var(--flow-space));
+    @apply mx-0 p-0;
   }
 
   dt {
@@ -74,26 +100,6 @@
   dd {
     margin-inline-start: 0;
     padding-inline-start: var(--outdent-indent-space);
-  }
-
-  /* same spacing as other lists */
-  dt + dd,
-  dd + dt,
-  dd + dd {
-    margin-block-start: var(--list-space);
-  }
-
-  dd > :is(p, pre, blockquote, table, figure, dl, ol, ul) {
-    margin-block: var(--list-space);
-  }
-
-  /* Not for other blocks: they may follow plain text, which selectors cannot see */
-  dd > :is(p, figure):first-child {
-    margin-block-start: 0;
-  }
-
-  dd > :is(p, figure):last-child {
-    margin-block-end: 0;
   }
 
   /* dl.row: terms and descriptions side by side */
@@ -113,30 +119,5 @@
       margin: 0;
       padding: 0;
     }
-  }
-
-  /* list spacing: relies on this file being imported last of the base files */
-  li:where(:not(.reset > li)) + li {
-    margin-block-start: var(--list-space);
-  }
-
-  li:where(:not(.reset > li))
-    > :is(p, pre, blockquote, table, figure, dl, ol, ul) {
-    margin-block: var(--list-space);
-  }
-
-  /* lists in quotes are compact */
-  blockquote :is(ol, ul, dl),
-  blockquote :is(dt, dd),
-  blockquote dd > :is(p, pre, blockquote, table, figure, dl, ol, ul),
-  blockquote li:nth-child(n), /* :nth-child(n) only raises specificity */
-  blockquote li > :is(p, pre, blockquote, table, figure, dl, ol, ul) {
-    margin-block: 0;
-  }
-
-  /* but paragraphs of one entry stay recognizable */
-  blockquote :is(li, dd) > p + p,
-  blockquote :where(dl:has(> dd > p + p)) > dt + dd {
-    margin-block-start: var(--list-space);
   }
 }
