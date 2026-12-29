@@ -46,6 +46,11 @@ topics:
       - /2025-05-17-bike-bleed/
       - /2022-02-06-how-to-change-an-inner-tube/
       - /2025-04-20-fairlight-torque/
+  - title: Tools
+    urls:
+      - /tools/ia-letter/
+      - /tools/plex/
+      - /tools/qrvc/
 ---
 
 {% if collections.pinned.length > 0 %}
