@@ -5,7 +5,7 @@ abstract: |
 
   Along the way I couldn't resist to write two markdown-it plugins, allowing to integrate the charting solutions into your [Markdown](https://daringfireball.net/projects/markdown/syntax) writing:
 
-  - [markdown-it-mermaid-server](https://www.npmjs.com/package/markdown-it-mermaid-server). **New in December 2026**: Version 1.0 renders the charts with Mermaid 13 and does not need a browser for it any more. This makes builds simpler and faster, and the charts can follow the colors, the dark mode, and the typeface of your website.
+  - [markdown-it-mermaid-server](https://www.npmjs.com/package/markdown-it-mermaid-server). **New in December 2026**: Version 1.0 uses Mermaid 13. Builds are a lot simpler and faster, with fewer dependencies, and the charts can follow the colors, the dark mode, and the typeface of your website.
   - [markdown-it-responsive-echarts](https://www.npmjs.com/package/markdown-it-responsive-echarts).
 
   This document is my current state of learning the topic. All example charts are rendered by the mentioned plugins.
@@ -386,7 +386,7 @@ The switch between light and dark mode is done with the CSS function [<cite>ligh
 
 The SVG is generated only once, during the build, and does not contain a light and a dark version. It refers to the custom properties, and the browser fills in the matching colors, also when the system setting changes while the page is open.
 
-The plugin got simpler as well. Mermaid 13 does not need a browser to render the charts, therefore Playwright and the download of Chromium are gone from my build. Mermaid is now a separate dependency, and can be updated without waiting for a new version of the plugin.
+Builds got a lot simpler, too. They are faster, have fewer dependencies, and there is nothing to set up besides installing the plugin and Mermaid. You can update Mermaid at any time, without waiting for a new version of the plugin.
 
 It is still not perfect. Some diagram types have fixed colors, which need additional CSS to be legible in dark mode, and the font sizes continue to vary between the chart types. But I'm not limited to the default styles any more.
 
