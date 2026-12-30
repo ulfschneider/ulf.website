@@ -27,16 +27,72 @@
     @apply font-bold inline-block;
   }
 
+  /* Mermaid charts are transparent and use the text color of the page, in both
+  color schemes. The SVGs contain fixed colors, but let them be replaced with
+  --mermaid-* properties. Where there is no property, the shapes are styled. */
   .mermaid {
+    --mermaid-textColor: var(--write);
+    --mermaid-primaryTextColor: var(--write);
+    --mermaid-nodeTextColor: var(--write);
+    --mermaid-titleColor: var(--write);
+    --mermaid-flowchartEdgeLabelColor: var(--write);
+    --mermaid-erEdgeLabelColor: var(--write);
+    --mermaid-lineColor: var(--write);
+
+    /* the color behind labels on lines, to interrupt the line */
+    --mermaid-background: var(--canvas);
+    --mermaid-mainBkg: var(--canvas);
+    --mermaid-taskBkgColor: var(--canvas);
+    --mermaid-clusterBkg: transparent;
+    --mermaid-xyChartBackgroundColor: transparent;
+    --mermaid-dropShadow: none;
+
     svg {
-      background: var(--mermaid-canvas);
       @apply max-h-(--embed-max-height) max-w-full;
-    }
-    svg[aria-roledescription="xychart"] > g > rect {
-      fill: var(--mermaid-canvas) !important;
     }
     svg[data-aspect-ratio="1"] {
       @apply max-w-prose;
+    }
+
+    /* Mermaid uses the class label, too, which is bold in forms */
+    .label,
+    .commit-label {
+      font-weight: var(--font-weight-normal);
+    }
+
+    /* shapes with a fixed pale color, unreadable with light text */
+    :is([data-color-id], .mindmap-node)
+      > :is(rect, path, polygon, circle, ellipse):not([fill="none"]),
+    rect.actor,
+    .branchLabelBkg {
+      fill: var(--canvas);
+    }
+
+    /* flowcharts in a single color, the one of the text */
+    svg.mermaid-flowchart {
+      --mermaid-nodeBorder: var(--write);
+
+      .cluster > rect {
+        stroke: var(--write);
+      }
+    }
+
+    /* more contrast for the text on slices */
+    .pieCircle {
+      fill-opacity: 0.65;
+    }
+
+    /* Sankey: the inline blend mode hides the links on a dark canvas, and
+    labels can be on top of links and nodes */
+    .link {
+      mix-blend-mode: normal !important;
+      stroke-opacity: 0.3;
+    }
+    .node-labels text {
+      paint-order: stroke;
+      stroke: var(--canvas);
+      stroke-width: 3px;
+      stroke-linejoin: round;
     }
   }
 

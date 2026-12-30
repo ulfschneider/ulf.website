@@ -16,9 +16,11 @@ import markdownItRSSFriendlyGitHubAlerts from "markdown-it-rss-friendly-github-a
 import markdownItScrolltable from "markdown-it-scrolltable"
 import markdownItTableOfContents from "markdown-it-table-of-contents"
 import markdownItTrimmer from "markdown-it-trimmer"
+import mermaid from "mermaid"
 
 import prismLanguages from "../_data/prism-languages.mjs"
 import echartsOptions from "./echarts-options.mjs"
+import mermaidFont from "./mermaid-font.json" with { type: "json" }
 
 let markdownLib
 
@@ -56,6 +58,17 @@ export function configureMarkdown(eleventyConfig) {
     mdLib.use(markdownItMathjax)
     mdLib.use(markdownItScrolltable)
 
+    // Use the font of the blog in charts. Mermaid needs the widths of the letters
+    // to size the shapes. When the font files change, create the widths again:
+    // npx mermaid font-table _code/_fonts/iAWriterQuattroS-Regular.woff2 --bold _code/_fonts/iAWriterQuattroS-Bold.woff2 --family "iA Writer Quattro" --ranges latin-ext -o _code/_11ty/mermaid-font.json
+    mermaid.initialize({
+      fontFamily: '"iA Writer Quattro", sans-serif',
+      fontTables: [mermaidFont],
+      // small enough to not be scaled down, for labels in the size of other charts
+      radar: { width: 440, height: 440 },
+      themeVariables: { radar: { axisLabelFontSize: 14, legendFontSize: 14 } }
+    })
+    await mermaid.preload({})
     mdLib.use(markdownItMermaidServer, { throwOnError: true })
 
     mdLib.use(markdownItEcharts, echartsOptions)

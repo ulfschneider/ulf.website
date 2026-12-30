@@ -48,7 +48,6 @@ The color names are mapped to Tailwind classes in theme.css. */
   --mark-canvas: #f7f7f7;
   --mark-write: #262626;
   --mark-highlight: 255 221 64; /* rgb channels, used with varying opacity */
-  --mermaid-canvas: #f3f8f5;
 
   /* interaction */
   --primary: #007aff;
