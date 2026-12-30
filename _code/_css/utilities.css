@@ -80,7 +80,9 @@ ones that are not used. */
 
 /* text and focus */
 @utility meta {
-  @apply text-sm font-mono;
+  @apply font-mono;
+  font-size: smaller; /* than the text around it */
+  line-height: var(--leading-base);
 }
 
 @utility text-smaller {

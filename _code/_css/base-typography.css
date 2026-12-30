@@ -100,6 +100,11 @@
     line-height: 0; /* keep the distance between lines */
   }
 
+  /* the text of buttons is small already */
+  :is(button, .button) kbd {
+    font-size: inherit;
+  }
+
   /* Measure the box from the capitals to the baseline, which centers them with any font */
   @supports (text-box: trim-both cap alphabetic) {
     kbd {
