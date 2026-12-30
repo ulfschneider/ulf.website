@@ -56,12 +56,7 @@ export function configureMarkdown(eleventyConfig) {
     mdLib.use(markdownItMathjax)
     mdLib.use(markdownItScrolltable)
 
-    eleventyConfig.ignores.add("_mermaidTmp/")
-    mdLib.use(markdownItMermaidServer, {
-      workingFolder: "_mermaidTmp",
-      clearWorkingFolder: true,
-      throwOnError: true
-    })
+    mdLib.use(markdownItMermaidServer, { throwOnError: true })
 
     mdLib.use(markdownItEcharts, echartsOptions)
 
