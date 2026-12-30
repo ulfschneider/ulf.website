@@ -74,6 +74,16 @@
     @apply sm:text-pretty meta not-italic;
   }
 
+  /* Half a line of the text, also when the quote is plain text without a <p>. Selectors
+  cannot see that text, so header and footer count as the first and last child then. */
+  blockquote > header:first-child {
+    margin-block-end: var(--caption-space);
+  }
+
+  blockquote > footer:last-child {
+    margin-block-start: var(--caption-space);
+  }
+
   address {
     @apply not-italic font-normal;
   }
@@ -84,7 +94,18 @@
   }
 
   kbd {
-    @apply meta border border-current shadow-xs rounded-xs px-[0.2em] font-normal;
+    @apply border border-current rounded-xs px-[0.2em] font-normal whitespace-nowrap;
+    font-family: system-ui, sans-serif; /* has the symbols of the keys, like ⌘ and ⇧ */
+    font-size: 0.875em;
+    line-height: 0; /* keep the distance between lines */
+  }
+
+  /* Measure the box from the capitals to the baseline, which centers them with any font */
+  @supports (text-box: trim-both cap alphabetic) {
+    kbd {
+      text-box: trim-both cap alphabetic;
+      padding-block: 0.25em;
+    }
   }
 
   mark,
