@@ -17,8 +17,8 @@
   }
 
   /* Token colors are defined in tokens.css as --syntax-*.
-     Based on the PrismJS 1.29.0 default theme by Lea Verou (light)
-     and the PrismJS tomorrow theme (dark). */
+     The selectors are based on the PrismJS 1.29.0 default theme by Lea Verou
+     and the PrismJS tomorrow theme. */
 
   .token.comment,
   .token.block-comment,
@@ -34,7 +34,6 @@
 
   .token.namespace {
     color: var(--syntax-namespace);
-    opacity: 0.7;
   }
 
   .token.tag,
@@ -111,7 +110,7 @@
     color: var(--syntax-builtin-class);
   }
 
-  /* strings inside CSS keep one color in both schemes */
+  /* strings inside CSS can have their own color */
   .language-css .token.string,
   .style .token.string {
     color: var(--syntax-css-string);

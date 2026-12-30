@@ -69,27 +69,37 @@ The color names are mapped to Tailwind classes in theme.css. */
   --red: red;
   --yellow: gold;
 
-  /* syntax highlighting */
-  --syntax-comment: slategray;
-  --syntax-punctuation: #999;
+  /* syntax highlighting: five hues, each with one job, the same in both
+  schemes. Everything else stays neutral. Keep a contrast to --canvas of at
+  least 7:1. Comments have the green for themselves (with inserted lines of
+  a diff), because they explain the code and should stand out. */
+  --syntax-hue-pink: #a10068;
+  --syntax-hue-blue: #0045c4;
+  --syntax-hue-orange: #983000;
+  --syntax-hue-green: #006128;
+  --syntax-hue-teal: #005a66;
+  --syntax-hue-gray: #525252;
+
+  --syntax-comment: var(--syntax-hue-green);
+  --syntax-punctuation: var(--syntax-hue-gray);
+  --syntax-operator: var(--syntax-hue-gray);
   --syntax-namespace: currentColor;
-  --syntax-tag: #905;
-  --syntax-number: #905;
-  --syntax-property: #905;
-  --syntax-attribute: #690;
-  --syntax-selector: #690;
-  --syntax-string: #690;
-  --syntax-inserted: #690;
-  --syntax-operator: #9a6e3a;
-  --syntax-keyword: #07a;
-  --syntax-value: #07a;
-  --syntax-function-name: currentColor;
-  --syntax-function: #dd4a68;
-  --syntax-class: #dd4a68;
-  --syntax-builtin-class: #dd4a68;
-  --syntax-variable: #e90;
-  --syntax-important: #e90;
-  --syntax-css-string: #9a6e3a;
+  --syntax-keyword: var(--syntax-hue-pink);
+  --syntax-tag: var(--syntax-hue-pink);
+  --syntax-selector: var(--syntax-hue-pink);
+  --syntax-builtin-class: var(--syntax-hue-pink);
+  --syntax-important: var(--syntax-hue-pink);
+  --syntax-property: var(--syntax-hue-blue);
+  --syntax-attribute: var(--syntax-hue-blue);
+  --syntax-function: var(--syntax-hue-orange);
+  --syntax-function-name: var(--syntax-hue-orange);
+  --syntax-class: var(--syntax-hue-orange);
+  --syntax-string: var(--syntax-hue-teal);
+  --syntax-css-string: var(--syntax-hue-teal);
+  --syntax-value: var(--syntax-hue-teal);
+  --syntax-inserted: var(--syntax-hue-green);
+  --syntax-number: var(--syntax-hue-teal);
+  --syntax-variable: var(--syntax-hue-teal);
 }
 
 @supports (height: 1lh) {
@@ -124,24 +134,11 @@ other CSS needs to know about the color scheme. */
     --active-button-write: light-dark(white, black);
     --field-canvas: light-dark(white, #272727);
 
-    --syntax-comment: light-dark(slategray, #999);
-    --syntax-punctuation: light-dark(#999, #ccc);
-    --syntax-namespace: light-dark(currentColor, #e2777a);
-    --syntax-tag: light-dark(#905, #e2777a);
-    --syntax-number: light-dark(#905, #f08d49);
-    --syntax-property: light-dark(#905, #f8c555);
-    --syntax-attribute: light-dark(#690, #e2777a);
-    --syntax-selector: light-dark(#690, #cc99cd);
-    --syntax-string: light-dark(#690, #7ec699);
-    --syntax-inserted: light-dark(#690, var(--green));
-    --syntax-operator: light-dark(#9a6e3a, #67cdcc);
-    --syntax-keyword: light-dark(#07a, #cc99cd);
-    --syntax-value: light-dark(#07a, #7ec699);
-    --syntax-function-name: light-dark(currentColor, #6196cc);
-    --syntax-function: light-dark(#dd4a68, #f08d49);
-    --syntax-class: light-dark(#dd4a68, #f8c555);
-    --syntax-builtin-class: light-dark(#dd4a68, #cc99cd);
-    --syntax-variable: light-dark(#e90, #7ec699);
-    --syntax-important: light-dark(#e90, #cc99cd);
+    --syntax-hue-pink: light-dark(#a10068, #ff7ac6);
+    --syntax-hue-blue: light-dark(#0045c4, #6cb6ff);
+    --syntax-hue-orange: light-dark(#983000, #ffa657);
+    --syntax-hue-green: light-dark(#006128, #7ee787);
+    --syntax-hue-teal: light-dark(#005a66, #5fe0d8);
+    --syntax-hue-gray: light-dark(#525252, #b5b5b5);
   }
 }
