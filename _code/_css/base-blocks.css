@@ -10,15 +10,27 @@
       display: none;
     }
 
+    /* A plus in a circle, and a minus when open. Both signs are drawn in boxes
+    of the same size: ::before is the circle with the horizontal stroke, ::after
+    the stroke that turns. The circle keeps the minus apart from the dash of ul. */
     &::before,
     &::after {
       content: "";
       position: absolute;
       inset-inline-start: 0;
       top: 0.5lh;
-      width: 0.75em;
-      border-block-start: 0.1em solid currentColor;
+      width: 1.25em;
+      height: 1.25em;
+      border: var(--line-width) solid transparent;
+      border-radius: 50%;
+      background: linear-gradient(currentColor, currentColor) center / 0.75em
+        0.1em no-repeat;
+      print-color-adjust: exact;
       transform: translateY(-50%);
+    }
+
+    &::before {
+      border-color: currentColor;
     }
 
     &::after {

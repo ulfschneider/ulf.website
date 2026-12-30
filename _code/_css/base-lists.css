@@ -48,8 +48,9 @@
   }
 
   ul > li::before {
-    content: "●"; /*•●*/
-    content: "●" / "";
+    content: "–";
+    content: "–" / "";
+    font-weight: bold; /* a thicker stroke, same size */
   }
 
   ol {

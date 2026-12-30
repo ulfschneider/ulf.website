@@ -7,6 +7,11 @@ tags:
 I came across this little trick to animate the expand/collapse marker of a `<details><summary>` element. This is what it looks like in practice:
 
 <style>
+/* Only for this page: remove the circle that the website adds to the marker. */
+details > summary::before,
+details > summary::after {
+  all: unset;
+}
 details > summary {
   /*
    * Establish the positioning context for the marker.
