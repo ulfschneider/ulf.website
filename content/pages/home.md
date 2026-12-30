@@ -1,6 +1,7 @@
 ---
 permalink: /
 layout: default
+templateEngineOverride: liquid # no markdown, see the comment below
 title: Ulf Schneider
 search: false
 abstract: Hi, I'm Ulf Schneider, a software engineer and agile coach. Welcome to my website. Here's more [about me](/about/) if you’re interested.
@@ -52,6 +53,16 @@ topics:
       - /tools/plex/
       - /tools/qrvc/
 ---
+
+{%- comment -%}
+Write the content of this page as HTML, Markdown is not converted here.
+
+The page includes the most recent posts as finished HTML. If the page was
+processed as Markdown, that HTML would go through Markdown a second time.
+An empty line ends an HTML block in Markdown, so code blocks would lose their
+indentation after the first empty line. That is why templateEngineOverride
+is set to liquid in the front matter.
+{%- endcomment -%}
 
 {% if collections.pinned.length > 0 %}
 
