@@ -1,27 +1,51 @@
 ---
 title: mermaid-cli-batch
-abstract: A command line tool to process multiple diagrams in one pass into SVG  images.
-tags: 
+abstract: A command-line tool to transform multiple [Mermaid](https://mermaid.js.org) charts in one pass into SVG and PNG images.
+tags:
   - tool
   - code
 ---
-[<cite>mermaid-cli-batch</cite>](https://www.npmjs.com/package/mermaid-cli-batch) is a npm/node based command-line tool to process [Mermaid](https://mermaid.js.org) diagram definition files in batches. For instance, to convert all `.mmd` files to SVG images, run the command:
+
+[<cite>mermaid-cli-batch</cite>](https://www.npmjs.com/package/mermaid-cli-batch) is a command-line tool to transform multiple [Mermaid](https://mermaid.js.org) chart definition files in one pass into SVG images, and PNG images if you like.
+
+**New in version 1.0 (December 2026):** The setup is a lot simpler, and rendering is much faster. The tool uses Mermaid 13 as a peer dependency and renders the charts without a browser. You don't have to install Playwright and Chromium any more, and you can update Mermaid independently of the tool.
+
+Install the tool together with Mermaid:
 
 ```sh
-npx mermaid-cli-batch --input *.mmd
+npm install mermaid-cli-batch mermaid
 ```
 
-List possible tool settings by issuing the command:
+Write each chart into its own text file. To convert all `.mmd` files of a folder to SVG images, run the command:
 
 ```sh
-npx mermaid-cli-batch -h
+npx mermaid-cli-batch --input "charts/*.mmd"
 ```
 
-mermaid-cli-batch has a peer dependency to Playwright that you have to install by yourself prior of using the package:
+Add `--screenshot` to get PNG images, too, and `--output` to write the images into another folder:
 
 ```sh
-npm i playwright
-npx playwright install chromium
+npx mermaid-cli-batch --input "charts/*.mmd" --output images --screenshot
 ```
 
-This allows you to update playwright independently of mermaid-cli-batch!
+To use the same theme for all charts, put the Mermaid configuration into a file, for example `mermaid.json`:
+
+```json
+{
+  "theme": "forest"
+}
+```
+
+and hand it over with `--config`:
+
+```sh
+npx mermaid-cli-batch --input "charts/*.mmd" --config mermaid.json
+```
+
+List all options by issuing the command:
+
+```sh
+npx mermaid-cli-batch --help
+```
+
+If you want to render charts as part of your Markdown, have a look at [<cite>markdown-it-mermaid-server</cite>](/tools/markdown-it-mermaid-server/).
