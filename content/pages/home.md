@@ -52,6 +52,7 @@ topics:
       - /tools/ia-letter/
       - /tools/plex/
       - /tools/qrvc/
+      - /tools/markdown-it-mermaid-server/
 ---
 
 {%- comment -%}
