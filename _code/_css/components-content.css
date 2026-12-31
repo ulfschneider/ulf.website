@@ -47,17 +47,36 @@
     --mermaid-xyChartBackgroundColor: transparent;
     --mermaid-dropShadow: none;
 
+    /* no maximum height, that would shrink the text of single charts */
     svg {
-      @apply max-h-(--embed-max-height) max-w-full;
+      @apply max-w-full;
     }
     svg[data-aspect-ratio="1"] {
       @apply max-w-prose;
     }
 
-    /* Mermaid uses the class label, too, which is bold in forms */
-    .label,
-    .commit-label {
-      font-weight: var(--font-weight-normal);
+    /* One text style for all charts, and one for chart titles. Mermaid sets
+    different ones per chart type, with id selectors, therefore !important.
+    markdown.mjs has the same sizes, to calculate the layout. */
+    svg :is(text, tspan, foreignObject *) {
+      font-size: 16px !important;
+      font-weight: var(--font-weight-normal) !important;
+    }
+    svg
+      :is(
+        .chart-title,
+        .journey-title,
+        .sequenceTitle,
+        .timeline-title,
+        .titleText,
+        [class$="TitleText"],
+        [data-id="title"]
+      ) {
+      &,
+      :is(text, tspan) {
+        font-size: 18px !important;
+        font-weight: var(--font-weight-bold) !important;
+      }
     }
 
     /* shapes with a fixed pale color, unreadable with light text */
@@ -68,13 +87,24 @@
       fill: var(--canvas);
     }
 
-    /* flowcharts in a single color, the one of the text */
+    /* flowcharts with thin lines in a single color, the one of the text */
     svg.mermaid-flowchart {
       --mermaid-nodeBorder: var(--write);
+      --mermaid-strokeWidth: 1px;
+
+      /* thick links */
+      .edgePaths [stroke-width="3.5"] {
+        stroke-width: 2.5px;
+      }
 
       .cluster > rect {
         stroke: var(--write);
       }
+    }
+
+    /* Gantt: dates in the same color as other text */
+    .tick {
+      opacity: 1;
     }
 
     /* more contrast for the text on slices */
@@ -82,11 +112,15 @@
       fill-opacity: 0.65;
     }
 
-    /* Sankey: the inline blend mode hides the links on a dark canvas, and
-    labels can be on top of links and nodes */
+    /* Sankey: links are on top of the labels. Blend them in a way that keeps
+    the color of the text. */
     .link {
-      mix-blend-mode: normal !important;
+      mix-blend-mode: multiply !important;
       stroke-opacity: 0.3;
+
+      @media (prefers-color-scheme: dark) {
+        mix-blend-mode: screen !important;
+      }
     }
     .node-labels text {
       paint-order: stroke;

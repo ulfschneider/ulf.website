@@ -64,9 +64,38 @@ export function configureMarkdown(eleventyConfig) {
     mermaid.initialize({
       fontFamily: '"iA Writer Quattro", sans-serif',
       fontTables: [mermaidFont],
-      // small enough to not be scaled down, for labels in the size of other charts
+      // The same text sizes in all charts, to calculate the layout.
+      // components-content.css sets the same sizes for .mermaid
+      gantt: {
+        fontSize: 16,
+        sectionFontSize: 16,
+        axisFormat: "%b %d" // short, to not overlap
+      },
+      journey: { titleFontSize: "18px" },
+      quadrantChart: {
+        titleFontSize: 18,
+        quadrantLabelFontSize: 16,
+        pointLabelFontSize: 16,
+        xAxisLabelFontSize: 16,
+        yAxisLabelFontSize: 16
+      },
+      // small enough to not be scaled down
       radar: { width: 440, height: 440 },
-      themeVariables: { radar: { axisLabelFontSize: 14, legendFontSize: 14 } }
+      sankey: { nodePadding: 14 }, // space for a label per node
+      xyChart: {
+        titleFontSize: 18,
+        legendFontSize: 16,
+        xAxis: { titleFontSize: 16, labelFontSize: 16 },
+        yAxis: { titleFontSize: 16, labelFontSize: 16 }
+      },
+      themeVariables: {
+        fontSize: "16px",
+        commitLabelFontSize: "16px",
+        pieTitleTextSize: "18px",
+        pieSectionTextSize: "16px",
+        pieLegendTextSize: "16px",
+        radar: { axisLabelFontSize: 16, legendFontSize: 16 }
+      }
     })
     await mermaid.preload({})
     mdLib.use(markdownItMermaidServer, { throwOnError: true })
