@@ -92,7 +92,7 @@ export default {
   //and so on ...
 ```
 
-Finally, make sure to link to the generated `styles.css` file by putting a reference link into the HTML head of your layout template:
+Finally, make sure to link to the generated `style.css` file by putting a reference link into the HTML head of your layout template:
 
 ```html
 <head>
