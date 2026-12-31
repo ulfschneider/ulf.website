@@ -20,7 +20,7 @@
 
     &::after {
       content: "";
-      @apply absolute -end-xl h-xl w-1;
+      @apply absolute -inset-e-xl h-xl w-1;
     }
 
     > li {
