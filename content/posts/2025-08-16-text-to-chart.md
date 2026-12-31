@@ -12,7 +12,6 @@ abstract: |
   This document is my current state of learning the topic. All example charts are rendered by the mentioned plugins.
 tags:
   - code
-  - tool
 ---
 
 [[toc]]
