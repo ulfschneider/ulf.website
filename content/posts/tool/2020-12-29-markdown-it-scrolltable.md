@@ -4,7 +4,7 @@ tags:
   - tool
   - code
 ---
-A [markdown-it plugin](https://www.npmjs.com/package/markdown-it-scrolltable) to wrap any `<table>` into a `<div>` for horizontal scrolling on narrow screens.
+[<cite>markdown-it-scrolltable</cite>](https://www.npmjs.com/package/markdown-it-scrolltable) is a markdown-it plugin to wrap any `<table>` into a `<div>` for horizontal scrolling on narrow screens.
 
 [[toc]]
 

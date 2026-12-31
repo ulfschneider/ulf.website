@@ -5,7 +5,7 @@ tags:
   - code
 ---
 
-A [markdown-it plugin](https://www.npmjs.com/package/markdown-it-trimmer) to trim whitespace from the resulting markup. The trimming occurs during the rendering process of the markup.
+[<cite>markdown-it-trimmer</cite>](https://www.npmjs.com/package/markdown-it-trimmer) is a markdown-it plugin to trim whitespace from the resulting markup. The trimming occurs during the rendering process of the markup.
 
 [[toc]]
 

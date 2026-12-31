@@ -72,7 +72,7 @@ Return to <a href="/blog/tool/" class="mrb-2">tools</a>
 
 <div class="content">
 <h1 >active-toc</h1>
-<p>An <a href="https://www.npmjs.com/package/active-toc">npm package</a> to highlight the entries of your table of contents while scrolling your website. active-toc is leveraging the <a href="https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API">Intersection Observer API</a>.</p>
+<p><a href="https://www.npmjs.com/package/active-toc"><cite>active-toc</cite></a> is an npm package to highlight the entries of your table of contents while scrolling your website. active-toc is leveraging the <a href="https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API">Intersection Observer API</a>.</p>
 
 <hr>
 
