@@ -16,13 +16,13 @@ eleventyComputed:
 {%- assign posts = collections.postsByTagAndYear[tagAndYearPath] -%} {%- assign
 tag = collections.postsByTagAndYear[tagAndYearPath].tag -%}
 <div class="2xl:flex 2xl:flex-row-reverse 2xl:gap-xl">
-  <div class="my-2xl 2xl:basis-4/12">
+  <div class="my-2xl 2xl:min-w-0 2xl:flex-1">
     <div class="2xl:sticky 2xl:top-xl">
       <div class="flow-b mt-0 h2">Choose posts by tag</div>
       {%- include "site-tags.html" currentTag: tag-%}
     </div>
   </div>
-  <div class="2xl:basis-8/12">
+  <div class="2xl:min-w-0 2xl:shrink-0 2xl:basis-[65ch]">
     {%- if content != "" or posts.tagIntro != nil and posts.tagIntro != "" -%}
     <div class="my-2xl">{{content}}{{posts.tagIntro}}</div>
     {%- endif -%}
