@@ -151,7 +151,7 @@ hearing.</p>
 <h2 id="well">Well</h2>
 
 <p>Well, there's still some hope; once I've got the money together to pay off my parents' debt to him – another five
-or six years I suppose – that's definitely what I'll do. That's when I'll make the big change. First of allthough,
+or six years I suppose – that's definitely what I'll do. That's when I'll make the big change. First of all though,
 I've got to get up, my train leaves at five. " And he looked over at the alarm clock, ticking on the
 chest of drawers. "God in Heaven! " he thought. It was half past six and the hands were quietly moving
 forwards, it was even later than half past, more like quarter to seven. Had the alarm clock not rung?</p>

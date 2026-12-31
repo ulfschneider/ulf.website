@@ -10,7 +10,7 @@ Apple plans to disable Progressive Web Apps (PWAs) on iOS for European users, so
 - the Push API will no longer work,
 - the Badging API will no longer work,
 - the Standalone mode will no longer work,
-- stored data from PWA's will get lost.
+- stored data from PWAs will get lost.
 
 Apple tries to justify this as a means to comply with the European Digital Markets Act (DMA), which forces Apple to allow different browsers than Safari on iOS. Apple will then treat all browsers in the same way: by disabling PWA support.
 
@@ -20,10 +20,10 @@ You can sign an open letter to Tim Cook to express your concern, and to avail yo
 
 > This is exactly what it looks like: a single-fingered salute to the web and web developers.
 >
-> <footer>Alex Russel, <a href="https://infrequently.org/2024/02/home-screen-advantage/"><cite>Home Screen Advantage</cite></a></footer>
+> <footer>Alex Russell, <a href="https://infrequently.org/2024/02/home-screen-advantage/"><cite>Home Screen Advantage</cite></a></footer>
 
 Here is more information:
 
 - [<cite>Apple vs. PWAs – Go act now and help avoid this disaster…</cite>](https://christianheilmann.com/2024/02/28/apple-vs-pwas-go-act-now-and-help-avoid-this-disaster/), Christian Heilmann
 - [<cite>So, what exactly did Apple break in the EU?</cite>](https://blog.tomayac.com/2024/02/28/so-what-exactly-did-apple-break-in-the-eu/), Thomas Steiner
-- [<cite>Home Screen Advantage</cite>](https://infrequently.org/2024/02/home-screen-advantage/), Alex Russel
+- [<cite>Home Screen Advantage</cite>](https://infrequently.org/2024/02/home-screen-advantage/), Alex Russell

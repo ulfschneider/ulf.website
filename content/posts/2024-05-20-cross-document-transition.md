@@ -51,7 +51,7 @@ which was required previously to enable cross-document view transitions, ==is no
 }
 ```
 
-It can make to sense limit the transition to parts of the page, e.g. if you do not want to animate headers and footers but headlines and body text when changing a page. In such a case you can use selectors for scoping. Below I replaced the `root` selector, which stands for the entire document, with `main`, which, depending on the HTML of your page, could select headings and body text:
+It can make sense to limit the transition to parts of the page, e.g. if you do not want to animate headers and footers but headlines and body text when changing a page. In such a case you can use selectors for scoping. Below I replaced the `root` selector, which stands for the entire document, with `main`, which, depending on the HTML of your page, could select headings and body text:
 
 ```css
 ::view-transition-old(main) {

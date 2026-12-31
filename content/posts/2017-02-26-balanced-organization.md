@@ -18,9 +18,9 @@ If the current organization is not rooted in a collaborative way of thinking and
 
 In highly competitive and innovative markets there are real advantages in being agile. Agile will help here to get feedback fast, to learn, to decide, to produce results early, to connect with customers and increase employee satisfaction. In an environment where more is unknown than known, where the explorer mindset is vital, the driving forces of agile help to survive and even succeed.
 
-When a culture transformation towards collaboration is to time consumptive (of course) and ever pushing with the help of an agile coach without sustainable outcome isn't satisfying (of course), what is a pragmatic way to get some positive results?
+When a culture transformation towards collaboration is too time-consuming (of course) and ever pushing with the help of an agile coach without sustainable outcome isn't satisfying (of course), what is a pragmatic way to get some positive results?
 
-William Schneider's Core Culture Model will allow us to identify the organizations' current culture and classify it into one of four categories. This can be used as a starting point – understand where the organization is and balance towards a new direction. Any change has to grow from the inside of the organization and has to rely on the strengths of the current culture. Imitating or copying the culture of another organization will not be sustainable. Also keep in mind, that organizational change takes time and will never end; it is a continuous game.
+William Schneider's Core Culture Model will allow us to identify the organization's current culture and classify it into one of four categories. This can be used as a starting point – understand where the organization is and balance towards a new direction. Any change has to grow from the inside of the organization and has to rely on the strengths of the current culture. Imitating or copying the culture of another organization will not be sustainable. Also keep in mind, that organizational change takes time and will never end; it is a continuous game.
 
 Schneider differentiates the following four core cultures:
 
@@ -37,7 +37,7 @@ All of the four cultures have specific ways to handle authority, power, leadersh
 The prototype of this culture is the military. The leadership style is dominant. The more the actions of other people can be influenced and controlled, the better. The more subordinates, the better. Markets are being taken by acquiring, not through innovation.
 The system is more important than people. Any person is _“… like a hand in a bucket of water – when the hand is removed, the water closes in, and there is no trace.”_ [Schneider 2000:31]
 
-The position inside of the hierarchy gives authority. Decisions are being taken impersonally. Information goes top down and bottoms up and less horizontal. Managers will be told what they want to hear from their subordinates. Information hiding is part of this culture. Conflicts are not seen as being healthy and are usually suppressed. Large control cultures tend to be bureaucratic.
+The position inside of the hierarchy gives authority. Decisions are being taken impersonally. Information goes top down and bottom up and less horizontal. Managers will be told what they want to hear from their subordinates. Information hiding is part of this culture. Conflicts are not seen as being healthy and are usually suppressed. Large control cultures tend to be bureaucratic.
 
 What is now is valued higher than what might be. Predictability counts.
 
@@ -54,13 +54,13 @@ The control culture is the most widespread organization culture of the last cent
 The prototype of the collaboration culture is the family. In competitive situations, it's about our team against their team. Synergy is vital, and 2 plus 2 sums up to 5 when people are working together and support each other towards a shared goal. Positive and mutual emphasizing relationships propel the team. People feel connected and obliged to their organization – and vice versa. Attitude is _“together we win, and alone we lose.”_ There is not much distance between top management and the workforce. If the organization is having commercial success, all people participate in financial wealth. The collaboration culture is more egalitarian than other cultures.
 Like an orchestra, all individuals try to behave at their best for the optimal overarching result. Excessive egoism or diva-attitude will not be tolerated.
 
-Relationships with customers are partner-oriented. Customers are part of the team, and much energy is invested in understanding the customers and supply to their real demands and needs.
+Relationships with customers are partner-oriented. Customers are part of the team, and much energy is invested in understanding the customers and supplying their real demands and needs.
 
 Ideas and concepts are essential, but it is people who are nurtured. Loyalty and trust are essential while politics, infighting, and betrayal erode collaboration.
 
-Whatever works, is emphasized, particularly what the team decides will work. Pragmatism is part of daily life and initiative of individuals and teams is high. The collaboration culture sees the need for quick change and reacts accordingly. The culture is more tactical than strategic.
+Whatever works is emphasized, particularly what the team decides will work. Pragmatism is part of daily life and initiative of individuals and teams is high. The collaboration culture sees the need for quick change and reacts accordingly. The culture is more tactical than strategic.
 
-Leaders put a considerable fraction of their time and energy into team building with a focus on integration. They value different talents and are willing to make personal sacrifices for the good of the larger organization. Communication is with the entire team. Only leaders who contribute and make things happen have authority. The authority is rooted in the relationship power and less in role power. Leaders are firsts among equals.
+Leaders put a considerable fraction of their time and energy into team building with a focus on integration. They value different talents and are willing to make personal sacrifices for the good of the larger organization. Communication is with the entire team. Only leaders who contribute and make things happen have authority. The authority is rooted in the relationship power and less in role power. Leaders are first among equals.
 
 Judgments and decision making are participative and collegial. Information and people find their way quickly to the place where needed. Conflicts are seen to be constructive as they increase the performance of the team.
 
@@ -75,22 +75,22 @@ Competence cultures supply their customers with the best product at a high price
 
 Concepts, ideas and theories are important, and people have to follow. Relationships are on the impersonal side and are defined by the task which has to be achieved. Communication style is informal, unemotional and facts based. The organization ensures a lot of individual freedom as people ask for autonomy and the opportunity for personal achievement. People like to be measured and challenged, to prove they are at the top of their craft.
 
-While in the control culture operational systematics are put into focus, the competence culture is giving interest to conceptual systematics. Other than in the control culture, lousy quality will not be tolerated in the competence culture. Members of competence cultures hate it to deliver poor quality. Usually, members of competence cultures feel more connected to their profession than to their organization.
+While in the control culture operational systematics are put into focus, the competence culture is giving interest to conceptual systematics. Other than in the control culture, lousy quality will not be tolerated in the competence culture. Members of competence cultures hate to deliver poor quality. Usually, members of competence cultures feel more connected to their profession than to their organization.
 
 The competence culture is a meritocracy. One has to prove and demonstrate competence. One won't get away with lip service. Behaviour is disciplined and goal oriented. Things will be done right and proper. The search for improvements is never-ending, and challenges are welcomed.
 
 The competence culture is future-oriented. Strategic considerations are taken seriously, and derived actions will be performed with consequence. Nevertheless, the new chance will not be overlooked.
 
-Leaders are never fully satisfied. They are goal minded and willing to take any decision necessary to achieve those goals. Employees are not bound to a function and move quickly to where their expertise is most suitable for the achievement of a target. Usually, conflicts are handled logical and with reasoning.
+Leaders are never fully satisfied. They are goal minded and willing to take any decision necessary to achieve those goals. Employees are not bound to a function and move quickly to where their expertise is most suitable for the achievement of a target. Usually, conflicts are handled logically and with reasoning.
 
-Competence cultures can be found in innovative markets and niche markets. But the niche can be tall and possibly being dominated by only one organization. In any case, the produced goods or services are exceptional.
+Competence cultures can be found in innovative markets and niche markets. But the niche can be tall and possibly be dominated by only one organization. In any case, the produced goods or services are exceptional.
 
 > _In one sentence:_ We are exceptional, and we can prove it.
 
 ## Cultivation Culture
 
-The prototype of the cultivation culture is the religious community. Personal development, the exploration of own potentials, is the central motif. Values give orientation. There are not many explicit rules, but ethical behavior is essential. The functioning of the organization is ensured through mutual commitments to shared values. A member who is not trustworthy or not dedicated to the values of the organization will have to leave. On the other hand, if someone is recognized as being trustworthy but delivered a bad performance, a second chance will sure be given. Possibly in another, better-suited function with better conditions to grow.
-In the cultivation culture, people are oriented towards a higher level. It's being asked for a purpose. Future is an adventure. Relationships are personal, cooperative and interactive. Communication style is open and direct. Ideas of others are enriching own ideas.
+The prototype of the cultivation culture is the religious community. Personal development, the exploration of own potentials, is the central motif. Values give orientation. There are not many explicit rules, but ethical behavior is essential. The functioning of the organization is ensured through mutual commitments to shared values. A member who is not trustworthy or not dedicated to the values of the organization will have to leave. On the other hand, if someone is recognized as being trustworthy but delivered a bad performance, a second chance will surely be given. Possibly in another, better-suited function with better conditions to grow.
+In the cultivation culture, people are oriented towards a higher level. A purpose is being asked for. Future is an adventure. Relationships are personal, cooperative and interactive. Communication style is open and direct. Ideas of others are enriching own ideas.
 
 Among all four core cultures, the cultivation culture can handle change best. Change is being accepted as a part of human life and change will go hand in hand with learning and development. Experimenting is part of daily life to serve recognition.
 
@@ -98,9 +98,9 @@ Aesthetics, form, harmony, and fitness are appreciated. The creation of the new,
 
 Members of the culture are empowered towards autonomy with considerable personal freedom. Attitude is optimistic and positive with loyalty for the values of the organization.
 
-What could be, is more important than what is. Continuous improvement, as well as ideal solutions, are being searched for and appreciated, while still following values and ethics, which are paramount. Any kind of progress, small or large, will keep things going.
+What could be is more important than what is. Continuous improvement, as well as ideal solutions, are being searched for and appreciated, while still following values and ethics, which are paramount. Any kind of progress, small or large, will keep things going.
 
-Leaders remove obstacles which would impede others to develop their full potential. They trust their employees, are catalysts and exercise control only at a minimum level. They understand themselves as expanders and not controllers of people. They infuse life into the organization. Eccentricity is allowed. Challenging the status-quo, the questioning of dogmas and traditions is desired. Often leaders are enthusiastic, positive and insightful. They are charismatic and inspiring and can put values into operation. They are more defined by followership than by hierarchical power. Decisions will be taken quick but can be changed just as quickly. Conflicts will be managed actively as they are perceived to be valuable and possibly enlightening. Communication style is calm and polite; yelling and screaming are not okay. Instead, the thoughtful exploration of differences is.
+Leaders remove obstacles which would impede others from developing their full potential. They trust their employees, are catalysts and exercise control only at a minimum level. They understand themselves as expanders and not controllers of people. They infuse life into the organization. Eccentricity is allowed. Challenging the status-quo, the questioning of dogmas and traditions is desired. Often leaders are enthusiastic, positive and insightful. They are charismatic and inspiring and can put values into operation. They are more defined by followership than by hierarchical power. Decisions will be taken quickly but can be changed just as quickly. Conflicts will be managed actively as they are perceived to be valuable and possibly enlightening. Communication style is calm and polite; yelling and screaming are not okay. Instead, the thoughtful exploration of differences is.
 
 Organizational structure is decentralized with minimal lines of authority. People are free and encouraged to interact with anyone else in the organization to create. The presence of goodwill is assumed. Information flows freely. Internal competition is minimal because people will help out one another. Individual talent can grow and move in a rather wide range of directions. This is less true of a collaboration culture. Commitment is very high. Employees do the recruiting. Word-of-mouth brings people in.
 
@@ -109,9 +109,9 @@ Organizational structure is decentralized with minimal lines of authority. Peopl
 ## Culture and leadership
 
 A pure form of the described four cultures does not exist. Any organization has elements of all four cultures. Nevertheless, each organization has a core culture, a dominant culture which all other cultures have to serve. E.g., a military think tank might be driven by competence and collaboration while still serving the general control culture of the military.
-The connection between leadership and culture is significant. E.g., a cooperative leader can be in a struggle when acting inside of a control culture. Control cultures need bold and clear commands, while the leader would try to intensify collaboration. This can turn to an unresolvable conflict between the leader and the organization.
+The connection between leadership and culture is significant. E.g., a cooperative leader can be in a struggle when acting inside of a control culture. Control cultures need bold and clear commands, while the leader would try to intensify collaboration. This can turn into an unresolvable conflict between the leader and the organization.
 
-Leadership has to be in line with the problem domain the organization is acting in. Is the domain complex, innovative and competitive, like for example in software development, a control driven leader might not be of much use. Such problem domains demand cooperation and competence.
+Leadership has to be in line with the problem domain the organization is acting in. If the domain is complex, innovative and competitive, like for example in software development, a control driven leader might not be of much use. Such problem domains demand cooperation and competence.
 
 ## Content and process
 
@@ -128,11 +128,11 @@ Competence and cultivation culture are possibility driven, with competence cultu
 
 Cultures which differ in content focus _and_ decision taking process are most opposite, as they have nothing in common in the dimensions of _content_ and _process_. An organizational change from one of these cultures to the opposite other one is the biggest challenge. E.g., a culture change from a control culture to cultivation culture will carry the most significant risk and highest effort, the same is true for a change from collaboration culture to competence culture.
 
-It's more obvious to change to a direct neighbor. It is to decide then what dimension has to be changed. Is it _content_ or _process_. Should an actuality driven organization move into possibility driven behavior or should an impersonal deciding organization transform into a personal deciding organization? This depends on what is necessary for the organization to survive and to be successful.
+It's more obvious to change to a direct neighbor. You then have to decide what dimension has to be changed. Is it _content_ or _process_? Should an actuality driven organization move into possibility driven behavior or should an impersonal deciding organization transform into a personal deciding organization? This depends on what is necessary for the organization to survive and to be successful.
 
 ## In what culture am I living?
 
-The motive to ask about the core culture can be personal or organizational. On an individual basis, you might ask yourself: What is my preferred culture? Does my preferred culture suit with the culture of my current workplace? Am I able to change something with the current culture? Should I leave?
+The motive to ask about the core culture can be personal or organizational. On an individual basis, you might ask yourself: What is my preferred culture? Does my preferred culture suit the culture of my current workplace? Am I able to change something with the current culture? Should I leave?
 
 On the organizational level, the question about the core culture will produce some insights about the functioning principles and driving forces of the organization. This insight is a prerequisite to handle issues like: Is the current organization efficient enough? What are the current problems? In what environment or market is the organization positioned? Is the culture sufficient for that environment? Organizational changes should be managed with care on top of these insights.
 
@@ -142,7 +142,7 @@ A control culture characterizes most corporate structures. It is the culture of 
 
 On the other hand, in the agile movement a collaboration and cultivation culture is propagated. The organization is expected to be smaller and network-oriented; people are much more egalitarian and understand their shared goals. Individuals are essential, and skill levels are high.
 
-Agile [[Beck et al 2001](http://agilemanifesto.org)] is often used as a paramount phrase for methods like [Scrum](http://scrumguides.org), [Kanban](<https://en.wikipedia.org/wiki/Kanban_(development)>), [XP](http://extremeprogramming.org) and even a value system like the Software Craftsmanship movement [[Bradbury et al 2009](http://manifesto.softwarecraftsmanship.org)] is sometimes entitled to be agile. If we take a closer look at these different approaches and map them to William Schneiders core cultures on the dimensions of _content_ and _process_, some interesting insights reveal.
+Agile [[Beck et al 2001](http://agilemanifesto.org)] is often used as a paramount phrase for methods like [Scrum](http://scrumguides.org), [Kanban](<https://en.wikipedia.org/wiki/Kanban_(development)>), [XP](http://extremeprogramming.org) and even a value system like the Software Craftsmanship movement [[Bradbury et al 2009](http://manifesto.softwarecraftsmanship.org)] is sometimes entitled to be agile. If we take a closer look at these different approaches and map them to William Schneider's core cultures on the dimensions of _content_ and _process_, some interesting insights are revealed.
 
 <figure>
 <img src="/img/agile/agile_and_culture.jpg" />
@@ -151,22 +151,22 @@ Agile [[Beck et al 2001](http://agilemanifesto.org)] is often used as a paramoun
 
 Kanban, for example, gives a low-level entry into its working model, because Kanban will let you start where you are now. Kanban will visualize your current workflow without changing it at first. There are no new roles and organizational structures like Sprints or iterations. The cycle time and lead time of the work orders will be measured. At this point waiting queues become visible, are being analyzed and actions will be taken to streamline the workflow. Eventually, WIP limits (work in progress limits) will be introduced at working steps. This exact measuring and not touching current processes at first is well-suited for a control culture and does not require much of any other culture. Still, Kanban could serve as a "gateway drug" for balancing the organization into a collaboration or competence culture, if necessary.
 
-The Software Craftsmanship movement and even XP are well suited in a competence culture. Professional expertise on an individual level, holding high of the profession and demanding for quality are essential features of this culture, and the same can be said about XP and Software Craftsmanship.
+The Software Craftsmanship movement and even XP are well suited in a competence culture. Professional expertise on an individual level, holding the profession high and demanding quality are essential features of this culture, and the same can be said about XP and Software Craftsmanship.
 
-Agile at the core is located in a collaboration and cultivation culture. Michael Sahota deduced this in his "Agile Adoption and Transformation Survival Guide" [Sahota 2012]. The Agile Manifesto reminds us the of the agile values:
+Agile at the core is located in a collaboration and cultivation culture. Michael Sahota deduced this in his "Agile Adoption and Transformation Survival Guide" [Sahota 2012]. The Agile Manifesto reminds us of the agile values:
 
 - Individuals and interactions are valued over processes and tools
 - Working software over comprehensive documentation
 - Customer collaboration over contract negotiation
 - Responding to change over following a plan
 
-Scrum is an excellent representative of a collaboration- and cultivation-minded agile method. A Scrum Team is delivering work with less than ten members by following an iterative delivery approach which is organized into subsequent so-called Sprints, which take between 1 to 4 weeks of duration. The Scrum Team will deliver a working product increment in each Sprint, and they do it together as a team with a shared Sprint Goal. Progress is being measured in working software and is visualized in burndown diagrams. Of course, being able to achieve such kind of a continuous value delivery requires a lot: a value-oriented mindset, a good understanding of customer needs and the ability to break down these needs into functioning pieces which can be delivered in a Sprint. Further, a functioning team structure, exceptional expertise on technical site only to be able to come to a product increment every 1 to 4 weeks – there is a strong connection to the competence culture. Transparency is crucial, and progress is being measured and shared with everyone having an interest in the project – here is some connection to the control culture.
+Scrum is an excellent representative of a collaboration- and cultivation-minded agile method. A Scrum Team is delivering work with less than ten members by following an iterative delivery approach which is organized into subsequent so-called Sprints, which take between 1 and 4 weeks of duration. The Scrum Team will deliver a working product increment in each Sprint, and they do it together as a team with a shared Sprint Goal. Progress is being measured in working software and is visualized in burndown diagrams. Of course, being able to achieve such kind of a continuous value delivery requires a lot: a value-oriented mindset, a good understanding of customer needs and the ability to break down these needs into functioning pieces which can be delivered in a Sprint. Further, a functioning team structure, exceptional expertise on the technical side only to be able to come to a product increment every 1 to 4 weeks – there is a strong connection to the competence culture. Transparency is crucial, and progress is being measured and shared with everyone having an interest in the project – here is some connection to the control culture.
 
 ## How to balance the current culture
 
 Assuming the organization has a control culture, the least change and challenge for the organization is to start with Kanban. The current process will be visualized, and performance will be measured.
 
-The next step is to correct the dysfunctions of the process. Is the cycle time to slow? Are there waiting queues at some work steps? To analyze those dysfunctions will provide insights to come up with possible improvements. Would it be of help to intensify collaboration? Is the technical expertise and competence on the desired level? This exercise is developing paths to balance the control culture towards a collaboration or competence culture.
+The next step is to correct the dysfunctions of the process. Is the cycle time too slow? Are there waiting queues at some work steps? To analyze those dysfunctions will provide insights to come up with possible improvements. Would it be of help to intensify collaboration? Is the technical expertise and competence on the desired level? This exercise is developing paths to balance the control culture towards a collaboration or competence culture.
 
 <figure>
 <img src="/img/agile/balance_the_culture.jpg" />

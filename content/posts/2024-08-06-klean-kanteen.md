@@ -21,7 +21,7 @@ Because of the straight bottle shape it's not ideal to use regular bike bottle c
 
 The solution in my case were the [King stainless steel flat tops](https://kingcage.com/collections/all-products/products/stainless-steel-flat-top). Flat top means these cages do not have a nose, or, how it's named for the steel cages, they do not have a bend. These cages allow to take a variety of bottles, as long as they have a diameter of 74 mm.
 
-Be aware, the bottles are not held as tight as with bended cages and the steel bottles inside of the steel cages can rattle every now and then. But in my gravel and road riding over the last couple of months no bottle fell off the bike.
+Be aware, the bottles are not held as tightly as with bent cages and the steel bottles inside of the steel cages can rattle every now and then. But in my gravel and road riding over the last couple of months no bottle fell off the bike.
 
 <figure>
 <img src="/img/secan/IMG_6121.jpg" alt="A Klean Kanteen bottle inside of the King Flat Top Cage, mounted to a black Fairlight Secan frame.">

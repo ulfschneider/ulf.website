@@ -9,7 +9,7 @@ tags: [video, star]
 
 [<cite>I am not your Negro</cite>](https://fsk12.bpb.de/mediathek/283417/i-am-not-your-negro) is a documentary made by Raoul Peck, based on notes of James Baldwin.
 
-James Baldwin was a friend of Marthin Luther King, Medgar Evers, and Malcolm X. The film makes a link from the human rights movement of the 1950's to the black-lives-matter movement of today.
+James Baldwin was a friend of Martin Luther King, Medgar Evers, and Malcolm X. The film makes a link from the human rights movement of the 1950's to the black-lives-matter movement of today.
 
 It is provided in German language by _Bundeszentrale für politische Bildung._
 

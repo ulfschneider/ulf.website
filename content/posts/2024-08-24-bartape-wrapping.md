@@ -24,7 +24,7 @@ Notes:
   - Under the lever around the front
   - Again over the backside of the lever clamp and under the handlebar
 - Wrap the top of the bar from the front to the back.
-- The diagonal cut is 10 cm long, starts at the outside and goes the inside of the bike. Pull the tape to the front of the bike when cutting.
+- The diagonal cut is 10 cm long, starts at the outside and goes to the inside of the bike. Pull the tape to the front of the bike when cutting.
 
 Peter Sagan's bike is wrapped like that and you can see in the below video how a pro mechanic is doing the job within two minutes (for one side of the handlebar).
 

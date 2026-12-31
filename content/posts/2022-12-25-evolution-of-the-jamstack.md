@@ -1,7 +1,7 @@
 ---
 title: Evolution of the Jamstack
 tags: code
-abstract: Strategies for building Jamstack sites evolved since 2015. How is the Jamstack defined today?
+abstract: Strategies for building Jamstack sites have evolved since 2015. How is the Jamstack defined today?
 ---
 
 [[toc]]
@@ -16,13 +16,13 @@ Such websites are very fast and sturdy. A downside of this concept can be that t
 
 Recently I saw: Jamstack means <q>capable of being served directly from a CDN.</q>[^growing-up]
 
-A Content Delivery Network (CDN) is not a must for a website that is serving static files, but static files can perfectly be distributed via a CDN, which will power up the site with speed and reliability. Global availability at highspeed is an attribute associated with Jamstack sites, therefore I consider this a part of defining the Jamstack.
+A Content Delivery Network (CDN) is not a must for a website that is serving static files, but static files can perfectly be distributed via a CDN, which will power up the site with speed and reliability. Global availability at high speed is an attribute associated with Jamstack sites, therefore I consider this a part of defining the Jamstack.
 
 ## Client-side JavaScript
 
-Client-side Javascript is used to evaluate user requests at request time and to provide content in a more dynamic way. A simple example are the comments on a blog page. The blog pages content itself is pre-rendered as a static file, but the commenting process cannot be addressed sufficiently by static rendering. The problem can be solved with the strategy that is around since the beginning of the Jamstack: By leveraging an API that handles the dynamic creation _and_ the data provisioning of comments _on demand._ That means the already existing comments will be queried with REST calls for each user who is opening a blog page.[^intersection-observer] JavaScript will render the comments dynamically on the client-side into the page. This pattern requires a service that offers the management of comments.
+Client-side JavaScript is used to evaluate user requests at request time and to provide content in a more dynamic way. A simple example are the comments on a blog page. The blog page's content itself is pre-rendered as a static file, but the commenting process cannot be addressed sufficiently by static rendering. The problem can be solved with the strategy that has been around since the beginning of the Jamstack: By leveraging an API that handles the dynamic creation _and_ the data provisioning of comments _on demand._ That means the already existing comments will be queried with REST calls for each user who is opening a blog page.[^intersection-observer] JavaScript will render the comments dynamically on the client-side into the page. This pattern requires a service that offers the management of comments.
 
-It's possible to incorporate the already existing comments into the next complete build of the website and make the previously dynamic content a static rendered content. In our example this would even allow to incorporate the comments into a search index of the website for conventient search and find. Only the comments created _after_ the most recent build will be dynamic content that is then treated with client-side JavaScript.
+It's possible to incorporate the already existing comments into the next complete build of the website and make the previously dynamic content a static rendered content. In our example this would even allow to incorporate the comments into a search index of the website for convenient search and find. Only the comments created _after_ the most recent build will be dynamic content that is then treated with client-side JavaScript.
 
 ## Deferred static rendering
 
@@ -35,8 +35,8 @@ Another approach is to pre-render only critical pages and to defer the static re
 
 Deferring the static rendering of pages serves two purposes:
 
-1.  **Speed up the build process** by pre-rendering only the critcal pages. Uncritical pages will be built on demand at request time and from that point on served unaltered until the next full build. This makes sense for large websites with thousands of pages.
-2.  **React to user input** and build a page based on input that is only available at request time and not at pre-rendering time. This also addresses the problem that some URL's will only be known at request time and not at pre-rendering time. Again, a page that has been created based on user input will be served unchanged from that point on. It can only change with the next pre-rendering.
+1.  **Speed up the build process** by pre-rendering only the critical pages. Uncritical pages will be built on demand at request time and from that point on served unaltered until the next full build. This makes sense for large websites with thousands of pages.
+2.  **React to user input** and build a page based on input that is only available at request time and not at pre-rendering time. This also addresses the problem that some URLs will only be known at request time and not at pre-rendering time. Again, a page that has been created based on user input will be served unchanged from that point on. It can only change with the next pre-rendering.
 
 When a deferred page is requested for the first time after a new build of the website, the deferred page is not yet available and needs to be built before it can be delivered to the user, which will take a bit of time. After that, the page is static and serving the page is as fast as any static page. Netlify uses their _on-demand builders[^on-demand-builders]_ for the deferred page generation. An on-demand builder is a _serverless function._
 
@@ -55,7 +55,7 @@ Similar to client-side JavaScript, serverless functions allow to react to user r
 
 Edge Functions are serverless functions _living on the edge._ Instead of being hosted on a server somewhere in the cloud, Edge Functions are executed on a server closest to the user (_on the edge of the internet_). This reduces latency and therefore increases speed. Also, Edge Functions should have a quicker cold-start because typically they use a fast starting runtime environment like [Deno](https://deno.land), which allows a faster cold start than [Node.js](https://nodejs.dev/en/), for example.
 
-Netlify offers both, serverless functions as well as Edge Functions.[^lengstorf-edge] Each of them having certain constraints, like maximum memory consumption, execution time limits, and available programming languages.[^netlify-functions] [<cite>11ty build vs. serverless vs. edge</cite>](/2022-10-05-build-serverless-edge/) might be of use for a differentation from the perspective of Zach Leatherman's 11ty Static Site Generator.[^11ty-build-serverless-edge]
+Netlify offers both serverless functions as well as Edge Functions.[^lengstorf-edge] Each of them has certain constraints, like maximum memory consumption, execution time limits, and available programming languages.[^netlify-functions] [<cite>11ty build vs. serverless vs. edge</cite>](/2022-10-05-build-serverless-edge/) might be of use for a differentiation from the perspective of Zach Leatherman's 11ty Static Site Generator.[^11ty-build-serverless-edge]
 
 ## Defining the Jamstack
 
@@ -79,7 +79,7 @@ I'm referring often to Netlify in this text. I think that's because Netlify is a
 
 [^atomic-and-immutable]: [<cite>Terminology explained: Atomic and immutable deploys</cite>](https://www.netlify.com/blog/2021/02/23/terminology-explained-atomic-and-immutable-deploys/)
 
-[^keep-it-simple]: [<cite>Keeping It Simple</cite>](https://youtu.be/p-ZWytPX1fo), Mathias Biilman, CEO of Netlify, React Summit Remote Edition 2021
+[^keep-it-simple]: [<cite>Keeping It Simple</cite>](https://youtu.be/p-ZWytPX1fo), Mathias Biilmann, CEO of Netlify, React Summit Remote Edition 2021
 
 [^rainglow]: [<cite>Rainglow: A demo of eleventy serverless</cite>](https://www.zachleat.com/web/rainglow/), Zach Leatherman, July 2021
 

@@ -13,7 +13,7 @@ The [Jamstack](https://jamstack.org)^[[<cite>jamstack.org</cite>](https://jamsta
 - allows deployments with confidence,
 - provides an improved developer experience.
 
-**Jam**stack stands for **J**avaScript, **A**PI, and **M**arkup. Those elements are part of any website, how can a Jamstack site be different from a _traditional_ site that is powered by an web application server?
+**Jam**stack stands for **J**avaScript, **A**PI, and **M**arkup. Those elements are part of any website, how can a Jamstack site be different from a _traditional_ site that is powered by a web application server?
 
 A _traditional_ architecture would consist of a database, web application servers to carry out the application logic, a load balancer, and web browser clients.
 
@@ -62,7 +62,7 @@ The contents served to users are static files that can be handed over extremely 
 
 To give an example, after [Smashing Magazine](https://www.smashingmagazine.com) moved away from five different technical platforms (including WordPress) to the Jamstack with the Netlify CDN^[[<cite>How Smashing Magazine Manages Content: Migration From WordPress To Jamstack</cite>](https://www.smashingmagazine.com/2020/01/migration-from-wordpress-to-jamstack/)], their time to first load went down from 800ms to 80ms – a factor of 10! Smashing Magazine had 2.5 million visits each month (80,000 each day) at the time of running the project.
 
-Loblaw, Canada's largest food retailer with 2,800 stores nationwide, where 85% of canadians shop at at least once a week, is another great example. Justin Watts, Engineering Director at Loblaw Digital, points out in his talk [<cite>What got us here, won’t get us there</cite>](https://youtu.be/6VGu4PvEBag) that by moving to the Jamstack for one of their core businesses, [Shop like a mother](https://www.youtube.com/watch?v=qT4asha9cRA), they recognized extreme website improvements:^[[<cite>Loblaw Digital, Launching sites and campaigns in minutes with no-ops.</cite>](https://www.netlify.com/customers/loblaw/)]
+Loblaw, Canada's largest food retailer with 2,800 stores nationwide, where 85% of Canadians shop at least once a week, is another great example. Justin Watts, Engineering Director at Loblaw Digital, points out in his talk [<cite>What got us here, won’t get us there</cite>](https://youtu.be/6VGu4PvEBag) that by moving to the Jamstack for one of their core businesses, [Shop like a mother](https://www.youtube.com/watch?v=qT4asha9cRA), they recognized extreme website improvements:^[[<cite>Loblaw Digital, Launching sites and campaigns in minutes with no-ops.</cite>](https://www.netlify.com/customers/loblaw/)]
 
 - 17.5x faster contentful paint (from 12.3s down to 0.7s), and
 - 9.4x faster time to interactive.
@@ -86,11 +86,11 @@ An excellent example of how well a Jamstack site scales is the United States [CO
 
 In late February 2020 the US Federal Centers for Disease Control (CDC) stopped sharing the total number of COVID-19 tests while the CDC kept publishing the number of positive tests. Without knowing the total number of tests it’s impossible to discern the percentage of infected people at a point in time (the positivity rate). That's how the COVID Tracking Project started life: As a private initiative of volunteers gathering COVID data for deeper insights into the pandemic (e.g. to know the positivity rate).
 
-The COVID Tracking project became an invaluable resource for citizens, journalists, and even state governments looking for COVID data. What started as a Google Sheet became within three months a Jamstack site able to handle two million requests each day. Erin Kissane explains in her talk [<cite>The COVID Tracking Project: 0 to 2M API Requests in 3 Months</cite>](https://youtu.be/ryngYoHXNfQ) on the Jamstack Conf 2020 how the project team achieved to set up a super fast and super stable website. Their site is hosted by Netlify and built with Gatsby. The data resides in Google Sheets and Contentful. One day, after the White House cited the COVID Tracking Project, the traffic went from 250,000 requests a day up to 1,500,000 requests within 24 hours and there was no slow down or any technical issues with the website. The admins even didn't notice the rise of traffic!^[[<cite>How The COVID Tracking Project Scaled From 0 to 2M API Requests in 3 Months</cite>](https://www.netlify.com/blog/2020/07/06/how-the-covid-tracking-project-scaled-from-0-to-2m-api-requests-in-3-months/)]
+The COVID Tracking project became an invaluable resource for citizens, journalists, and even state governments looking for COVID data. What started as a Google Sheet became within three months a Jamstack site able to handle two million requests each day. Erin Kissane explains in her talk [<cite>The COVID Tracking Project: 0 to 2M API Requests in 3 Months</cite>](https://youtu.be/ryngYoHXNfQ) on the Jamstack Conf 2020 how the project team managed to set up a super fast and super stable website. Their site is hosted by Netlify and built with Gatsby. The data resides in Google Sheets and Contentful. One day, after the White House cited the COVID Tracking Project, the traffic went from 250,000 requests a day up to 1,500,000 requests within 24 hours and there was no slow down or any technical issues with the website. The admins didn't even notice the rise of traffic!^[[<cite>How The COVID Tracking Project Scaled From 0 to 2M API Requests in 3 Months</cite>](https://www.netlify.com/blog/2020/07/06/how-the-covid-tracking-project-scaled-from-0-to-2m-api-requests-in-3-months/)]
 
 ## Security
 
-Attacks on the web try to post something into the system and get it run inside of your infrastructure (application server, database). A CDN, when serving static files, does not process requests similar to a web application server and therefore has a reduced surface for attackers.
+Attacks on the web try to post something into the system and get it to run inside of your infrastructure (application server, database). A CDN, when serving static files, does not process requests similar to a web application server and therefore has a reduced surface for attackers.
 
 A Jamstack site will connect to services, but when these are managed by specialist third parties, security gaps _should_ be much better under control (stripe payments would not be in the business anymore with an insecure service). But it's clear, at the moment when services are within the system you should be concerned about security.
 
@@ -105,7 +105,7 @@ It's hard to overemphasize the benefit of _atomic_ deployments. A deployment wit
 5. Push your Git content to make it available to the CDN. You might have a previous step to push to your test environment.
 6. The provider will build the static contents
 7. The provider will run the automatic tests
-8. If no failure occurred, your site goes online. If a failure occured, no deployment will take place and instead the previous version of your site will remain online.
+8. If no failure occurred, your site goes online. If a failure occurred, no deployment will take place and instead the previous version of your site will remain online.
 
 Two important things here:
 
@@ -118,7 +118,7 @@ Serverless functions are liberating developers. It's a fast and comfy way of pro
 
 The building of the static artifacts works well on a developer machine in the sense that every developer will build the complete files of the website on his/her machine, and the file output can be served with a local http server on the developer machine by issuing a single command.
 
-As the build output is static HTML, the developer needs to know HTML. The skills to work with semantic HTML will never be outdated. HTML is a building block of the world wide web and learning how to write HTML is a good investment for any developer who is making websites.^[[<cite>resilientwebdesign.com</cite>](https://resilientwebdesign.com) by Jeremy Keith is an excellent resource to understand how a website should be built with layers in the order HTML, CSS, JavaScript. At a side note, Resilient Web Design is an offline-capable Progressive Web App.]
+As the build output is static HTML, the developer needs to know HTML. The skills to work with semantic HTML will never be outdated. HTML is a building block of the world wide web and learning how to write HTML is a good investment for any developer who is making websites.^[[<cite>resilientwebdesign.com</cite>](https://resilientwebdesign.com) by Jeremy Keith is an excellent resource to understand how a website should be built with layers in the order HTML, CSS, JavaScript. As a side note, Resilient Web Design is an offline-capable Progressive Web App.]
 
 > If you build pages with the idea that parts other than HTML are optional, you’ll create a better and stronger web page.
 >
@@ -146,8 +146,8 @@ MishiPay had a problem: Users want to understand the value that an application g
 - Android: 3.34%
 - Web/PWA: 92.68%
 
-The low entry barrier of a PWA, combined with the user experience being close to a native app, makes many well known brands like [Starbucks](https://app.starbucks.com) and [Spotify](https://open.spotify.com) implementing their web/app presences as PWAs.
+The low entry barrier of a PWA, combined with the user experience being close to a native app, makes many well known brands like [Starbucks](https://app.starbucks.com) and [Spotify](https://open.spotify.com) implement their web/app presences as PWAs.
 
 ## Conclusion
 
-The Jamstack allows to build websites that are fast, robust, scale well, and are a joy to work with for both, users and developers. In my view it's the most current approach to deliver content on the web. The Jamstack might not be suitable for _every_ case, but if it fits to your problem you cannot do wrong by choosing it.
+The Jamstack allows to build websites that are fast, robust, scale well, and are a joy to work with for both users and developers. In my view it's the most current approach to deliver content on the web. The Jamstack might not be suitable for _every_ case, but if it fits your problem you cannot do wrong by choosing it.

@@ -4,7 +4,7 @@ permalink: /journal/{{ page.fileSlug }}/
 tags: journal
 ---
 
-Our weed-covered land is starting to transform. This house project might take a time of seven years in the end. We bought the property in 2019 from the city of Paderborn. Being elegible for buying required us to be on a waiting list for five years. During 2019 we selected the builders, which are [Knecht Fertigkeller](https://www.fertigkeller.de/de/) for the cellar and [Haas Fertigbau](https://haas-fertighaus.de) for the house. Also in 2019 we started to work on the architecture of the house. Now, in July 2020, change is coming!
+Our weed-covered land is starting to transform. This house project might take a time of seven years in the end. We bought the property in 2019 from the city of Paderborn. Being eligible for buying required us to be on a waiting list for five years. During 2019 we selected the builders, which are [Knecht Fertigkeller](https://www.fertigkeller.de/de/) for the cellar and [Haas Fertigbau](https://haas-fertighaus.de) for the house. Also in 2019 we started to work on the architecture of the house. Now, in July 2020, change is coming!
 
 I'm posting a timeline of images here to document the progress.
 
@@ -25,7 +25,7 @@ I'm posting a timeline of images here to document the progress.
 </figure>
 
 <figure class="rg:split">
-<figcaption>Jul 6, 2020: We are in Falkenberg to decide the complete interior design of the house – within a duration of two days. Our builder, Haas, is taking care of accomodations and after the first day of work we are enjoying dinner in the beer garden of our hotel.</figcaption>
+<figcaption>Jul 6, 2020: We are in Falkenberg to decide the complete interior design of the house – within a duration of two days. Our builder, Haas, is taking care of accommodations and after the first day of work we are enjoying dinner in the beer garden of our hotel.</figcaption>
 <img src="/img/house/IMG_1356.jpg" >
 </figure>
 
@@ -68,7 +68,7 @@ I'm posting a timeline of images here to document the progress.
 ## The fine measurement
 
 <figure class="rg:split">
-<figcaption>Jul 27, 2020: My brother is doing the fine measurements. We have a problem. The ground is so solid that we cannot bring in the steel posts properly. They go only as deep that it holds like spit-glued. Fortunately our cellar builder is capable enough and willing to go ahead with it.</figcaption>
+<figcaption>Jul 27, 2020: My brother is doing the fine measurements. We have a problem. The ground is so solid that we cannot bring in the steel posts properly. They go only so deep that it holds like spit-glued. Fortunately our cellar builder is capable enough and willing to go ahead with it.</figcaption>
 <img src="/img/house/IMG_1515.jpg" alt="">
 <img src="/img/house/IMG_1516.jpg" alt="">
 <img src="/img/house/IMG_1524.jpg" alt="">
@@ -77,14 +77,14 @@ I'm posting a timeline of images here to document the progress.
 ## The cellar
 
 <figure class="rg:split">
-<figcaption>Aug 6, 2020: The cellar builders start their <i>hard</i> work. The temperature is above 30 °C. At the first day it's formwork and bringing in the steel. Three men are drinking 15 bottles of water during that day.</figcaption>
+<figcaption>Aug 6, 2020: The cellar builders start their <i>hard</i> work. The temperature is above 30 °C. On the first day it's formwork and bringing in the steel. Three men are drinking 15 bottles of water during that day.</figcaption>
 <img src="/img/house/IMG_1574.jpg" alt="">
 <img src="/img/house/IMG_1575.jpg" alt="">
 <img class="w-100" src="/img/house/IMG_1583.jpg" alt="">
 </figure>
 
 <figure class="rg:split">
-<figcaption>Aug 7, 2020: The basement plate preparation is ready for the concreting. I have hired a construction expert to help me with the acceptance of the delivered results. Before the concreting starts, he wants to see the steel. The expert is very satisfied with the good quality of the work and of course – I'm glad too! Finally it was the right decision to go with Knecht as the cellar builder. The three men, despite the heat of 33 °C in the afternoon, seem to work without any resting. I can only help them with providing water to drink, a bit of coffee, and some food. I think they earned their weekend well. Because of the heat they are covering the new basement plate with film, so that it doesn't build out cracks during the hardening period. Next week they are going to finalize the cellar.</figcaption>
+<figcaption>Aug 7, 2020: The basement plate preparation is ready for the concreting. I have hired a construction expert to help me with the acceptance of the delivered results. Before the concreting starts, he wants to see the steel. The expert is very satisfied with the good quality of the work and of course – I'm glad too! Finally it was the right decision to go with Knecht as the cellar builder. The three men, despite the heat of 33 °C in the afternoon, seem to work without any resting. I can only help them with providing water to drink, a bit of coffee, and some food. I think they earned their weekend well. Because of the heat they are covering the new basement plate with film, so that it doesn't develop cracks during the hardening period. Next week they are going to finalize the cellar.</figcaption>
 <img src="/img/house/IMG_1587.jpg" alt="">
 <img src="/img/house/IMG_1588.jpg" alt="">
 <img src="/img/house/IMG_1595.jpg" alt="">
@@ -154,7 +154,7 @@ I'm posting a timeline of images here to document the progress.
 ## Measuring the cellar
 
 <figure>
-<figcaption>Sep 18, 2020: Measuring if the cellar is within the tolerance to place the house on top if it</figcaption>
+<figcaption>Sep 18, 2020: Measuring if the cellar is within the tolerance to place the house on top of it</figcaption>
 <div class="rg:split">
 <img src="/img/house/IMG_1838.jpg" alt="">
 <img src="/img/house/IMG_1841.jpg" alt="">
@@ -174,7 +174,7 @@ I'm posting a timeline of images here to document the progress.
 
 <figure class="rg:split">
 <figcaption>
-… then it begins to rain. The ground floor is ready, but no roof ontop. We try to protect the house with foil, but the water is everywhere.
+… then it begins to rain. The ground floor is ready, but no roof on top. We try to protect the house with foil, but the water is everywhere.
 </figcaption>
 <img src="/img/house/IMG_1870.jpg" alt="">
 <img src="/img/house/IMG_1871.jpg" alt="">
@@ -186,7 +186,7 @@ I'm posting a timeline of images here to document the progress.
 </figure>
 
 <figure class="rg:split">
-<figcaption>The work cannot proceed on Oct 8 due to the rain. Only Oct 9, 2020, a Friday, the work can be finished. </figcaption>
+<figcaption>The work cannot proceed on Oct 8 due to the rain. Only on Oct 9, 2020, a Friday, the work can be finished. </figcaption>
 <img src="/img/house/IMG_1890.jpg" alt="">
 <img src="/img/house/IMG_1917.jpg" alt="">
 <img src="/img/house/IMG_1919.jpg" alt="">

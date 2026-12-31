@@ -16,7 +16,7 @@ The HTML `autocomplete` attribute can be used to hint the browser how to prefill
 </label>
 ```
 
-The [HTML specification](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute) lists the following tokens to indicate the browser the purpose of a form field, hinting the browser to prefill with suitable content. The tokens require its associated form control group being  `Text`, if not stated otherwise in the //comment. 
+The [HTML specification](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute) lists the following tokens to indicate to the browser the purpose of a form field, hinting the browser to prefill with suitable content. The tokens require their associated form control group to be  `Text`, if not stated otherwise in the //comment. 
 
 - `name` 
 	- `honorific-prefix` 

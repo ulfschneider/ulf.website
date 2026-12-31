@@ -3,7 +3,7 @@ title: .gitignore an already committed folder
 tags: [code, shell]
 ---
 
-I accidentially committed a folder that is generated during each build automatically. It's not necessary to have that folder under git control. To not have that folder tracked in the future anymore the following process can be applied:
+I accidentally committed a folder that is generated during each build automatically. It's not necessary to have that folder under git control. To not have that folder tracked in the future anymore the following process can be applied:
 
 1. Commit the uncommitted changes in the repo
 2. Edit `.gitignore` to ignore the folder

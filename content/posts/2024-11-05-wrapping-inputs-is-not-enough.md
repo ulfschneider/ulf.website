@@ -3,7 +3,7 @@ title: Wrapping inputs is not enough
 tags:
   - accessibility
 ---
-My usual practice of labeling an HTML input field is so called *implicit association*:
+My usual practice of labeling an HTML input field is so-called *implicit association*:
 
 ```html
 <label>

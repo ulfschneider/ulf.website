@@ -6,7 +6,7 @@ tags:
 abstract: Extending the most simple tablist to be used as a vertical list
 ---
 
-This post is about extending the [most simple tablist](/2024-10-04-most-simple-tablist/) to be used as a vertical list (an accordeon), or to change from a horizontal tablist into an accordeon below a certain screen width. Again, it's pure HTML and CSS, without JavaScript. Some explanations are copied from the original post into this one, because the content didn't change.
+This post is about extending the [most simple tablist](/2024-10-04-most-simple-tablist/) to be used as a vertical list (an accordion), or to change from a horizontal tablist into an accordion below a certain screen width. Again, it's pure HTML and CSS, without JavaScript. Some explanations are copied from the original post into this one, because the content didn't change.
 
 [[toc]]
 
@@ -79,7 +79,7 @@ Here is the HTML for the four tablists used in the demo. Each list has the same 
 </div>
 ```
 
-For accessibility reasons, the styling depends on roles. For the vertical lists an CSS class is required in addition. Please refer to [<cite> ARIA: tablist role</cite>](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/tablist_role) for details. The following roles are used:
+For accessibility reasons, the styling depends on roles. For the vertical lists a CSS class is required in addition. Please refer to [<cite> ARIA: tablist role</cite>](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/tablist_role) for details. The following roles are used:
 
 `role="tablist"`
 : for the tablist container,
@@ -285,15 +285,15 @@ Only the tab content that is a direct sibling of the checked tab label is styled
 [role="tablist"] > label[role="tab"]:has(input:checked) + [role="tabpanel"]
 ```
 
-The tab content is always placed at the end of the tab labels inside of tablist container, which can be achieved because it is part of a flexbox and has the property `order: 99`. It will take the full width of the tablist container through `width: 100%; display:block;`, which forces the visible tab content to wrap into the next line of the container and then take the entire available space.
+The tab content is always placed at the end of the tab labels inside of the tablist container, which can be achieved because it is part of a flexbox and has the property `order: 99`. It will take the full width of the tablist container through `width: 100%; display:block;`, which forces the visible tab content to wrap into the next line of the container and then take the entire available space.
 
-The tab container has a top border to separate it visually from the tab labels: `border-top: var(--tab-border-width) solid var(--tab-border-color);`. The selected tab label should cover that horizontal line to makle a strong indication of what label belongs to the presented tab content. This is possible because the tab content has `position:relative; z-index: -1;`, which brings the tab content in the stacking context under the tab labels. Because the tab labels have a negative bottom margin, and the checked label has a solid background, the background of the label will cover the horizontal line.
+The tab container has a top border to separate it visually from the tab labels: `border-top: var(--tab-border-width) solid var(--tab-border-color);`. The selected tab label should cover that horizontal line to make a strong indication of what label belongs to the presented tab content. This is possible because the tab content has `position:relative; z-index: -1;`, which brings the tab content in the stacking context under the tab labels. Because the tab labels have a negative bottom margin, and the checked label has a solid background, the background of the label will cover the horizontal line.
 
 ## The vertical tablist CSS
 
 The vertical tablist receives all the styles from the horizontal tablist and modifies parts. Therefore the styling of the vertical list must come after the styling of the horizontal list.
 
-The vertical tablist will have the CSS class `vertical` assigned to the tab container, therefore all selectors of the vertical list start with `.vertical[role="tablist]`.
+The vertical tablist will have the CSS class `vertical` assigned to the tab container, therefore all selectors of the vertical list start with `.vertical[role="tablist"]`.
 
 ```css
 /* vertical tablist styling */

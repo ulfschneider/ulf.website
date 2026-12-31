@@ -19,4 +19,4 @@ This year we see more developers identifying as having a concentration and/or me
 <footer>Developer Survey 2022</footer>
 </blockquote>
 
-Stack Overflow does the survey since 2011 and they have an [archive of the past surveys](https://insights.stackoverflow.com/survey).
+Stack Overflow has done the survey since 2011 and they have an [archive of the past surveys](https://insights.stackoverflow.com/survey).

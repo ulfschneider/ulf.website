@@ -24,4 +24,4 @@ Chris has a checklist to follow along when writing a Git commit message:
 6. Wrap the body at 72 characters
 7. Use the body to explain what and why, _not_ how
 
-In the context of Git I can recommend David Demaree's book <cite>Git for Humans</cite>.^[[<cite>Git for Humans<cite>](https://abookapart.com/products/git-for-humans), David Demaree, A Book Apart, 2016] It's eight years ago I've read it, but I remember it was of great help for understanding Git.
+In the context of Git I can recommend David Demaree's book <cite>Git for Humans</cite>.^[[<cite>Git for Humans<cite>](https://abookapart.com/products/git-for-humans), David Demaree, A Book Apart, 2016] It's eight years ago that I read it, but I remember it was of great help for understanding Git.

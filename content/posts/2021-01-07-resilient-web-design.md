@@ -63,7 +63,7 @@ Web-capable mobile devices – the iPhone – swiped away the assumption of 960p
 2. Flexible images
 3. Media queries
 
-Around that time the term _Mobile First_ was coined by Luke Wrobelski. It requires prioritizing content and make it work within the confined space of a small screen. That's _resilient design_ which can be built upon.
+Around that time the term _Mobile First_ was coined by Luke Wroblewski. It requires prioritizing content and making it work within the confined space of a small screen. That's _resilient design_ which can be built upon.
 
 <blockquote>
 The lack of a media query is your first media query.
@@ -77,11 +77,11 @@ The primary design principle underlying the Web’s usefulness and growth is uni
 
 ## Languages
 
-HTML and CSS are declarative languages. With HTML, you can describe the nature of the content. With CSS, you can describe the desired appearance of the content. Both language are failure-tolerant.
+HTML and CSS are declarative languages. With HTML, you can describe the nature of the content. With CSS, you can describe the desired appearance of the content. Both languages are failure-tolerant.
 
 Most programming languages are not declarative, they are imperative. Imperative languages require precise instructions to the computer. Imperative languages provide more power and precision but are not failure-tolerant.
 
-JavaScript is an imperative language. It tends to be more fragile than HTML. Therefore relying on JavaScript for providing a core user experience might not be good idea.
+JavaScript is an imperative language. It tends to be more fragile than HTML. Therefore relying on JavaScript for providing a core user experience might not be a good idea.
 
 <blockquote>
 The web is not a platform … It's cross-platform … Platforms are controlled and predictable. The World Wide Web is chaotic and unpredictable.
@@ -92,7 +92,7 @@ The web is not a platform … It's cross-platform … Platforms are controlled a
 
 Not everyone will experience the same visual design of a website. This is not a bug. This is a feature of the web. New browsers and old browsers; monochrome displays and multi‐coloured displays; fast connections and slow connections; big screens, small screens, and no screens; everyone can access your content. That content should look different in such varied situations. If a website looks the same on a ten‐year old browser as it does in the newest devices, then it probably isn’t taking advantage of the great flexibility that the web offers.
 
-<blockquote><a href="http://dowebsitesneedtolookexactlythesameineverybrowser.com">Do websits need to look exactly the same in every browser?</a> No!
+<blockquote><a href="http://dowebsitesneedtolookexactlythesameineverybrowser.com">Do websites need to look exactly the same in every browser?</a> No!
 <footer>Dan Cederholm</footer>
 </blockquote>
 

@@ -12,7 +12,7 @@ Loblaw is Canada's largest retailer:
 
 - 85% of Canadians shop in one of their stores every week
 - 2800 stores nationwide
-- 7m people engange with their digital platforms every day
+- 7m people engage with their digital platforms every day
 - $45b in revenue in 2017
 - 12m loyalty members with over 600m transactions every year
 - 1.3m products in the grocery catalogue alone
@@ -23,7 +23,7 @@ By moving to the JAMstack for one of their core businesses ("Shop like a mother"
 - 8.2x faster meaningful paint
 - 9.4x faster time to interactive
 
-Using netlifiy for their operations resulted in
+Using Netlify for their operations resulted in
 
 - 10x reduction in time to market
 - 38k monthly cost savings

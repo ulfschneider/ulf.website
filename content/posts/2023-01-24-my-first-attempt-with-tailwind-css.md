@@ -3,7 +3,7 @@ title: My first attempt with Tailwind CSS
 tags: [code, css]
 ---
 
-During the recent weeks I switched the CSS for {{site.hostname}} to [Tailwind CSS](https://tailwindcss.com). One of the key concepts of Tailwind is the _utility-first_ approach for CSS classes. I think utility classes are not invented by Tailwind. Years ago tools like [Tachyons](http://tachyons.io) were already onto it. The difference of Tailwind is, in my view, the configuration options and the ease of use have been brought to a new level, which can make you very productive.
+During the recent weeks I switched the CSS for {{site.hostname}} to [Tailwind CSS](https://tailwindcss.com). One of the key concepts of Tailwind is the _utility-first_ approach for CSS classes. I think utility classes are not invented by Tailwind. Years ago tools like [Tachyons](http://tachyons.io) were already onto it. The difference of Tailwind is, in my view, that the configuration options and the ease of use have been brought to a new level, which can make you very productive.
 
 Also, Tailwind is not limited to the utility-first approach. You can have CSS component classes that go beyond utility-first. You can reuse utility classes by injecting them into your component class with the `@apply` keyword. I found the concept makes you write less and more consistent CSS. The layers for extending the system, `@layer base`, `@layer components`, and `@layer utilities`, as well as the `tailwind-config.js` file, provide a skeleton that makes sense to me and is easy to build upon. I know Tailwind is polarizing people, but I enjoy working with Tailwind.
 
@@ -38,7 +38,7 @@ The two CSS class names of the example have the meaning:
 
 We do not need to know the exact values of _large rhythm_ and _regular rhythm_ by now, because you would configure these to the needs of your project.
 
-I find utility classes especially useful in conjunction with _media variants._ A media variant will reflect on things like screen size, dark mode, or light mode. In the following example, the _variant_ classes give more padding on large screens (more accurate: large browser windows) and less padding on smaller screens:
+I find utility classes especially useful in conjunction with _media variants._ A media variant will reflect on things like screen size, dark mode, or light mode. In the following example, the _variant_ classes give more padding on large screens (more accurately: large browser windows) and less padding on smaller screens:
 
 ```html
 <p class="px-ryt-lg py-ryt lg:px-ryt-xl lg:py-ryt-lg">
@@ -138,7 +138,7 @@ extend: {
 //...
 ```
 
-The CSS code will be optimized by Tailwind during the build, so hat only those CSS classes remain in the final CSS that are really used in the resulting HTML, which makes the final CSS as small as possible. The content settings in the `tailwind-config.js` allow to define where Tailwind should investigate for possible use of CSS classes:
+The CSS code will be optimized by Tailwind during the build, so that only those CSS classes remain in the final CSS that are really used in the resulting HTML, which makes the final CSS as small as possible. The content settings in the `tailwind-config.js` allow to define where Tailwind should investigate for possible use of CSS classes:
 
 ```js
 //tailwind-config.js
@@ -160,7 +160,7 @@ In the example above, folders that start with an underscore (\_) contain HTML or
 
 ## The evolution of Tailwind
 
-Adam Wathan, the creator of Tailwind, explains what made him prefer utility classes over specialized content-component classes in his article [<cite>CSS Utility Classes and "Separation of Concerns"</cite>](https://adamwathan.me/css-utility-classes-and-separation-of-concerns/)^[[<cite>CSS Utility Classes and "Separation of Concerns"</cite>](https://adamwathan.me/css-utility-classes-and-separation-of-concerns/)], dating back to the year 2017. In that text, Adam describes, how his way of developing web pages evolved:
+Adam Wathan, the creator of Tailwind, explains what made him prefer utility classes over specialized content-component classes in his article [<cite>CSS Utility Classes and "Separation of Concerns"</cite>](https://adamwathan.me/css-utility-classes-and-separation-of-concerns/)^[[<cite>CSS Utility Classes and "Separation of Concerns"</cite>](https://adamwathan.me/css-utility-classes-and-separation-of-concerns/)], dating back to the year 2017. In that text, Adam describes how his way of developing web pages evolved:
 
 **Phase 1: Write semantic HTML that is not concerned with styling decisions.** Let the CSS follow the HTML structure. This leads to CSS being tightly coupled to the HTML, even becoming a mirror of the HTML structure. It might happen that only a single CSS class representing a component will be assigned to the HTML. Adam doesn't explain in his article why that could be a problem. A typical CSS during that phase looks like:
 
@@ -191,7 +191,7 @@ Adam Wathan, the creator of Tailwind, explains what made him prefer utility clas
 }
 ```
 
-**Phase 2: Reduce the coupling of the CSS and the HTML.** This leads to using more CSS classes with a more narrowed down purpose. The approach allows to change single classes more directly with less dependencies to other CSS classes. It also reduces [selector specifity](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity)^[[CSS Selector Specifity](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity)]. The CSS will now look like:
+**Phase 2: Reduce the coupling of the CSS and the HTML.** This leads to using more CSS classes with a more narrowed down purpose. The approach allows to change single classes more directly with fewer dependencies on other CSS classes. It also reduces [selector specificity](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity)^[[CSS Selector Specificity](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity)]. The CSS will now look like:
 
 ```css
 .author-bio {
@@ -220,7 +220,7 @@ Adam Wathan, the creator of Tailwind, explains what made him prefer utility clas
 }
 ```
 
-The question arises, how to handle the decoupled CSS in situations, where components that are semantically not the same should receive an identical styling? For example, an author bio component and an article preview component. These components could be styled identically to communicate consistency for the website, while they are semantically not the same. Adam describes three possible options:
+The question arises how to handle the decoupled CSS in situations where components that are semantically not the same should receive an identical styling? For example, an author bio component and an article preview component. These components could be styled identically to communicate consistency for the website, while they are semantically not the same. Adam describes three possible options:
 
 1. **Duplicate styles:** You will have additional styles for the article preview with different names and adjusted styling. The styling of `author-bio` will be duplicated into `article-preview`, `author-bio__image` will be duplicated into `article-preview__image`, and so on. You end up having a lot of redundant code that opens the door for the components to unwantedly differ slightly over time.
 2. **@extend the `author-bio`:** Use a CSS preprocessor to inherit the `author-bio` styles into the `article-preview` styles to remove a lot of the duplication, like:
@@ -275,19 +275,19 @@ Following this approach, I think, the reusability of the CSS not only makes you 
 
 ## What I like about Tailwind
 
-- Tailwind is quick to setup and easy to tailor with your own definition of colors, screen sizes, fonts, font sizes, line heights, and spacing rhythm. In my view it makes an excellent technical starting point for a design system. It's easy to override the Tailwind defaults, or to add styles to the existing defaults. All of this is possible within the `tailwind-config.js`.
+- Tailwind is quick to set up and easy to tailor with your own definition of colors, screen sizes, fonts, font sizes, line heights, and spacing rhythm. In my view it makes an excellent technical starting point for a design system. It's easy to override the Tailwind defaults, or to add styles to the existing defaults. All of this is possible within the `tailwind-config.js`.
 - The level of automation is great. Only some lines of code in the `tailwind-config.js` can transform Tailwind into a CSS system that works exactly to your needs.
 - The documentation site is accurate and to the point.
 - With [Tailwind CSS IntelliSense](https://marketplace.visualstudio.com/items?itemName=bradlc.vscode-tailwindcss) you can have Tailwind-specific autocomplete, syntax highlighting, color indication, and linting in your VS Code IDE. Have a look at [Editor Setup](https://tailwindcss.com/docs/editor-setup) to get more options.
 - I like the short `@apply` notation very much, which allows to inherit existing styles into new components. It's quick to work with and it makes you write much less CSS. The combination of variant-controlled utility classes that can inherit their styles into components, or that can be used on their own within your HTML is a productive combination.
 - I like the naming of the utility classes. E.g. you have a `ml-2` class to assign a _left margin sized 2_. It's short and easy to remember. I like especially, if you want a negative left margin, you use a CSS class named `-ml-2`.
-- I was using the default colors that come with Tailwind. They are already pretty nice. Of course you can adjust that easily. Use a tool like [Primer Prism](https://primer.style/prism/)^[[<cite>Accelerating GitHub theme creation with color tooling</cite>](https://github.blog/2022-06-14-accelerating-github-theme-creation-with-color-tooling/)] to define your colors, and [apply the colors it to Tailwind](https://tailwindcss.com/docs/customizing-colors)^[[<cite>Customizing Colors</cite>](https://tailwindcss.com/docs/customizing-colors), Tailwind documentation]. The Tailwind documentation recommends [Palette](https://palettte.app), or [Colorbox](https://colorbox.io) for the same.
+- I was using the default colors that come with Tailwind. They are already pretty nice. Of course you can adjust that easily. Use a tool like [Primer Prism](https://primer.style/prism/)^[[<cite>Accelerating GitHub theme creation with color tooling</cite>](https://github.blog/2022-06-14-accelerating-github-theme-creation-with-color-tooling/)] to define your colors, and [apply the colors to Tailwind](https://tailwindcss.com/docs/customizing-colors)^[[<cite>Customizing Colors</cite>](https://tailwindcss.com/docs/customizing-colors), Tailwind documentation]. The Tailwind documentation recommends [Palette](https://palettte.app), or [Colorbox](https://colorbox.io) for the same.
 - The resulting CSS is small because of the built-in optimization (CSS purging).
 
 ## What might be a problem with Tailwind
 
 - I think you need to have a proper understanding of CSS before using Tailwind.
-- I find myself often googling for how to exactly do a thing with Tailwind, when I already know how I would do it with pure CSS, because the naming of the Tailwind utility classes is sometimes ever-so-slightly different. It's not a real issue for me, and it is quick. Typically your first search hit directly brings you to the correct page of the Tailwind documentation. However, I understand it can irritate, or make the handling your styles initially more difficult.
+- I find myself often googling for how to exactly do a thing with Tailwind, when I already know how I would do it with pure CSS, because the naming of the Tailwind utility classes is sometimes ever-so-slightly different. It's not a real issue for me, and it is quick. Typically your first search hit directly brings you to the correct page of the Tailwind documentation. However, I understand it can irritate, or make handling your styles initially more difficult.
 - It's better to have a componentization concept for your HTML, otherwise you might duplicate combinations of your utility first classes into several locations in your HTML, which can become difficult to maintain.
 - Once you have Tailwind in your system, at some point it might be difficult to move away from it.
 

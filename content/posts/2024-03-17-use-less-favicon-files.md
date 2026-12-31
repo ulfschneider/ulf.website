@@ -1,5 +1,5 @@
 ---
-title: Use less favicon files
+title: Use fewer favicon files
 tags: code
 ---
 Andrey Sitnik explains how *not* to use 20+ files just for favicons: [<cite>How to Favicon in 2024: Six files that fit most needs</cite>](https://evilmartians.com/chronicles/how-to-favicon-in-2021-six-files-that-fit-most-needs) on the Evil Martians blog.

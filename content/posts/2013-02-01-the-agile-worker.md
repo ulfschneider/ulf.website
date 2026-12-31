@@ -6,7 +6,7 @@ tags: agile
 
 [[toc]]
 
-An essential part of agile work is learning. Agile workers are knowledge workers who bring their mental models in contact with reality. If the theory is not questioned by reality, if whether model nor reality play a role, then there is no learning. Then work does not require the quest for suitable solutions and work can be done by following instructions.
+An essential part of agile work is learning. Agile workers are knowledge workers who bring their mental models in contact with reality. If the theory is not questioned by reality, if neither model nor reality plays a role, then there is no learning. Then work does not require the quest for suitable solutions and work can be done by following instructions.
 
 ## Authority
 
@@ -33,11 +33,11 @@ In any complex system, in small companies and large corporations, self-organizat
 
 ## Purpose
 
-All human-created organizations have a purpose, a goal. The decisions, the actions and the results that any organization delivers must be aligned with that purpose. Therefore self-organizational forces need have a direction.
+All human-created organizations have a purpose, a goal. The decisions, the actions and the results that any organization delivers must be aligned with that purpose. Therefore self-organizational forces need to have a direction.
 
-One example: In road traffic the established rules allow any road user to travel fast, save and to arrive at the desired destination. In the Netherlands roundabouts are a common way to organize traffic flow. In Germany, traffic lights are being used to achieve the same result. We all have made the experience to wait in front of a red traffic light at an empty crossing. In a roundabout nobody is waiting if there is no traffic. Decentralized self-organization of road users is required and has a direction because traffic rules are in place. On the other hand, traffic lights correspond to a central controlling model with high controlling costs, where self-organization is largely inhibited and occasionally delays.
+One example: In road traffic the established rules allow any road user to travel fast, safe and to arrive at the desired destination. In the Netherlands roundabouts are a common way to organize traffic flow. In Germany, traffic lights are being used to achieve the same result. We all have had the experience of waiting in front of a red traffic light at an empty crossing. In a roundabout nobody is waiting if there is no traffic. Decentralized self-organization of road users is required and has a direction because traffic rules are in place. On the other hand, traffic lights correspond to a central controlling model with high controlling costs, where self-organization is largely inhibited and occasionally delayed.
 
-If a manager intervenes a current Sprint in a Scrum organization, the Scrum Team will start to behave like the driver at the red traffic light, which means waiting for signals – and not like a road user in a roundabout, which means autonomous searching a way.
+If a manager intervenes in a current Sprint in a Scrum organization, the Scrum Team will start to behave like the driver at the red traffic light, which means waiting for signals – and not like a road user in a roundabout, which means autonomously searching a way.
 
 ## What and how
 
@@ -58,11 +58,11 @@ A finally responsible person can also take the weighed and reasoned decision. Fo
 
 It is essential how the decision is being derived, what is being learned during the discourse and how the decision can be reasoned. It is important to review if the choices lead to a functioning system. Upfront we can not always be sure if a decision brings an improvement or not. Therefore the agile worker prefers to work in an empiric process model. The essential characteristic of this process model is the continuous inspection and adaption, the short cycled comparison of mental model and reality.
 
-The defined process model, in which the apriori planning allows to predict which actions lead to specific outcomes, is not essential for the agile worker, because defined process models do not require learning and therefore no agile workers.
+The defined process model, in which the a priori planning allows to predict which actions lead to specific outcomes, is not essential for the agile worker, because defined process models do not require learning and therefore no agile workers.
 
 Stop. This is too simple. Defined processes, when functioning, are mental models that are anchored in reality. Functioning defined processes are part of the agile worker's toolbox. They are building blocks that can be combined to new solutions. They lower the amount of energy that is needed to come to results. Indeed they are to some extent part of the professional identity of the agile worker because this is what has been learned and what can be picked up to come to results faster, with lower risk and less energy input. The learning process is empiric; the learned is defined and will be reused to learn the new.
 
-Compare it to a child learning to tie the shoes. At first, this is an empiric process with all senses sharp. From the first success to the automatic procedure some time is required, and then no further articles go into it. Higher goals are to reach.
+Compare it to a child learning to tie the shoes. At first, this is an empiric process with all senses sharp. From the first success to the automatic procedure some time is required, and then no further thoughts go into it. Higher goals are to be reached.
 
 Sometimes the most difficult task is in the questioning of the already learned. What was successful in the past may no longer help in the future. The agile worker should be prepared to move out of the comfort zone and to stand in for new insights. The new insight often does not have a lobby nor is it mainstream. Instead, the new insight will challenge the status quo. This will move boundaries, and it comes along with giving up personal safety. Because all new has to cleave its way.
 
@@ -72,7 +72,7 @@ Like learning is in service to produce good decisions, good decisions are in ser
 
 Is the idea of the self-determined, purpose-oriented and mastery-striving cooperative worker a model for many of us? I believe, yes. When we were children, we all started as agile workers. Then we have been socialized in schools, university, and corporate structures. If you want to have an idea about what happens during that way, have a look at the [marshmallow challenge][wujec] – kindergarten children usually produce better results than business school graduates.
 
-Ideas change the world. Taylorism has done that and left us behind with apriori process planning and acting as resources in highly automated manufacturing processes. The changing world with new challenges and ever-increasing complexity will ask for our place in this world. Routined good behavior will no longer be the answer to that question. Creativity, exploring, understanding, changing, will become the usual case. The agile movement is a promising new idea and at the same time a reality-pattern that represents a more profound and groundbreaking change that is already on the way.
+Ideas change the world. Taylorism has done that and left us behind with a priori process planning and acting as resources in highly automated manufacturing processes. The changing world with new challenges and ever-increasing complexity will ask for our place in this world. Routined good behavior will no longer be the answer to that question. Creativity, exploring, understanding, changing, will become the usual case. The agile movement is a promising new idea and at the same time a reality-pattern that represents a more profound and groundbreaking change that is already on the way.
 
 ## References
 

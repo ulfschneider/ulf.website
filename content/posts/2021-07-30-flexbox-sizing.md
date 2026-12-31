@@ -25,7 +25,7 @@ The default setting tells the item:
 
 - do not grow if there is available space left
 - shrink if there is not enough available space
-- size the item initially based on it's width and height setting, or based on the content if no width/height is set. The item will get shrinked if there is not enough space available.
+- size the item initially based on its width and height setting, or based on the content if no width/height is set. The item will get shrunk if there is not enough space available.
 
 Anna's explanation:
 

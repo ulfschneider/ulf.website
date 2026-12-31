@@ -31,7 +31,7 @@ Exception in setInterval callback: MongoServerSelectionError: connection <monito
     at runWithEnvironment (packages/meteor.js:1320:24) ...
 ```
 
-My interpretation of the problem was: The single threaded JavaScript process was busy with doing a long-running calculation without giving back control to the event loop scheduler, which didn't let any room left to treat the interval callback for the MongoDB driver, which raised the exception.
+My interpretation of the problem was: The single threaded JavaScript process was busy with doing a long-running calculation without giving back control to the event loop scheduler, which didn't leave any room to treat the interval callback for the MongoDB driver, which raised the exception.
 
 On my search for a solution I found [<cite>Node.js Event-Loop: How even quick Node.js async functions can block the Event-Loop, starve I/O</cite>](https://snyk.io/blog/nodejs-how-even-quick-async-functions-can-block-the-event-loop-starve-io/) by Michael Gokhman.
 
@@ -47,7 +47,7 @@ export const unblockLongrunner = function () {
 
 The function uses `setImmediate()` and not `setTimeout()` intentionally. While `setTimeout()` will unblock the long-runner, it has a huge performance impact, which `setImmediate()` doesn't have to that extent.
 
-The Node documentations says:
+The Node documentation says:
 
 > `setImmediate()` is designed to execute a script once the current poll phase completes.
 > `setTimeout()` schedules a script to be run after a minimum threshold in ms has elapsed.

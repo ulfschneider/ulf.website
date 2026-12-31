@@ -10,6 +10,6 @@ tags: font
 <figcaption>See how each m looks different in the stamped letters</figcaption>
 </figure>
 
-> Overall Hand Stamp Slab Serif is an outstanding typeface if you want to represent something hand made, vintage or even rebellious. Ideal for posters, headings or other large, sort display text.
+> Overall Hand Stamp Slab Serif is an outstanding typeface if you want to represent something hand made, vintage or even rebellious. Ideal for posters, headings or other large, short display text.
 >
 > <footer>Oliver Schöndorfer on <a href="https://pimpmytype.com/hand-stamp-slab-serif/">Pimp my Type</a></footer>

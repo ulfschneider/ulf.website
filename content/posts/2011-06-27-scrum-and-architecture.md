@@ -14,7 +14,7 @@ To achieve conceptual integrity, it has to be considered during the entire desig
 
 The [Agile Manifesto][agilemanifesto] values _"responding to change over following a plan."_ By taking this statement seriously, we accept that it makes sense to inspect our behavior and our achievements in a continuous manner. We do this to learn, to adapt and to come to better and more appropriate solutions while delivering results.
 
-Scrum is a team-oriented management framework for agile product development that creates transparency and has this kind inspect and adapt built in. Work is being _"done"_ every two or so weeks, and at the end of these so-called Sprints, a process inspection and a product inspection is being held by the delivery team.
+Scrum is a team-oriented management framework for agile product development that creates transparency and has this kind of inspect and adapt built in. Work is being _"done"_ every two or so weeks, and at the end of these so-called Sprints, a process inspection and a product inspection is being held by the delivery team.
 
 Software development is a learning process. After finishing a project, we usually know more than we did when we started the endeavor. This requires to make architectural decisions as late as possible to leverage the knowledge that has been obtained while delivering results because decision quality can be enhanced by following this approach. In addition to late decisions, we deliver working software as early as possible, to learn by doing, to avoid endless discussions and to use the momentum of done work. Ken Schwaber and Mike Beedle coined the statement _"cut through the noise by taking action"_ [Beedle and Schwaber 2002].
 
@@ -30,7 +30,7 @@ Architectural decisions are being taken under two premises [Friedrichsen 2010]:
 <footer>Uwe Friedrichsen</footer>
 </blockquote>
 
-Here the balancing aspect of the interests of all stakeholders is emphasized. The famous Frederick Brooks [Brooks 1995:45] states, that
+Here the balancing aspect of the interests of all stakeholders is emphasized. The famous Frederick Brooks [Brooks 1995:45] states that
 
 <blockquote>
    <p>The architect of a system, like the architect of a building, is the <em>user's agent</em>.</p>
@@ -39,7 +39,7 @@ Here the balancing aspect of the interests of all stakeholders is emphasized. Th
 
 My impression is, both quotes are correct.
 
-To me, design decisions, compared to architectural decisions, are of tactical or operational nature for the solution space. Design decisions make a structure inside of the solutions space, and the architectural choices span the solution space itself. The transition between architecture and design might be flowing.
+To me, design decisions, compared to architectural decisions, are of tactical or operational nature for the solution space. Design decisions make a structure inside of the solution space, and the architectural choices span the solution space itself. The transition between architecture and design might be flowing.
 
 <figure>
 <img src="/img/agile/architecture_bridge.jpg" />
@@ -56,7 +56,7 @@ Good architecture has conceptual integrity. One question is, can this be achieve
 
 From the perspective of agile software development, the answer is easy to find. The first value statement of the Agile Manifesto states that _"individuals and interactions are valued higher than processes and tools"_ [[Agile Manifesto]][agilemanifesto]. Therefore in an agile environment, the architect always has a higher significance than any architecture process.
 
-And there is even another reason to favor the person over the process. Software development requires social and communicating skills as well as engineering excellence and creativity. For an innovative product, creativity is a vital solution ingredient. Humans are creative, not so processes. , but any organization will only help if creative individuals in general and creative architects, in particular, are highly valued in the context of software development.
+And there is even another reason to favor the person over the process. Software development requires social and communicating skills as well as engineering excellence and creativity. For an innovative product, creativity is a vital solution ingredient. Humans are creative, not so processes. Any organization will only help if creative individuals in general and creative architects, in particular, are highly valued in the context of software development.
 
 This does not mean that the organization can be overlooked when we design the fields of work. The organization is in service to make the communicative and social aspects of software development efficient. The structures we chose will be reflected by the product we create. _"Conway's Law"_ [[Conway 1968]][conway1968] gives us the essential point of view:
 
@@ -66,7 +66,7 @@ Rephrased: Our communication structures will be found again in the product.
 
 A complex organization with many employees and unclear responsibilities will lead to a bloated product. A lean organization with competent employees and clear responsibilities will produce a sharp and focused product.
 
-Scrum with it's underlying reduction-minded, team-oriented and result-oriented setup is an excellent tool to create sharp and focused products. The architect in Scrum is the helping hand to keep the conceptual integrity in the product.
+Scrum with its underlying reduction-minded, team-oriented and result-oriented setup is an excellent tool to create sharp and focused products. The architect in Scrum is the helping hand to keep the conceptual integrity in the product.
 
 ## Multi-team setup
 
@@ -110,7 +110,7 @@ Because of too many players with different interests the decisions being taken a
 
 > Architecture by committee is the guarantee for a bloated product.
 
-A companywide architecture committee should instead define constraints and architectural goals for the enterprise architecture and refrain from intervening the project work – except the project architect asks for it. To achieve results for real-world situations, it is helpful to have the same architects that work in delivery projects inside of the architecture committee. But it is essential to distinct committee goals and project work.
+A companywide architecture committee should instead define constraints and architectural goals for the enterprise architecture and refrain from intervening in the project work – except the project architect asks for it. To achieve results for real-world situations, it is helpful to have the same architects that work in delivery projects inside of the architecture committee. But it is essential to distinguish committee goals and project work.
 
 Project architects, on the other hand, have to follow the architecture constraints and goals given by the committee. Within this given space the architect derives architectural decisions on behalf of the project and in cooperation with the team. The architect is responsible for his choices – this includes the decision about how and when to involve the architecture committee.
 
@@ -124,7 +124,7 @@ In the following, I will propose some concrete tools that help the architect and
 
 The Product Vision contains and communicates the strategic goals of the endeavor. The vision will give self-organizational forces a direction. Whenever during the project course a decision needs to be taken, it must not contradict the goals of the vision.
 
-One approach for developing such a vision is Geoffrey Moore's elevator pitch. The basic idea behind is that you should be able to explain the greatness of your product idea during an elevator ride. You can use the following template to prepare the elevator pitch:
+One approach for developing such a vision is Geoffrey Moore's elevator pitch. The basic idea behind it is that you should be able to explain the greatness of your product idea during an elevator ride. You can use the following template to prepare the elevator pitch:
 
 <blockquote>
 For [customer, user]<br>
@@ -138,7 +138,7 @@ is [productname] a [differentiation of the product].
 
 To go even one step further and anchor the vision within your business model, the [Business Model Canvas][businessmodelcanvas] by Alexander Osterwalder and Yves Pigneur may be of use.
 
-> It is one of the Product Owners obligations to prepare a convincing Product Vision.
+> It is one of the Product Owner's obligations to prepare a convincing Product Vision.
 
 The architect has an interest in the Product Vision, too. Often architectural goals are bound to the product vision. These often non-functional goals may be explicit or implicit, but they are by definition of strategic nature. To identify and make them explicit is in the responsibility of the architect.
 
@@ -150,7 +150,7 @@ The architect will work closely together with the Product Owner to align the goa
 
 As an architect you should not jump into a project if this work can not be done, otherwise, chances for project success are limited from the start. It is like the saying: _"A shirt will never fit right if you miss the first buttonhole."_
 
-How important the knowledge of architectural goals are, can be seen in the following figures, that stand for different architectural goals:
+How important the knowledge of architectural goals is can be seen in the following figures that stand for different architectural goals:
 
 <figure>
 <img src="/img/agile/architecture_goals.jpg" />
@@ -196,7 +196,7 @@ Because of the system-spanning nature of non-functional requirements, the archit
 
 The list of relevant non-functional requirements has to be maintained by the architect. This list can be a part of the Architecture Vision or be a separate document.
 
-Only in case, a non-functional requirement can be directly attached to a specific User Story, it should be documented besides the Story (e.g. in the acceptance criteria). In other cases, a separate document that collects all non-functional requirements serves the purpose better to understand the system stressors.
+Only in case a non-functional requirement can be directly attached to a specific User Story, it should be documented beside the Story (e.g. in the acceptance criteria). In other cases, a separate document that collects all non-functional requirements serves the purpose better to understand the system stressors.
 
 > The architect has to transform the non-functional requirements into measurable quantities that allow the easy observance of compliance or violation. This gives all actors a direction and makes it easier to fulfill the requirement during development.
 
@@ -216,7 +216,7 @@ These resources give the fundamental limits that determine the performance of th
 As an example:
 2,500,000 data records need to be processed within one hour. Currently achieved value is 1,800,000.
 
-> The architet has to identify critical system limits, make them visible and establish an environment to measure continuously the current ability of the system to achieve the target.
+> The architect has to identify critical system limits, make them visible and establish an environment to measure continuously the current ability of the system to achieve the target.
 
 The achievement of the target should be checked and communicated daily. This information will give direction for the delivery team and will foster self-organization towards the completion of the objective.
 
@@ -224,9 +224,9 @@ The achievement of the target should be checked and communicated daily. This inf
 
 The Box-Bullet-Line diagram is a pragmatic way to visualize flows between components. It can be used to model the Architecture Overview (see above, Product Vision or Architecture Vision) or to model some details of the system.
 
-> The notation is intuitively understandable by the members of the project team. It fosters communication and is supporting a shared understanding of the systems structure and behavior.
+> The notation is intuitively understandable by the members of the project team. It fosters communication and is supporting a shared understanding of the system's structure and behavior.
 
-Unlike the System Context diagram, which gives a black box perspective on the system, the BBL is a white box view. We want to understand what parts are essential and how the data and control flows between these parts.
+Unlike the System Context diagram, which gives a black box perspective on the system, the BBL is a white box view. We want to understand what parts are essential and how the data and control flow between these parts.
 
 Please refer to [Box-Bullet-Line](/2011-04-14-box-bullet-line/) to get more details.
 
@@ -234,7 +234,7 @@ The BBL diagram can be used as a starting point for Storyboards and End-To-End-S
 
 ## Storyboard
 
-In Scrum, we handle with requirements in the form of User Stories. The Product Backlog is an ordered list of User Stories.
+In Scrum, we handle requirements in the form of User Stories. The Product Backlog is an ordered list of User Stories.
 
 A User Story does not explain how to build it. That is intentional. The User Story says what, why and gives context, but it does not tell the how to give room for self-organization.
 
@@ -253,7 +253,7 @@ This visualization helps all involved team members to identify the connection of
 
 In multi-team setups, an integrated feature delivery can be achieved by using the End-to-End-Skeleton technique [Brooks 1995:267]. By following this approach all components that are needed for a specific feature will be involved right from the start of development.
 
-Essential is an initial interface definition between the components. Even this definition may change later, but you have to use a technical contract right from the start to model the end-to-end flow and make the programming efforts operational.
+Essential is an initial interface definition between the components. This definition may even change later, but you have to use a technical contract right from the start to model the end-to-end flow and make the programming efforts operational.
 
 For sure it will occur that some functionalities will be developed later and some earlier. The later ones need to be represented by test doubles (like a stunt double in movies, but in software development, these doubles are mocks, fakes or stubs) [[Fowler 2007]][fowler2007]. The test doubles can produce some results for specific datasets but are no productive implementation of the needed functionality. Test doubles allow testing early some end-to-end flows.
 
@@ -269,7 +269,7 @@ Architecture decisions represent the deliberate spanning of the solution space. 
 
 All aspects and tools that we have touched so far influence how architecture decisions are being taken.
 
-Architecture decisions need to be communicated. Besides the spoken language, which is a central part, the written form cannot be omitted. By writing down architecture decisions, the entire team or project will be enabled to trace even long in the past taken decisions. Stefan Zörner [Zörner 2009] has a real practical approach for the derivation and documentation of architecture decisions, which goes merely by writing down the answers to the following questions:
+Architecture decisions need to be communicated. Besides the spoken language, which is a central part, the written form cannot be omitted. By writing down architecture decisions, the entire team or project will be enabled to trace even decisions taken long in the past. Stefan Zörner [Zörner 2009] has a real practical approach for the derivation and documentation of architecture decisions, which goes merely by writing down the answers to the following questions:
 
 - Problem
   - What in detail is the problem?

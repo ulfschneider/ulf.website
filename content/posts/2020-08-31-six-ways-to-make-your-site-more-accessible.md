@@ -44,7 +44,7 @@ tags: [accessibility, star]
 
 ## Markup
 
-- Use `<a>` when the user is _send somewhere._
+- Use `<a>` when the user is _sent somewhere._
 - Consider `<button>` if the `href` attribute is empty. A `<button>` _does something._
 
 ## Structure

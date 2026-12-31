@@ -9,7 +9,7 @@ Bert Hubert wrote [googerteller](https://github.com/berthubert/googerteller), wh
 >
 > <footer>Bert Hubert</footer>
 
-Read about it in Berts blog post [Tracker Beeper](https://berthub.eu/articles/posts/tracker-beeper/?ref=axbom.com), where he is describing his motivation and goals. I ran googerteller in my Mac console and I was surprised. At some point you will shut down the program because you cannot stand the noise anymore. However, the commands for starting it up, are:
+Read about it in Bert's blog post [Tracker Beeper](https://berthub.eu/articles/posts/tracker-beeper/?ref=axbom.com), where he is describing his motivation and goals. I ran googerteller in my Mac console and I was surprised. At some point you will shut down the program because you cannot stand the noise anymore. However, the commands for starting it up, are:
 
 1. `brew tap robertjakub/teller`
 2. `brew install --HEAD googerteller`

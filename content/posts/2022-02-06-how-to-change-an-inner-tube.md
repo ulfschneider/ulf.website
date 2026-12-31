@@ -2,7 +2,7 @@
 title: How to change an inner tube
 tags: [sports, video]
 ---
-Follow the two principles: create slack into the tire and work towards the valve!
+Follow the two principles: create slack in the tire and work towards the valve!
 
 <figure>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/Suh1-o6KBo8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

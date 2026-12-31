@@ -8,7 +8,7 @@ tags: [css, code]
 
 ## Rapha is the poster child
 
-Every now and then the folks at Rapha are splitting the contents of a `<figure>` equally into an image (e.g. left half of the available space), and the corresponding caption (e.g. right half). This can be seen for example in _[Riding the Pendulum](https://www.rapha.cc/de/de/stories/riding-the-pendulum)._ I think the layout is emphasizing the image and I enjoy the appearence very much.
+Every now and then the folks at Rapha are splitting the contents of a `<figure>` equally into an image (e.g. left half of the available space), and the corresponding caption (e.g. right half). This can be seen for example in _[Riding the Pendulum](https://www.rapha.cc/de/de/stories/riding-the-pendulum)._ I think the layout is emphasizing the image and I enjoy the appearance very much.
 
 ## Split figures example
 
@@ -39,7 +39,7 @@ In the below example, the first two figures use the split technique. Each image 
 
 <figure>
 <img src="/img/journal/IMG_1286.jpg" alt="">
-<figcaption>Sunset at the the fishponds.</figcaption>
+<figcaption>Sunset at the fishponds.</figcaption>
 </figure>
 
 ## The code based on flex-box

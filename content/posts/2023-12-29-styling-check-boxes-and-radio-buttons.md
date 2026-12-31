@@ -10,7 +10,7 @@ tags:
 
 ## Advantages and disadvantages
 
-For long I used [Sara's approach of styling checkboxes and radio buttons](https://www.sarasoueidan.com/blog/inclusively-hiding-and-styling-checkboxes-and-radio-buttons/). I think the following, different approach, is even simpler and has advantages:
+For a long time I used [Sara's approach of styling checkboxes and radio buttons](https://www.sarasoueidan.com/blog/inclusively-hiding-and-styling-checkboxes-and-radio-buttons/). I think the following, different approach is even simpler and has advantages:
 
 - No SVG (if you see that as an advantage).
 - No dealing with visibility, opacity, or clip-path to hide the input controls.
@@ -69,7 +69,7 @@ input[type="radio"] {
 }
 ```
 
-The default browser appearance is deactivated through `appearance: none`. Then the font size of the controls context is inherited with `font-size: inherit`. The positioning of the control is `position: relative`, which does not change anything for the control itself, but will provide an anchoring point for the checkmark that is introduced later. The default display setting of a radio button is `display: inline-block`, therefore it can be made a square by assigning `width: var(--radio-size); height: var(--radio-size)`. It shouldn't have any margin, therefore `margin: 0` is set. The border color of the outer circle will be in the current text color and is set by `border: var(--radio-border-width) solid currentColor`. Then the control is made a cirle by applying `border-radius: 50%`. When the mouse cursor is hovering the control, it should become a pointer, which is achieved by `cursor: pointer`.
+The default browser appearance is deactivated through `appearance: none`. Then the font size of the control's context is inherited with `font-size: inherit`. The positioning of the control is `position: relative`, which does not change anything for the control itself, but will provide an anchoring point for the checkmark that is introduced later. The default display setting of a radio button is `display: inline-block`, therefore it can be made a square by assigning `width: var(--radio-size); height: var(--radio-size)`. It shouldn't have any margin, therefore `margin: 0` is set. The border color of the outer circle will be in the current text color and is set by `border: var(--radio-border-width) solid currentColor`. Then the control is made a circle by applying `border-radius: 50%`. When the mouse cursor is hovering the control, it should become a pointer, which is achieved by `cursor: pointer`.
 
 Next, the checkmark for the radio button is defined:
 
@@ -127,9 +127,9 @@ input[type="checkbox"] {
 }
 ```
 
-The styling is pretty much the same as for a radio button, except the checkbox is not circled and instead squared. The default appearance is removed by setting `appearance: none` and the font size is inherited from the context with `font-size: inherit`. To allow the checkmark to be positioned absolute inside the checkbox, the input control is assigned a relative position with `position: relative`. The input control by default has a display setting of `display: inline-block`, therefore a width and a height can be assigned through `width: var(--check-size); height: var(--check-size)`. The checkbox should not have a margin, it is set to `margin: 0`, and the border color of the checkbox will be the current text color, set by `border: var(--check-border-width) solid currentColor`. The checkbox should not be rounded in any way, which is ensured by `border-radius: 0`. When the mouse cursor hovers over the control, it should become a pointer, set by `cursor: pointer`.
+The styling is pretty much the same as for a radio button, except the checkbox is not circled and instead squared. The default appearance is removed by setting `appearance: none` and the font size is inherited from the context with `font-size: inherit`. To allow the checkmark to be positioned absolutely inside the checkbox, the input control is assigned a relative position with `position: relative`. The input control by default has a display setting of `display: inline-block`, therefore a width and a height can be assigned through `width: var(--check-size); height: var(--check-size)`. The checkbox should not have a margin, it is set to `margin: 0`, and the border color of the checkbox will be the current text color, set by `border: var(--check-border-width) solid currentColor`. The checkbox should not be rounded in any way, which is ensured by `border-radius: 0`. When the mouse cursor hovers over the control, it should become a pointer, set by `cursor: pointer`.
 
-Now the checkmark hack. The checkmark is made up by a rectangled `div` with a border on only the left and the bottom side. The rectangle is then rotated to position it inside the checkbox.
+Now the checkmark hack. The checkmark is made up of a rectangled `div` with a border on only the left and the bottom side. The rectangle is then rotated to position it inside the checkbox.
 
 ```css
 input[type="checkbox"]:checked::before {
@@ -153,13 +153,13 @@ input[type="checkbox"]:checked::before {
 }
 ```
 
-I use the same technique as with the radio button check indicator, by introducing a first child for the _checked_ checkbox with the selector `input[type="checkbox"]:checked::before`. To have the child rendered for a checked input control, the content property must have a value, therefore I assign the empty string with `content: ""`. The checkmark needs to be positioned precisely inside of the checkbox, which again is achieved with absolute positioning, by setting `position: absolute`. Absolute positioning will make the display property of the first child getting computed to `display: block`, which allows to give the checkmark a width and a height through `width: var(--check-mark-width); height: var(--check-mark-height)`. This results in a rectangled div, which will be rotated to get a slanted checkmark, by assigning `transform: var(--check-mark-rotation)`. To look like a checkmark, the left and bottom border of the rectangle are shown in the current text color with `border: var(--check-mark-line-width) solid currentColor; border-top: none; border-right: none`. The exact position of the checkmark inside the checkbox is tweaked by setting a top margin and a left margin, with `margin-top: calc((var(--check-size) - var(--check-mark-height)) / 2 - var(--check-border-width) + var(--check-mark-adjust-top)); margin-left: calc((var(--check-size) - var(--check-mark-width)) / 2 -  var(--check-border-width) + var(--check-mark-adjust-left))`. Finally the background of the checkmark is set transparent by `background: transparent`.
+I use the same technique as with the radio button check indicator, by introducing a first child for the _checked_ checkbox with the selector `input[type="checkbox"]:checked::before`. To have the child rendered for a checked input control, the content property must have a value, therefore I assign the empty string with `content: ""`. The checkmark needs to be positioned precisely inside of the checkbox, which again is achieved with absolute positioning, by setting `position: absolute`. Absolute positioning will make the display property of the first child get computed to `display: block`, which allows to give the checkmark a width and a height through `width: var(--check-mark-width); height: var(--check-mark-height)`. This results in a rectangled div, which will be rotated to get a slanted checkmark, by assigning `transform: var(--check-mark-rotation)`. To look like a checkmark, the left and bottom border of the rectangle are shown in the current text color with `border: var(--check-mark-line-width) solid currentColor; border-top: none; border-right: none`. The exact position of the checkmark inside the checkbox is tweaked by setting a top margin and a left margin, with `margin-top: calc((var(--check-size) - var(--check-mark-height)) / 2 - var(--check-border-width) + var(--check-mark-adjust-top)); margin-left: calc((var(--check-size) - var(--check-mark-width)) / 2 -  var(--check-border-width) + var(--check-mark-adjust-left))`. Finally the background of the checkmark is set transparent by `background: transparent`.
 
 That's the new checkbox.
 
 ## The complete CSS
 
-Here is the complete CSS for both, the radio button and the checkbox.
+Here is the complete CSS for both the radio button and the checkbox.
 
 ```css
 @supports (appearance: none) {

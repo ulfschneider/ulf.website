@@ -10,7 +10,7 @@ Anchoring the most important information to the Y-axis will support better commu
 <figure class="split">
 <figure>
 <img src="/img/design/aligned-y-axis.png" alt="All paragraphs and headlines are aligned to the left">
-<figcaption>Layout's that have been created for reading should anchor content to the Y-axis.</figcaption>
+<figcaption>Layouts that have been created for reading should anchor content to the Y-axis.</figcaption>
 </figure>
 <figure>
 <img src="/img/design/alternating-y-axis.png" alt="Headlines and paragraphs are alternating to the left and the right">

@@ -14,5 +14,5 @@ My takes from the presentation:
 3. **The most important information must be the biggest on the slide.** We are focusing on moving objects, big objects, high contrast, and alerting colors.
 4. **Grey out.** Make the important information high contrast and grey out the unimportant, e.g. when walking through a bullet-list, give high contrast to the current bullet only.
 5. **Dark background.** A white background is shifting away focus from the speaker. *The speaker is the presentation* and PowerPoint is the presentation aid. 
-6. **Have six objects on the slide.** More objects force people into counting instead of seeing, which makes people needing *five times more energy* to follow the presentation.
+6. **Have six objects on the slide.** More objects force people into counting instead of seeing, which makes people need *five times more energy* to follow the presentation.
 

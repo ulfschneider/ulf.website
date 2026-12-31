@@ -4,7 +4,7 @@ tags:
   - til
   - code
 ---
-Safari and Chrome support `<hr>` tags inside of a `<select>` options list^[[<cite>Select element: now with horizontal rules</cite>](https://developer.chrome.com/blog/hr-in-select/)] to create logical deviders. It is the beauty of HTML that the `<hr>` will simply be ignored by other browsers.
+Safari and Chrome support `<hr>` tags inside of a `<select>` options list^[[<cite>Select element: now with horizontal rules</cite>](https://developer.chrome.com/blog/hr-in-select/)] to create logical dividers. It is the beauty of HTML that the `<hr>` will simply be ignored by other browsers.
 
 ```html
 <select>

@@ -3,7 +3,7 @@ title: ColorSlurp
 tags: app
 ---
 
-My color picker is [<cite>ColorSlurp</cite>](https://colorslurp.com). I use the pro version, for which I did a one-time purchase. I think that way of purchasing is not available anymore. Now you have to subscribe a yearly subscription and I think the subscription is expensive. I'm not sure if I would go down that route.
+My color picker is [<cite>ColorSlurp</cite>](https://colorslurp.com). I use the pro version, for which I did a one-time purchase. I think that way of purchasing is not available anymore. Now you have to subscribe to a yearly subscription and I think the subscription is expensive. I'm not sure if I would go down that route.
 
 The features are good:
 

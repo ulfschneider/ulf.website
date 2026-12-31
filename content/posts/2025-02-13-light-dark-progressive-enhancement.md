@@ -14,7 +14,7 @@ The [`light-dark()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_valu
 > The `light-dark()` CSS `<color>` function enables setting two colors for a property - returning one of the two colors options by detecting if the developer has set a light or dark color scheme or the user has requested light or dark color theme
 > <footer>MDN</footer>
 
-The idea is to assign the colors to be used in your CSS to custom properties, and then let the `light-dark()` function adjust the actual colors depending on the currently active color scheme. The subsequent CSS will access the custom properties and does not know whether two color schemes are supported, and even not if the `light-dark()` function is used at all.
+The idea is to assign the colors to be used in your CSS to custom properties, and then let the `light-dark()` function adjust the actual colors depending on the currently active color scheme. The subsequent CSS will access the custom properties and does not know whether two color schemes are supported, and not even if the `light-dark()` function is used at all.
 
 ```css
 color-scheme: light dark; 
@@ -33,7 +33,7 @@ body {
 
 ## The problem
 
-`light-dark()` is *in mainline*, which means the major browsers are supporting it, but not since long. According to [caniuse, the global support is currently at 87 % of browsers](https://caniuse.com/?search=light-dark), which is not too high. It would be great to use `light-dark()` as a progressive enhancement and have a fallback in case the users browser is not supporting it.
+`light-dark()` is *in mainline*, which means the major browsers are supporting it, but not for long. According to [caniuse, the global support is currently at 87 % of browsers](https://caniuse.com/?search=light-dark), which is not too high. It would be great to use `light-dark()` as a progressive enhancement and have a fallback in case the user's browser is not supporting it.
 
 ## The solution
 

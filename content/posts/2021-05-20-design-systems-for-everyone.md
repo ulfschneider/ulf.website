@@ -25,7 +25,7 @@ Examples:
 - [Salesforce Lightning Design System](https://lightningdesignsystem.com)
 - Further information at [Alla Kholmatova](https://craftui.com)
 
-A design system consists of patterns & components as well as guidelines how to work with those patterns.
+A design system consists of patterns & components as well as guidelines on how to work with those patterns.
 
 <figure>
 <img src="/img/design/what-is-a-design-system.png" alt="A slide from Ethan Marcotte's course on design systems, showing two intersected circles, one containing the text 'design patterns & components', the other 'how to work with them'. That's what a design system is.">
@@ -64,7 +64,7 @@ A good pattern name should describe the patterns by purpose or function, not by 
 
 Language is the primary interface for design patterns.
 
-See a workshop format by Charlotte Jackson that can be used with customers. Its documented in the alistapart article [From Pages to Patterns: An Excercise for Everyone](https://alistapart.com/article/from-pages-to-patterns-an-exercise-for-everyone). It goes:
+See a workshop format by Charlotte Jackson that can be used with customers. It's documented in the alistapart article [From Pages to Patterns: An Exercise for Everyone](https://alistapart.com/article/from-pages-to-patterns-an-exercise-for-everyone). It goes:
 
 1. Visual inventory of patterns
    - Cut up each page of your website into its smallest elements (paper!)
@@ -82,7 +82,7 @@ This is how a shared language can emerge from the design patterns
 
 ## Creating a pattern library
 
-This is three-step process and the first two steps are done:
+This is a three-step process and the first two steps are done:
 
 1. Create a pattern inventory (done)
 2. Name and group patterns (done)
@@ -96,7 +96,7 @@ Approaches:
 
 ## Evolving a pattern library into a design system
 
-<blockquote>A design sytem is a set of <em>interconnected patterns</em> and <em>shared practices</em> coherently organized to serve the purpose of a digital product.<footer>Alla Kholmatova</footer></blockquote>
+<blockquote>A design system is a set of <em>interconnected patterns</em> and <em>shared practices</em> coherently organized to serve the purpose of a digital product.<footer>Alla Kholmatova</footer></blockquote>
 
 <figure>
 <img src="/img/design/design-system-patterns-and-practices.png" alt="A slide from Ethan Marcotte's course on design systems, showing two intersected circles, one containing the text 'interconnected patterns', the other 'shared practices'. That's what a design system is.">
@@ -134,7 +134,7 @@ Visit _[A design system isn't a project. It's a product, serving products](https
 2. _We have to roll out the entire design system at once._
    - Design system work is slow and iterative.
    - It's okay to release it in a gradual cadence.
-   - **Consider shipping revised components as they are ready, redisigning your product's interface little by little.** See _[The hardest thing about design systems](https://robinrendle.com/notes/the-hardest-thing-about-design-systems)_, by Robin Rendle.
+   - **Consider shipping revised components as they are ready, redesigning your product's interface little by little.** See _[The hardest thing about design systems](https://robinrendle.com/notes/the-hardest-thing-about-design-systems)_, by Robin Rendle.
 3. _That other organization makes design system work look so easy._
    - The pattern library for the design system is just the artifact. You're not seeing the work that goes into it.
    - **Every design system has failed.**

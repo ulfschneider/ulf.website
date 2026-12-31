@@ -14,9 +14,9 @@ tags:
 
 Notes:
 
-Designing a website for fixed desktop and mobile sizes is way too limiting, because the web is fluid. 12 years ago Photoshop was the liar, now it is Figma. All the pixel-perfect _static_ pictures of websites that are created within those tools are not the real thing. This way, the web as a fluid medium is addressed with a static tool and a linear waterfall process. Those design tools simulate the web, but they are not the web, they hinder to touch the material of the web and underpin the separation of design and development.
+Designing a website for fixed desktop and mobile sizes is way too limiting, because the web is fluid. 12 years ago Photoshop was the liar, now it is Figma. All the pixel-perfect _static_ pictures of websites that are created within those tools are not the real thing. This way, the web as a fluid medium is addressed with a static tool and a linear waterfall process. Those design tools simulate the web, but they are not the web, they hinder touching the material of the web and underpin the separation of design and development.
 
-> We are breaking the feedback loop of the creative process. We are limiting our ability to have that creative dialog with the web and its materials, and we limit our potential for exploration and creating surprising and novel solutions. Ultimately it prevents us from making informed decisions trough out the design process, because how can you make a right decision if you are basing it on assumptions instead of insights coming from the material itself.
+> We are breaking the feedback loop of the creative process. We are limiting our ability to have that creative dialog with the web and its materials, and we limit our potential for exploration and creating surprising and novel solutions. Ultimately it prevents us from making informed decisions throughout the design process, because how can you make a right decision if you are basing it on assumptions instead of insights coming from the material itself.
 >
 > <footer>Matthias Ott</footer>
 

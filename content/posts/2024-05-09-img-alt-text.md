@@ -3,7 +3,7 @@ title: How to write image alt text
 tags: accessibility
 ---
 
-That is an excellent advice, I believe:
+That is excellent advice, I believe:
 
 > Write alt text like you're describing the image to a friend.
 >

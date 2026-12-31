@@ -8,7 +8,7 @@ tags: [accessibility, css, code]
 
 ## Behavior of a Back to Top link
 
-- The link is only necessary on longer pages that require scrolling to get back to the top of the page. Shorter pages should not contain a _Back to Top_ link, because clicking on such link doesn't have an effect and is irritating the user.
+- The link is only necessary on longer pages that require scrolling to get back to the top of the page. Shorter pages should not contain a _Back to Top_ link, because clicking on such a link doesn't have an effect and is irritating the user.
 - Users expect to see the link at the bottom right corner of the screen.
 - The link should be labeled _Back to Top_ because that's conveying clearly what the link will do. An icon alone, like an arrow-up, is not sufficient because it cannot be handled properly by a screenreader.
 - The link should stand out visually but shouldn't distract from content, nor hide content.

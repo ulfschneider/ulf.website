@@ -10,4 +10,4 @@ bookmark: true
 2. **Convergent meetings:** Come to a decision.
 3. **Chemistry Meetings:** No tangible output. Get to know each other.
 
-It's a good idea to communicate upfront what type of meeting you are planning to have to help avoiding frustration among participants about the meeting outcome.
+It's a good idea to communicate upfront what type of meeting you are planning to have to help avoid frustration among participants about the meeting outcome.

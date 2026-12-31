@@ -9,7 +9,7 @@ The below image will adapt not only to a change of the window width but also to 
 <figcaption><a href="https://www.lichtkunst-unna.de">ZFIL Unna</a>, The future of light art, 2015</figcaption>
 </figure>
 
-The effect can be produced with a few lines of CSS. You can size images so that a complete image will fit into the browser window. Even in a small browser window, a viewing or reading user can see the image all at once, without the need of scrolling up and down for a complete impression. Such kind of setting can make sense for images in flowing text.
+The effect can be produced with a few lines of CSS. You can size images so that a complete image will fit into the browser window. Even in a small browser window, a viewing or reading user can see the image all at once, without the need of scrolling up and down for a complete impression. This kind of setting can make sense for images in flowing text.
 
 ```css
 img {
@@ -31,9 +31,9 @@ img {
 }
 ```
 
-The reference box enclosing the downsized image is determined by the original dimensions of the image. For example, if the unmodified image is 900px wide and you set `max-height: 50vh; object-fit: contain; object-position: right;`, the right boundary of the downsized image will be right-aligned to the 900px and will not move further right, even if there would be available space.
+The reference box enclosing the downsized image is determined by the original dimensions of the image. For example, if the unmodified image is 900px wide and you set `max-height: 50vh; object-fit: contain; object-position: right;`, the right boundary of the downsized image will be right-aligned to the 900px and will not move further right, even if there were available space.
 
-For completeness, the following HTML produces the output you have been exploring at the beginning of document.
+For completeness, the following HTML produces the output you have been exploring at the beginning of the document.
 
 ```html
 <figure>

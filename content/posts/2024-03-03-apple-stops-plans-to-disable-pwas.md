@@ -5,13 +5,13 @@ tags:
   - code
 ---
 
-It's hard to believe, but it is happening. Since end of January, when some web forefront people noticed the first beta for iOS 17.4 was no longer supporting Progressive Web Apps (PWAs), the web community was rallying against Apples supposed plan of disabling PWAs. It took a month of intense activism and for now it looks like the effort was worth it, because Apple cancelled its plan.
+It's hard to believe, but it is happening. Since end of January, when some web forefront people noticed the first beta for iOS 17.4 was no longer supporting Progressive Web Apps (PWAs), the web community was rallying against Apple's supposed plan of disabling PWAs. It took a month of intense activism and for now it looks like the effort was worth it, because Apple cancelled its plan.
 
 > In a huge relief to developers and supporters of the open web, and under immense backlash, Apple has cancelled its plan to sabotage Web Apps! This ends weeks of fear and uncertainty for developers and users.
 >
 > <footer><a href="https://open-web-advocacy.org/blog/apple-backs-off-killing-web-apps/"><cite>Apple backs off killing web apps, but the fight continues</cite></a>, the Open Web Advocacy (OWA) on March 1st, 2024</footer>
 
-Apples statement is:
+Apple's statement is:
 
 > UPDATE: Previously, Apple announced plans to remove the Home Screen web apps capability in the EU as part of our efforts to comply with the DMA. The need to remove the capability was informed by the complex security and privacy concerns associated with web apps to support alternative browser engines that would require building a new integration architecture that does not currently exist in iOS.
 >

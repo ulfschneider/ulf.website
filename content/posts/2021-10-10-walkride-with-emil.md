@@ -1,5 +1,5 @@
 ---
-title: Early sunday morning, walkride with Emil
+title: Early Sunday morning, walkride with Emil
 layout: image
 tags: journal
 ---

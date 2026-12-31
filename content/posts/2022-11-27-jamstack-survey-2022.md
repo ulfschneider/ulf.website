@@ -9,7 +9,7 @@ Interesting results of the [<cite>2022 Jamstack survey</cite>](https://jamstack.
 >
 > <footer>Part of the conclusion of the Jamstack 2022 Survey
 
-[Astro](https://astro.build) is something I'm interested in for some time. This is a nudge. I find also noticable:
+[Astro](https://astro.build) is something I've been interested in for some time. This is a nudge. I also find noticeable:
 
 - [Why did you stay in your job?](https://jamstack.org/survey/2022/#why-did-you-stay-in-your-job) Number one: People stay if they like their team. Further reasons given, in that order:
   1.  team

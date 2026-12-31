@@ -14,7 +14,7 @@ tags:
 
 Dom Thomas, the visionary behind Fairlight’s bike designs, delves into the tubing of the new Strael 4.0 and explains why he continues to route the cables externally, which to him is for weight savings and practicality (20:19). You wouldn’t believe the level of thought and craftsmanship that went into the new tube set (29:20).
 
-To me, Dom stands for what design is about. He is seeing design as a patient, problem-solving process, driven by the will to improve functionality rather than fleeting industry trends like internal cable routing (which prioritizes [cleanliness over clarity](/2025-02-10-design-is-about-clarity/)). Read Dom's [<cite>Streal 4.0 Detailed Design Notes </cite>](https://fairlightcycles.com/wp-content/uploads/2025/01/Fairlight-Strael-4.0-Design-Notes-v1.pdf) to learn more about the decisions that go into a Fairlight frame.
+To me, Dom stands for what design is about. He is seeing design as a patient, problem-solving process, driven by the will to improve functionality rather than fleeting industry trends like internal cable routing (which prioritizes [cleanliness over clarity](/2025-02-10-design-is-about-clarity/)). Read Dom's [<cite>Strael 4.0 Detailed Design Notes </cite>](https://fairlightcycles.com/wp-content/uploads/2025/01/Fairlight-Strael-4.0-Design-Notes-v1.pdf) to learn more about the decisions that go into a Fairlight frame.
 
 > We try to make the most thoughtful compromise we can.
 >

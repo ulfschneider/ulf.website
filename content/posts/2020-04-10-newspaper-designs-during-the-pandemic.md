@@ -3,7 +3,7 @@ title: Newspaper designs during the pandemic
 tags: [journal, design]
 ---
 
-Some remarkable newspaper designs I got aware of via Twitter. [Michael Bierut](https://twitter.com/michaelbierut) pointed me towards the handwritten front page designs of the New York Times.
+Some remarkable newspaper designs I became aware of via Twitter. [Michael Bierut](https://twitter.com/michaelbierut) pointed me towards the handwritten front page designs of the New York Times.
 
 <figure class="split">
 <div>

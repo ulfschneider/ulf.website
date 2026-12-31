@@ -8,16 +8,16 @@ tags: agile
 
 ## People
 
-Work is an integral part of human life. Otl Aicher writes basically: For humans, work is what for a spider is the net. As the net cannot exist without a spider and the spider cannot be without the net, likewise, work cannot exist without humans. We define our habitat by doing work. [Aicher 1992:28]
+Work is an integral part of human life. Otl Aicher writes basically: For humans, work is what the net is for a spider. As the net cannot exist without a spider and the spider cannot be without the net, likewise, work cannot exist without humans. We define our habitat by doing work. [Aicher 1992:28]
 
 We can understand our work as being oppressive, a craft or even art.
 
 Work that does not allow us to find a purpose, where we can not act self-determined or are exposed to monotonous stress, with little or no influence on the outcomes or where we can not identify ourselves with the results, oppresses us. We wear out in our doing and can not have an intrinsic motivation.
 
-In some IT-projects this way of working can be observed: More often than not there is no strong cost-benefit assessment with a conclusive strategic goal which is being understood by all members of the delivery team; for only some areas of responsibility there are many coordinators, coaches, consultants and managers, but for many programming tasks there are only some software developers; the produced code is of bad quality because of heavy time pressure and too few developers with the right skills; software that is being developed is not being used because the way it is build does not help the users doing their work; responsibilities are unclear, power is being exercised when it comes to track down the guilty parties but leadership is not being given; success is not being seeked because all energy is consumed to avoid only failure.
+In some IT-projects this way of working can be observed: More often than not there is no strong cost-benefit assessment with a conclusive strategic goal which is being understood by all members of the delivery team; for only some areas of responsibility there are many coordinators, coaches, consultants and managers, but for many programming tasks there are only some software developers; the produced code is of bad quality because of heavy time pressure and too few developers with the right skills; software that is being developed is not being used because the way it is built does not help the users doing their work; responsibilities are unclear, power is being exercised when it comes to tracking down the guilty parties but leadership is not being given; success is not being sought because all energy is consumed to avoid only failure.
 This way of working does not safeguard our existence – instead, it causes disease. Here is a lot to lose and little to win. If you can not change the situation, try to leave.
 
-Projects are being deceived into such situations at first by managers. Managers are responsible for the way the systems works. If they miss setting the right constraints to foster and direct self-organizational forces, no guiding process can be established by the work-force level. The missing leadership creates a vacuum allowing disorder and lack of direction to flow in.
+Projects are being deceived into such situations at first by managers. Managers are responsible for the way the system works. If they miss setting the right constraints to foster and direct self-organizational forces, no guiding process can be established by the work-force level. The missing leadership creates a vacuum allowing disorder and lack of direction to flow in.
 
 If we see our work under the aspect of good workmanship, our thinking and acting will be guided by concepts of quality and work ethics. An electrician, for example, will not install a cable diagonally even if asked to do so by his customer. This is just against his work ethics.
 
@@ -48,7 +48,7 @@ This confident and demanding expectation on us and our work is a force behind th
 
 ## Organization
 
-This perspective does not correspond with the model by that we have been socialized in the industrialized world during the last one hundred years. The schools, university, and working worlds functioned by a mainly different pattern: the Taylorism [[Wiki]][wikitaylor].
+This perspective does not correspond with the model by which we have been socialized in the industrialized world during the last one hundred years. The schools, university, and working worlds functioned by a mainly different pattern: the Taylorism [[Wiki]][wikitaylor].
 
 The centralized planning, disassembly, and automation of work brought us to the integration of human work into precise production timing and to an understanding of companies as automatic production machines. Wohland and Wiemeyer explain the concept with their model of the Taylor-Tub.
 
@@ -57,9 +57,9 @@ The centralized planning, disassembly, and automation of work brought us to the 
 <figcaption>Figure: The Taylor-Tub [Wohland and Wiemeyer 2007:23]</figcaption>
 </figure>
 
-In the Taylor-Tub the articles of the individual are not of importance, because all workflows, procedures, and processes are already defined upfront and have to be followed. This makes the system robust but inflexible. We have been educated for this world of working, which brought up disruptive productivity growth and inert mass markets during the last century. The biggest problem to solve for these markets: how to produce as much as possible at the lowest price.
+In the Taylor-Tub the thoughts of the individual are not of importance, because all workflows, procedures, and processes are already defined upfront and have to be followed. This makes the system robust but inflexible. We have been educated for this world of working, which brought up disruptive productivity growth and inert mass markets during the last century. The biggest problem to solve for these markets: how to produce as much as possible at the lowest price.
 
-Narrowness and/or complexity characterizes Today's markets. This complexity requires a better understanding of customer needs, higher flexibility and often interdisciplinary approaches. Those companies that can create such dynamics, the top performers, set the less capable companies under pressure. Companies that can not create the dynamics will suffer the pressure. The biggest problem to solve for these markets: how to connect to the customer, identify what delivers real value and be able to do it fast.
+Narrowness and/or complexity characterize today's markets. This complexity requires a better understanding of customer needs, higher flexibility and often interdisciplinary approaches. Those companies that can create such dynamics, the top performers, put the less capable companies under pressure. Companies that can not create the dynamics will suffer the pressure. The biggest problem to solve for these markets: how to connect to the customer, identify what delivers real value and be able to do it fast.
 
 The momentum is being created by dynamic people, by experienced and skilled workers who responsibly and self-organizing produce results. People who can bear with complexity. For those people, values and leadership are of much higher importance than centralized control and management.
 
@@ -85,7 +85,7 @@ This text was first published in OBJEKTspektrum, issue 5/2012, under the title [
 : D. Bradbury et al., "Manifesto for Software Craftsmanship," 2009, <http://manifesto.softwarecraftsmanship.org>
 
 [Godin 2010]
-: S. Godin, "Linchpin, Are You Indespensable?," Penguin Books, 2010
+: S. Godin, "Linchpin, Are You Indispensable?," Penguin Books, 2010
 
 [Schneider 2012]
 : U. Schneider, "Die Kunst in der Arbeit, eine Herausforderung des Status quo," OBJEKTspektrum, Ausgabe 5, 2012

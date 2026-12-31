@@ -7,7 +7,7 @@ tags: shell
 
 ## Editing from the shell
 
-My Mac is set up to use [<cite>Oh My Zsh</cite>](https://ohmyz.sh) as a shell prompt and I prefer to avoid using nano or pico when editing files from the shell. My global `.gitconfig` and my `.zshrc` files are modified in a way to start up the built-in Mac editor TextEdit for such cases. This should go in a way to start the editor from the shell, complete the editing in the editor _while the shell command is waiting for you to close the editor,_ returning to the shell and going on with I you wanted to do.
+My Mac is set up to use [<cite>Oh My Zsh</cite>](https://ohmyz.sh) as a shell prompt and I prefer to avoid using nano or pico when editing files from the shell. My global `.gitconfig` and my `.zshrc` files are modified in a way to start up the built-in Mac editor TextEdit for such cases. This should go in a way to start the editor from the shell, complete the editing in the editor _while the shell command is waiting for you to close the editor,_ returning to the shell and going on with what you wanted to do.
 
 ## The -W option of TextEdit is not working for me
 
@@ -28,7 +28,7 @@ With the options:
 `-W`
 : Wait until the instance of TextEdit is closed again.
 
-Recently I noticed the waiting is not working anymore. When closing the editor, the shell is waiting forever and I cannot proceed with what I wanted to do. I have to stop then the waiting process by pressing <kbd>CTRL</kbd> <kbd>C</kbd>. I cannot tell if it's a problem of TextEdit or of Oh My Zsh.
+Recently I noticed the waiting is not working anymore. When closing the editor, the shell is waiting forever and I cannot proceed with what I wanted to do. I then have to stop the waiting process by pressing <kbd>CTRL</kbd> <kbd>C</kbd>. I cannot tell if it's a problem of TextEdit or of Oh My Zsh.
 
 ## TextMate is fine
 

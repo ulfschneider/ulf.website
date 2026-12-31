@@ -5,7 +5,7 @@ tags: app
 
 [<cite>iA Presenter</cite>](https://ia.net/presenter) is a unique tool made by iA that relies on text and Markdown and is meant to support you in presentation situations.
 
-During your preparation of a talk, iA Presenter will help you to focus on your story and message first, and not to loose time with the drawing of slides. You will start to develop that story in plain text (Markdown) and evolve a structure and key messages. Once you reached the point of having those key messages, iA Presenter will help with its auto layout feature to visualize each message beautifully typeset on screens of any size . The focus on _text first,_ and the usage of _auto layout,_ speeds up the creation time of presentations.
+During your preparation of a talk, iA Presenter will help you to focus on your story and message first, and not to lose time with the drawing of slides. You will start to develop that story in plain text (Markdown) and evolve a structure and key messages. Once you reached the point of having those key messages, iA Presenter will help with its auto layout feature to visualize each message beautifully typeset on screens of any size . The focus on _text first,_ and the usage of _auto layout,_ speeds up the creation time of presentations.
 
 > [!NOTE]
 > You don't get a drawing tool with iA Presenter. Should you need graphical visualizations, you have to create them with any other tool you find appropriate, and then import your graphics as images into your iA Presenter story.

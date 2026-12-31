@@ -56,7 +56,7 @@ The route starts in Paderborn and goes through Detmold, Lemgo, and Minden, endin
 </figure>
 
 <figure>
-<figcaption>In Vlotho I ride through an underpass, it's concrete walls sprayed with graffitis. Unexpectedly a cycling path reveals itself, allowing me to ride along the Weser river.</figcaption>
+<figcaption>In Vlotho I ride through an underpass, its concrete walls sprayed with graffiti. Unexpectedly a cycling path reveals itself, allowing me to ride along the Weser river.</figcaption>
 <figure class="md:split">
 <img src="/img/secan/IMG_7543.jpg" />
 <img src="/img/secan/IMG_7544.jpg" />
@@ -78,7 +78,7 @@ The route starts in Paderborn and goes through Detmold, Lemgo, and Minden, endin
 
 ## Day 2, Landesbergen to Bad Bevensen
 
-The second day takes me eastward across long stretches of the Southern Heath, below of the Lüneburger Heath. I enjoy riding over the sandy soil through the rather remote landscape. Destination for the day is Bad Bevensen.
+The second day takes me eastward across long stretches of the Southern Heath, below the Lüneburger Heath. I enjoy riding over the sandy soil through the rather remote landscape. Destination for the day is Bad Bevensen.
 
 <figure>
 <img src="/img/secan/IMG_7560.jpg" />
@@ -209,11 +209,11 @@ The third day brings me north, through Naturpark Wendland, Dannenberg, Ludwigslu
 
 <figure>
 <img src="/img/secan/IMG_7624.jpg">
-<figcaption>I had dinner at the tavern <em>Nikolaiblick</em>, which has its name from the Nikolai church that is near by. I found it to be a good place for ending the day.</figcaption>
+<figcaption>I had dinner at the tavern <em>Nikolaiblick</em>, which has its name from the Nikolai church that is nearby. I found it to be a good place for ending the day.</figcaption>
 </figure>
 
 <figure>
-<figcaption>The beautiful streets of Wismar. Try to ignore the cars. Though Wismar was bombed during world war 2 because of its Dornier aircraft factory and the naval infrastructure, large parts of the historic old town were spared from destruction. During the time prisoners of war and  women and men from countries occupied by Germany were forced to perform armaments-related labor in the railcar and wagon factory and the Dornier aircraft works.</figcaption>
+<figcaption>The beautiful streets of Wismar. Try to ignore the cars. Though Wismar was bombed during World War 2 because of its Dornier aircraft factory and the naval infrastructure, large parts of the historic old town were spared from destruction. During the time prisoners of war and  women and men from countries occupied by Germany were forced to perform armaments-related labor in the railcar and wagon factory and the Dornier aircraft works.</figcaption>
 <img src="/img/secan/IMG_7626.jpg">
 <img src="/img/secan/IMG_7628.jpg">
 <img src="/img/secan/IMG_7629.jpg">
@@ -221,11 +221,11 @@ The third day brings me north, through Naturpark Wendland, Dannenberg, Ludwigslu
 
 ## Day 4, Wismar to Zingst
 
-The last day of this journey starts on a chilly but sunny morning in Wismar. From there I ride in eastern direction along the coast of the baltic sea, passing through Kühlungsborn, Heiligendamm, Warnemünde (where I make a quick ferry crossing), then riding further through the Ribnitzer Moor, and finally arriving in Zingst.
+The last day of this journey starts on a chilly but sunny morning in Wismar. From there I ride in eastern direction along the coast of the Baltic Sea, passing through Kühlungsborn, Heiligendamm, Warnemünde (where I make a quick ferry crossing), then riding further through the Ribnitzer Moor, and finally arriving in Zingst.
 
 <figure>
 <img src="/img/secan/IMG_7630.jpg">
-<figcaption>Because of the varying road surface quality it really makes sense to do these kind of trips with a gravel bike</figcaption>
+<figcaption>Because of the varying road surface quality it really makes sense to do these kinds of trips with a gravel bike</figcaption>
 </figure>
 
 <figure>
@@ -262,7 +262,7 @@ The last day of this journey starts on a chilly but sunny morning in Wismar. Fro
 
 <figure>
 <img src="/img/secan/IMG_7660.jpg">
-<figcaption>The baltic sea in Zingst. I'm sorry I didn't take a photo of the actual arrival – I forgot it because my son Emil was already waiting there and welcoming me, asking about the journey and picking me up to show me the facilities. Therefore the journey ends with this image.</figcaption>
+<figcaption>The Baltic Sea in Zingst. I'm sorry I didn't take a photo of the actual arrival – I forgot it because my son Emil was already waiting there and welcoming me, asking about the journey and picking me up to show me the facilities. Therefore the journey ends with this image.</figcaption>
 </figure>
 
 <figure>
@@ -274,10 +274,10 @@ The last day of this journey starts on a chilly but sunny morning in Wismar. Fro
 
 A list of selected pieces of equipment that worked pretty well during the ride.
 
-- **Fairlight Secan 3.0:** You might have spotted the bike in the pictures. It’s a steel frame gravel bike that I’ve been riding since the start of this year and I find it super efficient as well as practical. I'm a Fairlight fan for several years and this is my second Secan (with a 56 R frame). The bike is especially great for these kinds of rides, because it’s sturdy and has mounting points to attach mud guards or packs. I ride a mechanical Shimano GRX 820 group – no charging required, flawless functionality, always prepared.
+- **Fairlight Secan 3.0:** You might have spotted the bike in the pictures. It’s a steel frame gravel bike that I’ve been riding since the start of this year and I find it super efficient as well as practical. I've been a Fairlight fan for several years and this is my second Secan (with a 56 R frame). The bike is especially great for these kinds of rides, because it’s sturdy and has mounting points to attach mud guards or packs. I ride a mechanical Shimano GRX 820 group – no charging required, flawless functionality, always prepared.
 - **Specialized Phenom Expert saddle:** A great saddle. No seating issues whatsoever. It's claimed to be a mountain bike saddle, but you can as well ride it on gravel and road race bikes, it's so versatile.
 - **Ortlieb Fork-Packs:** Whenever I have to pack something on this bike, it starts with the Ortlieb Fork-Packs. I like their minimal impact on the bike handling, which is because they are so deep on the front and because the storage capacity is limited to 5.8 l and 3 kg, each. They have a quick release mechanism for attaching them to the bike as well as detaching, which is overly practical when arriving somewhere to stay for the night. Because it's Ortlieb you know they keep your items dry when it's raining.
-- **Tailfin Pannier Rack + Tailfin Aero Pack Cargo:** For the current trip I had to pack more than what fits into the Fork-Packs. I ended up to solve this with the most expensive solution, a Tailfin Pannier Rack with an Aero Pack Cargo. I can assure you, when you are willing to pay the money you get an excellent rear packing system that is designed through and through. The rack is light and strong (I used the aluminium version), and it holds the attached pack without swaying by any means. The rack stands on a special thru axle so that it does not use the bike frame for taking the load. It is attached with a quick release system but I did not use that during the journey. The rolltop pack, similar to the Ortlieb Fork-Packs, can be attached and detached to the rack with another quick release system, which I used every day when arriving and when starting to ride. The rolltop closing mechanism of the pack itself is flexible and can be used with gloves. The expandable outer pockets allow to carry small or compressible items you want to have in short reach. The closing-straps are replaceable, as well as some parts of the rack. I cannot say anything about the waterproofness, because it did not rain during my journey, but I expect the pack is fine in this area too. I found this system to be very practical.
+- **Tailfin Pannier Rack + Tailfin Aero Pack Cargo:** For the current trip I had to pack more than what fits into the Fork-Packs. I ended up solving this with the most expensive solution, a Tailfin Pannier Rack with an Aero Pack Cargo. I can assure you, when you are willing to pay the money you get an excellent rear packing system that is designed through and through. The rack is light and strong (I used the aluminium version), and it holds the attached pack without swaying by any means. The rack stands on a special thru axle so that it does not use the bike frame for taking the load. It is attached with a quick release system but I did not use that during the journey. The rolltop pack, similar to the Ortlieb Fork-Packs, can be attached and detached to the rack with another quick release system, which I used every day when arriving and when starting to ride. The rolltop closing mechanism of the pack itself is flexible and can be used with gloves. The expandable outer pockets allow to carry small or compressible items you want to have in short reach. The closing-straps are replaceable, as well as some parts of the rack. I cannot say anything about the waterproofness, because it did not rain during my journey, but I expect the pack is fine in this area too. I found this system to be very practical.
   <figure>
   <figure><img src="/img/secan/IMG_7654.jpg"><figcaption>The Tailfin Rack stands on the thru axle and is attached with a quick release mechanism</figcaption></figure>
   <figure><img src="/img/secan/IMG_7655.jpg"><figcaption>The rolltop closure of the Aero Pack Cargo at first doesn't look fancy, but it works exceptionally well. You can adjust the volume of the pack and fixate gear under the crossing strap.</figcaption></figure>
@@ -301,7 +301,7 @@ A list of selected pieces of equipment that worked pretty well during the ride.
 ### Charging
 
 - Garmin 530 Edge bike computer (Micro USB)
-- Anker charging device with an USB-A and USB-C slot
+- Anker charging device with a USB-A and USB-C slot
 - POLAR Plus Verity Sense heart rate sensor (USB-A adapter)
 - Mobile phone (USB-C)
 - Front light Lupine SL Mono (USB-C)
@@ -361,7 +361,7 @@ A list of selected pieces of equipment that worked pretty well during the ride.
 - Short-sleeved wool shirt (can be used on the bike, if required)
 - Trousers with belt
 - Shorts (can also be used for swimming)
-- Thin isolating jacket (can be used on the bike, if required)
+- Thin insulating jacket (can be used on the bike, if required)
 - Minimalist shoes
 
 ### Personal

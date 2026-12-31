@@ -15,5 +15,5 @@ tags: emil-drawing
 
 <figure>
 <img src="/img/emil-drawing/IMG_3130.jpg" alt="The envelop has the address in german: An die Engel">
-<figcaption>The wishlist in the envelop</figcaption>
+<figcaption>The wishlist in the envelope</figcaption>
 </figure>

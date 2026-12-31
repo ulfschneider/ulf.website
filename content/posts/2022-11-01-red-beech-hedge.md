@@ -5,5 +5,5 @@ layout: image
 ---
 <figure>
 <img src="/img/house/IMG_2952.jpg">
-<figcaption>Emil walking in the sun in front of our new planted beech hedge.</figcaption>
+<figcaption>Emil walking in the sun in front of our newly planted beech hedge.</figcaption>
 </figure>

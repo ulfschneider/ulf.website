@@ -8,7 +8,7 @@ tags:
 
 To integrate Tailwind CSS into my Eleventy build process I find it useful to leverage the [`eleventy.before`](https://www.11ty.dev/docs/events/#eleventy-before) configuration event. This event is fired by Eleventy before the start of each build, even when using the Eleventy `--watch` and `--serve` options during development.
 
-I'm still using Tailwind CSS version 3, because other than version 4, it supports older browsers. Also, in the following example I'm using Eleventy version 3, but version 2 should work very similar.
+I'm still using Tailwind CSS version 3, because unlike version 4, it supports older browsers. Also, in the following example I'm using Eleventy version 3, but version 2 should work very similarly.
 
 Add Tailwind CSS to the dependencies of your Eleventy project:
 

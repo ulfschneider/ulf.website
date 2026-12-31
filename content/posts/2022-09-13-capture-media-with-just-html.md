@@ -52,5 +52,5 @@ What's not used, but would be possible, is to integrate the [`multiple`](https:/
 At first I was excited to have the ability of capturing media with only HTML. At a second look I find it is too limited for real world usage, because:
 
 - The file upload dialog looks so awkward that you anyway need to style it with JavaScript, the advantage of _only HTML_ is gone in my view.
-- The capturing of media does not work on desktop browsers, which is no-go for me.
+- The capturing of media does not work on desktop browsers, which is a no-go for me.
 - Capturing audio is not working as expected on iPhone.

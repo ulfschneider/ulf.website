@@ -1,7 +1,7 @@
 ---
 title: Conversation with a gnome
 ---
-Emil prepared a house to provide a home for a gnome and invite for a stay. A gnome named *wulli* came along and the gnome liked the house and stayed long enough to have a conversation in written form with Emil. Both of them never met each other face to face. The conversation happened in German language.
+Emil prepared a house to provide a home for a gnome and invite for a stay. A gnome named *wulli* came along and the gnome liked the house and stayed long enough to have a conversation in written form with Emil. Both of them never met each other face to face. The conversation happened in German.
 
 <figure class="split">
 <figure>
@@ -10,7 +10,7 @@ Emil prepared a house to provide a home for a gnome and invite for a stay. A gno
 </figure>
 <figure>
 <img src="/img/emil-drawing/IMG_5220.jpg" alt="The paperboard house is standing next to small christmas tree that is double as tall than the house.">
-<figcaption>… is located close to a tiny christmas tree.</figcaption>
+<figcaption>… is located close to a tiny Christmas tree.</figcaption>
 </figure>
 </figure>
 

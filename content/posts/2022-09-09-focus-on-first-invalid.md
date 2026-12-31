@@ -4,7 +4,7 @@ tags: code
 draft: true
 ---
 
-Aaron Gustavson describes how to [<cite>Bring Focus to the First Form Field with an Error</cite>](https://www.aaron-gustafson.com/notebook/bring-focus-to-the-first-form-field-with-an-error/). The article describes much more than only focusing an errored field. It's a general approach of validating by leveraging Web API's. My key takes are:
+Aaron Gustafson describes how to [<cite>Bring Focus to the First Form Field with an Error</cite>](https://www.aaron-gustafson.com/notebook/bring-focus-to-the-first-form-field-with-an-error/). The article describes much more than only focusing an errored field. It's a general approach of validating by leveraging Web APIs. My key takes are:
 
 1. A `novalidate` attribute can be assigned to the `form` element to deactivate client-side validation.
 2. You can do:
@@ -74,7 +74,7 @@ Aaron Gustavson describes how to [<cite>Bring Focus to the First Form Field with
 4. There is a [Constraint Validation API](https://developer.mozilla.org/en-US/docs/Web/API/Constraint_validation) that <q>enables checking values that users have entered into form controls, before submitting the values to the server.</q> The Constraint Validation API has three properties and three methods:
 
    `validity`
-   : it's the validity property from the Validity Statre API
+   : it's the validity property from the Validity State API
 
    `validationMessage`
    :If the element's value is not valid, it returns a localized validation message. This will be displayed in the UI if the element is the only form control with a validity problem; if a custom error message is set using setCustomValidity(), this will be shown.

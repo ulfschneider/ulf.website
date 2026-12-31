@@ -12,7 +12,7 @@ Often a model is communicated by using graphical- or diagram techniques. But no 
 
 > In case you are a business domain expert, software developer, requirements engineer, tester or architect – do you know your UML diagram types?
 
-UML diagrams have their value, but only if the ones who work with them have a shared understanding of how to read and write this language. If specialists only use the charts for special meanings and sometimes just being created and consumed by the same single author, they do not foster communication among different members (with different skills) of a software development project but instead, have the opposite effect, because
+UML diagrams have their value, but only if the ones who work with them have a shared understanding of how to read and write this language. If specialists only use the charts for special meanings and they are sometimes just being created and consumed by the same single author, they do not foster communication among different members (with different skills) of a software development project but instead, have the opposite effect, because
 
 - they are not understood well enough or
 - they are not up to date because their creation is too time-consuming or
@@ -20,7 +20,7 @@ UML diagrams have their value, but only if the ones who work with them have a sh
 
 Therefore the usage of the UML diagrams should be decided with care and insight.
 
-The here proposed Box-Bullet-Line notation is an easy to use drop-in, that allows to
+The here proposed Box-Bullet-Line notation is an easy to use drop-in that allows to
 
 - model data flow
 - see components and their dependencies

@@ -8,8 +8,8 @@ tags: journal
 - New York
 - Frankfurt
 - Sao Paulo
-- Sidney
-- Tokio
+- Sydney
+- Tokyo
 
 The results for my site are:
 

@@ -11,7 +11,7 @@ No more setup for readers. It just works.
 <footer><a href="https://www.mathjax.org">MathJax</a></footer>
 </blockquote>
 
-While Eric didn't like that his usage of MathJax required JavaScript on the browser, he was impressed by the powerful syntax. I found – depending on your build setup – it's possible to run MathJax on the node server without the need of client-side JavaScript. E.g.: I'm using the Static Site Generator 11ty to build this site on the server. I write Markdown and use markdown-it to compile everything into HTML. Like so often, there is a markdown-it plugin that would integrate MathJax into the markdown processing and render the result on the server as SVG – no client Javascript :-). The plugin is named [<cite>markdown-it-mathjax3</cite>](https://www.npmjs.com/package/markdown-it-mathjax3) and it's made by [Taniguchi Masaya](https://taniguchi.masaya.info). Install it through:
+While Eric didn't like that his usage of MathJax required JavaScript on the browser, he was impressed by the powerful syntax. I found – depending on your build setup – it's possible to run MathJax on the node server without the need of client-side JavaScript. E.g.: I'm using the Static Site Generator 11ty to build this site on the server. I write Markdown and use markdown-it to compile everything into HTML. Like so often, there is a markdown-it plugin that would integrate MathJax into the markdown processing and render the result on the server as SVG – no client JavaScript :-). The plugin is named [<cite>markdown-it-mathjax3</cite>](https://www.npmjs.com/package/markdown-it-mathjax3) and it's made by [Taniguchi Masaya](https://taniguchi.masaya.info). Install it through:
 
 ```shell
 npm i markdown-it-mathjax3
@@ -26,7 +26,7 @@ var md = require("markdown-it")(),
 md.use(mathjax3)
 ```
 
-You can then write in your Markdown MatJax Tex syntax^[On PhysicsOverflow is a [MathJax basic tutorial and quick reference](https://www.physicsoverflow.org/15329/mathjax-basic-tutorial-and-quick-reference) that can serve as a quickstarter.]
+You can then write in your Markdown MathJax TeX syntax^[On PhysicsOverflow is a [MathJax basic tutorial and quick reference](https://www.physicsoverflow.org/15329/mathjax-basic-tutorial-and-quick-reference) that can serve as a quickstarter.]
 
 ```markdown
 $$\sqrt{3x-1}+(1+x)^2$$

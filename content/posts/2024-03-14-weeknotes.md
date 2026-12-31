@@ -11,7 +11,7 @@ tags:
 
 ## What weeknotes can be
 
-I understood weeknotes as a personal, individual thing to do. Giles openes the view on how weeknotes can be useful within an organization. E.g.:
+I understood weeknotes as a personal, individual thing to do. Giles opens the view on how weeknotes can be useful within an organization. E.g.:
 
 - keep colleagues up-to-date with your team's work
 - share expert knowledge
@@ -32,7 +32,7 @@ Weeknotes can also radiate intent. Giles quotes Elizabeth Ayer:
 >
 > <footer>Elizabeth Ayer, Jun 27, 2019, <a href="https://medium.com/@ElizAyer/dont-ask-forgiveness-radiate-intent-d36fd22393a3">Medium</a></footer>
 
-Once you've build up a habit of posting regularly your intent, like "This is what we are planning. If you want us to change course, say so!", your environment will start to expect your weeknotes signaling what's coming next.
+Once you've built up a habit of posting regularly your intent, like "This is what we are planning. If you want us to change course, say so!", your environment will start to expect your weeknotes signaling what's coming next.
 
 ### A tool for recruiting
 
@@ -52,5 +52,5 @@ Weeknotes can even be a tool for recruiting. If your weeknotes are publicly avai
 Weeknotes will fail if you put barriers in place to slow them down, like
 
 - It's required to approve weeknotes by a communication department.
-- Weeknotes are ghost-written by a professional writer from outsite the team.
+- Weeknotes are ghost-written by a professional writer from outside the team.
 - The middle-management will edit the weeknotes so that only the good bits are published.

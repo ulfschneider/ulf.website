@@ -4,7 +4,7 @@ tags:
   - til
   - code
 ---
-The HTML anchor tag can have a `type` attribute to hint the links mime type. E.g. if your site contains a ling for opening an RSS feed, the anchor tag could look like:
+The HTML anchor tag can have a `type` attribute to hint the link's mime type. E.g. if your site contains a link for opening an RSS feed, the anchor tag could look like:
 
 ```html
 <a href="/feed.xml" type="application/rss+xml">RSS</a>

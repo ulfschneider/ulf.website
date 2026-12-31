@@ -6,15 +6,15 @@ tags: code
 
 [[toc]]
 
-Fulltext search for a website can be implemented on the server or on the client. Either approach has pro's and con's:
+Fulltext search for a website can be implemented on the server or on the client. Either approach has pros and cons:
 
 ## Client-side search
 
 - Searching on the client can be done with any static website because you don't need a server processing logic.
-- You need to download the fulltext search index bevor you can start searching. That can be costly.
+- You need to download the fulltext search index before you can start searching. That can be costly.
 - If you do not want to download the index for each search request, you probably should implement a caching mechanism with a service worker. Still, the first search attempt might take time because at some point the index needs to be downloaded initially.
 - Depending on how the caching is implemented, your index might not contain the data from most recent builds.
-- Once you have an index cached in the browser, and you access it throught a service worker, your search becomes offline capable.
+- Once you have an index cached in the browser, and you access it through a service worker, your search becomes offline capable.
 
 ## Server-side search
 
@@ -51,7 +51,7 @@ Because the search index is created with each build we do not need to have it un
 _edge/search-index.json
 ```
 
-Whatever is added to your `.gitignore` will not only be ignored by Git, but also by 11ty, which is correct for the index and you do not need to add the same entry do your `.eleventyignore` file.
+Whatever is added to your `.gitignore` will not only be ignored by Git, but also by 11ty, which is correct for the index and you do not need to add the same entry to your `.eleventyignore` file.
 
 In my case, with 11ty, I have a template file named `search-index.html` (the ending is `.html`, not `.json`) which I store under the input folder 11ty is using. The file looks like this:
 
@@ -211,7 +211,7 @@ This should generate a fulltext search index of your content with each build. Th
 
 ## The search function environment
 
-The [Netlify documentation](https://docs.netlify.com/edge-functions/get-started/) is really good at explaining step by step how to setup your local environment. In my case, it was:
+The [Netlify documentation](https://docs.netlify.com/edge-functions/get-started/) is really good at explaining step by step how to set up your local environment. In my case, it was:
 
 1. Create the `.netlify.toml` file in the project root folder.
 2. Specify inside of the `.netlify.toml` where the Edge Functions will reside. If nothing is specified, it will be inside of `netlify/edge-functions`, relative to the project root folder. I want to have my Edge Function in the `_edge` folder, which means adding the following entry in the `.netlify.toml`: \
@@ -284,7 +284,7 @@ export default async (request, context) => {
 }
 ```
 
-That's it. Now you have a Edge Function that will fulltext-search the contents of your static website in under 1 millisecond _on the server-side._ Try if it's working by issuing the following command from within your project folder:
+That's it. Now you have an Edge Function that will fulltext-search the contents of your static website in under 1 millisecond _on the server-side._ Try if it's working by issuing the following command from within your project folder:
 
 ```shell
 netlify dev

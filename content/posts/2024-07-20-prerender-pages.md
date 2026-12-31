@@ -3,7 +3,7 @@ title: Prerender pages with the Speculation Rules API
 tags: code
 ---
 
-Chromium browsers (Firefox and Safari are not on board yet) allow prerendering of future pages that a user is likely to navigate to. Prerending will speed up navigation and can be helpful when used together with [cross-document view transitions](/2024-05-20-cross-document-transition/), because for a prerendered page the transition does not need to wait for loading and rendering.
+Chromium browsers (Firefox and Safari are not on board yet) allow prerendering of future pages that a user is likely to navigate to. Prerendering will speed up navigation and can be helpful when used together with [cross-document view transitions](/2024-05-20-cross-document-transition/), because for a prerendered page the transition does not need to wait for loading and rendering.
 
 As a web developer, you can insert a JSON configuration in your web pages to define how prerendering should occur. Here is what I'm currently using within the `<head>` of all documents on {{site.name}}:
 
@@ -28,7 +28,7 @@ This configuration tells Chromium browsers to prerender any page with _moderate 
 
 Speculation Rules are a progressive enhancement, which means the configuration JSON is not breaking anything for the browsers not supporting it. It's speculative in the sense that a supporting browser may not act upon it based on user settings, current memory usage, or other heuristics.
 
-Because prerendering has an impact on bandwith, memory, and CPU consumption, it should not be overused. The moderate eagerness will automatically limit you to 2 prerendered pages and works First In, First Out, which means <q>after reaching the limit, a new speculation will cause the oldest speculation to be canceled and replaced by the newer one to conserve memory.</q>
+Because prerendering has an impact on bandwidth, memory, and CPU consumption, it should not be overused. The moderate eagerness will automatically limit you to 2 prerendered pages and works First In, First Out, which means <q>after reaching the limit, a new speculation will cause the oldest speculation to be canceled and replaced by the newer one to conserve memory.</q>
 
 > Chrome will also prevent speculations being used in certain conditions including:
 >
@@ -60,7 +60,7 @@ Eagerness has the settings:
 : Currently identical to `immediate`. Will change in the future to something between `immediate` and `moderate`.
 
 `moderate`
-: Speculate when the mouse is over a link for 200 milliseconds (or on the `pointerdown` event if that is sooner, and on mobile where there is no hover event))
+: Speculate when the mouse is over a link for 200 milliseconds (or on the `pointerdown` event if that is sooner, and on mobile where there is no hover event)
 
 `conservative`
 : Speculate on pointer or touch down.

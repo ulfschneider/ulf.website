@@ -9,7 +9,7 @@ outline: true
 
 ## Reasons to use Git
 
-Git will help you doing the following things with a computer:
+Git will help you do the following things with a computer:
 
 ### Personal
 
@@ -19,7 +19,7 @@ Git will help you doing the following things with a computer:
 <li>No need to give your files version indicating names, like essay_v1.txt, essay_v2.txt and so on.</li>
 <li>It doesn't play a role if you want to work on a single file or a multi-file project organized in multiple folders.</li>
 <li>Convert any file or folder structure into a project that is under version control.</li>
-<li>Have the advantage of powerful version control without the need to setup a server or creating an account somewhere.</li>
+<li>Have the advantage of powerful version control without the need to set up a server or create an account somewhere.</li>
 <li>Work consistently on multiple different operating systems, like MacOS, Linux and Windows.</li>
 </ul>
 
@@ -41,7 +41,7 @@ Git is free. You can get Git for any platform at [git-scm.com/downloads](https:/
 
 I find it a little bit faster and more comfortable to use the [GitHub Desktop Installer](https://desktop.github.com) for setting up Git on either Mac or Windows.
 
-On a Mac, after installation, fire up GitHub Desktop, open the Preferences screen, go to the advanced tab and activate _Install Command Line Tools_ to have the Git shell on your Mac. If you are using GitHub Desktop the first time, you can either install the command line tools from the welcome screen of GitHub Desktop.
+On a Mac, after installation, fire up GitHub Desktop, open the Preferences screen, go to the advanced tab and activate _Install Command Line Tools_ to have the Git shell on your Mac. If you are using GitHub Desktop for the first time, you can also install the command line tools from the welcome screen of GitHub Desktop.
 
 Though not mandatory, for an improved Git experience in the shell, I like to have the following configured:
 
@@ -129,9 +129,9 @@ If you created files or directories without staging them, and you want to get ri
 
 ## Commit to make a snapshot of your work
 
-You will commit very often, multiple times a day, sometimes within in minutes. It is the action you do most of the time when using Git.
+You will commit very often, multiple times a day, sometimes within minutes. It is the action you do most of the time when using Git.
 
-Do not commit half-done, not-functioning work. Any commit should be a small solution for its own. As an example, a commit can contain the refactoring of a single method in your code or the rephrasing of a paragraph in a text document.
+Do not commit half-done, not-functioning work. Any commit should be a small solution on its own. As an example, a commit can contain the refactoring of a single method in your code or the rephrasing of a paragraph in a text document.
 
 Contents which have been staged must be committed to produce a snapshot of your current work in the Git repository. Any commit is self-contained, it does not only reference your current changes but everything which makes up the state of your current project at the time you are committing. This is because each commit contains a pointer to its direct predecessor, the parent commit. Beginning at the most recent commit, the _tip_, the list of commits is a sequence pointing to the past, defining your entire project at the current time.
 
@@ -169,7 +169,7 @@ A properly formed commit subject line should complete the following sentence:
 
 The commit messages reveal whether a committer is a good collaborator or not.
 
-Because in the output of a `git log` is not much space to display text and we do not have time to read through many sentences to understand what a commit was about, as a rule of thumb, the subject of the commit message should contain one line and 50 or fewer characters. Start the subject with a capital letter and do not end with a period.
+Because in the output of a `git log` there is not much space to display text and we do not have time to read through many sentences to understand what a commit was about, as a rule of thumb, the subject of the commit message should contain one line and 50 or fewer characters. Start the subject with a capital letter and do not end with a period.
 
 Use the imperative mood, which means "spoken or written as if giving a command or instruction." Examples:
 
@@ -194,11 +194,11 @@ In other words, follow the seven rules of a great Git commit message
 
 To delete a file from the working copy and the staging index, use `git rm <pathspec>`.
 
-`<pathspec>` describes the file or even files (wildcards allowed), which should be deleted. `git rm` will remove the file in your working copy and will stage the remove so that the removal can be committed in a subsequent commit. If you forgot to use `git rm` at first hand and instead removed the file with your usual remove command in the shell, the file will be removed from the working copy, but not from the staging index. In that case, you can even call `git rm <pathspec>` afterward, to have the file be removed from the index, as it is already removed from the file system.
+`<pathspec>` describes the file or even files (wildcards allowed), which should be deleted. `git rm` will remove the file in your working copy and will stage the remove so that the removal can be committed in a subsequent commit. If you forgot to use `git rm` at first hand and instead removed the file with your usual remove command in the shell, the file will be removed from the working copy, but not from the staging index. In that case, you can even call `git rm <pathspec>` afterward, to have the file removed from the index, as it is already removed from the file system.
 
 ## Renaming files
 
-If you rename a file in your command shell with `mv a.txt b.txt` , it will produce a similar situation as if you would remove a file with just the shell command `rm a.txt` and creating a new file `b.txt`. Git would still try to keep track of `a.txt`. To fix this, you would have to
+If you rename a file in your command shell with `mv a.txt b.txt` , it will produce a similar situation as if you would remove a file with just the shell command `rm a.txt` and create a new file `b.txt`. Git would still try to keep track of `a.txt`. To fix this, you would have to
 
 ```shell
 git rm a.txt
@@ -273,7 +273,7 @@ Again, there is a shorthand command for creating a branch and making it the curr
 
 `git branch [-a|-r]` without any option this command will show you the current list of local branches with a `*` in front of the currently active branch. Local branches are the branches you are working on and where your commits go against. With `-r` the _remote tracking branches_ will be shown. `-a` will show all local branches and all remote tracking branches.
 
-Remote tracking branches are all branches from your remote server (please refer to [Working with remotes to share with a team](#working-with-remotes-to-share-with-a-team)) which came with your most recent `git fetch` or `git pull` into your local repository (so they are called remote tracking, but indeed they are stored in your local repository). They are used to connect your work with a remote repository. Whenever you call `get status` and get a result like
+Remote tracking branches are all branches from your remote server (please refer to [Working with remotes to share with a team](#working-with-remotes-to-share-with-a-team)) which came with your most recent `git fetch` or `git pull` into your local repository (so they are called remote tracking, but indeed they are stored in your local repository). They are used to connect your work with a remote repository. Whenever you call `git status` and get a result like
 
 ```shell
 Your branch is ahead of 'origin/<branch-name>' by 1 commit.
@@ -356,7 +356,7 @@ As long as the branches don't both contain changes to the same line, Git will me
 
 Unlike a regular commit, which has one parent commit, a merge commit has two parent commits.
 
-Now, when two modified lines of the same file are overlapping during a merge, a _merge conflict_ occurs. Git can not automatically solve this conflict. Instead, Git indicate the conflict in the console
+Now, when two modified lines of the same file are overlapping during a merge, a _merge conflict_ occurs. Git can not automatically solve this conflict. Instead, Git indicates the conflict in the console
 
 ```shell
 CONFLICT (content): Merge conflict in <conflicting-file-name-in-destination-branch>
@@ -394,7 +394,7 @@ the second push with the `--delete` option will remove the old branch from the r
 
 ## Rewind your work
 
-The `git checkout` can not only be used to checkout an entire branch to drive further the work in this separate branch. `git checkout` is also a way to go back to the history of your work.
+The `git checkout` can not only be used to checkout an entire branch to drive further the work in this separate branch. `git checkout` is also a way to go back in the history of your work.
 
 `git checkout <commit hash>` will set your working directory into the state of the commit referred to with the commit hash (the code you see for each entry in the `git log` , something like c04ff32). You are working then in the so-called _detached HEAD_ state. Git will inform you about _detached HEAD_ with the following output:
 
@@ -422,7 +422,7 @@ Another way to use `git checkout` is to use it for files.
 
 The Git working mode is offline by default. This is nice because you don't need to have an account to sign in somewhere, you can start working with your repository.
 
-A remote in the Git world is a physical copy of a repository. It may be on the same computer as the repository it was copied from (copying is named _cloning_ in Git) or on a different computer far away. The essential part is, you can exchange data between the two repositories and keep them synchronized. Usually, a remote repository is placed on a server which is accessible by your team. Any new teammate initially will clone the repository from the server to his or her local machine. The Git name for this remote repository is usually _origin_. The origin has nothing special and is not distinct from the local repositories on the machines of each team member, except only by convention it is used as a hub to which the team members connect to synchronize their work with all others. This will happen in a way that team members are working locally on their own computers and eventually sync with the remote repository on the hub server by _pulling_ and _pushing_ committed content.
+A remote in the Git world is a physical copy of a repository. It may be on the same computer as the repository it was copied from (copying is named _cloning_ in Git) or on a different computer far away. The essential part is, you can exchange data between the two repositories and keep them synchronized. Usually, a remote repository is placed on a server which is accessible by your team. Any new teammate initially will clone the repository from the server to his or her local machine. The Git name for this remote repository is usually _origin_. The origin is nothing special and is not distinct from the local repositories on the machines of each team member, except only by convention it is used as a hub to which the team members connect to synchronize their work with all others. This will happen in a way that team members are working locally on their own computers and eventually sync with the remote repository on the hub server by _pulling_ and _pushing_ committed content.
 
 <figure>
 <img src="/img/agile/git_hub.jpg" />
@@ -470,7 +470,7 @@ which will display the _fetch_ and _push_ addresses being bound to the symbolic 
 
 ## Push data to remote
 
-If you are working on your local project and committed your changes to a branch you want to bring to the remote repository now; the general Git command format is `git push <remote> <remote-branch-name>`. This will push the contents of the local branch, your current working copy, into the `<remote-branch-name>` on the remote repository.
+If you are working on your local project and committed your changes to a branch you want to bring to the remote repository now, the general Git command format is `git push <remote> <remote-branch-name>`. This will push the contents of the local branch, your current working copy, into the `<remote-branch-name>` on the remote repository.
 
 Assuming you worked on a branch named _lazyload_ and are currently on that local branch, your command is `git push origin lazyload`.
 
@@ -726,7 +726,7 @@ git config [--global] http.sslVerify false
 ## References
 
 [Atlassian Git]
-: "Getting Git Right, " Altassian Git Tutorial, [atlassian.com/git](https://www.atlassian.com/git/)
+: "Getting Git Right, " Atlassian Git Tutorial, [atlassian.com/git](https://www.atlassian.com/git/)
 
 [Bash Git Completion]
 : "Install Bash Git Completion, " [github.com/bobthecow/git-flow-completion/wiki/Install-Bash-git-completion](https://github.com/bobthecow/git-flow-completion/wiki/Install-Bash-git-completion)
