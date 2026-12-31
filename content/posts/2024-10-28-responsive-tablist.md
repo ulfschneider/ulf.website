@@ -182,7 +182,7 @@ The `input` of the first tab has the attribute `checked` to visualize the conten
 The tablist container is selected by `[role="tablist"]`. Basic settings of the tablist, like border-width and border-color, are stored in the [custom properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties) to allow for easy adjustment.
 
 `display: flex`
-: allows to have all tab labels placed in a row,
+: lets you have all tab labels placed in a row,
 
 `flex-wrap: wrap`
 : will wrap the tab into a new line if there is not sufficient space left anymore, this is important to visualize the tab content below all the tab labels,

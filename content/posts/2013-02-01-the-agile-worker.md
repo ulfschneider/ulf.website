@@ -58,7 +58,7 @@ A finally responsible person can also take the weighed and reasoned decision. Fo
 
 It is essential how the decision is being derived, what is being learned during the discourse and how the decision can be reasoned. It is important to review if the choices lead to a functioning system. Upfront we can not always be sure if a decision brings an improvement or not. Therefore the agile worker prefers to work in an empiric process model. The essential characteristic of this process model is the continuous inspection and adaption, the short cycled comparison of mental model and reality.
 
-The defined process model, in which the a priori planning allows to predict which actions lead to specific outcomes, is not essential for the agile worker, because defined process models do not require learning and therefore no agile workers.
+The defined process model, in which the a priori planning makes it possible to predict which actions lead to specific outcomes, is not essential for the agile worker, because defined process models do not require learning and therefore no agile workers.
 
 Stop. This is too simple. Defined processes, when functioning, are mental models that are anchored in reality. Functioning defined processes are part of the agile worker's toolbox. They are building blocks that can be combined to new solutions. They lower the amount of energy that is needed to come to results. Indeed they are to some extent part of the professional identity of the agile worker because this is what has been learned and what can be picked up to come to results faster, with lower risk and less energy input. The learning process is empiric; the learned is defined and will be reused to learn the new.
 

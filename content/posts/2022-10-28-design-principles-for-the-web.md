@@ -17,7 +17,7 @@ A great talk by Jeremy Keith about design principles. Jeremy refers to <cite>Des
 
 Jeremy maintains a [list of design principles](https://principles.adactio.com). Not all principles on the list are good, but Jeremy likes to collect them.
 
-Useful design principles provoke conflict and make **prioritization statements** like <q>we value X over Y</q> which allows to get into a discussion and make decisions, for example <q>we value usability over profitability.</q>
+Useful design principles provoke conflict and make **prioritization statements** like <q>we value X over Y</q> which makes it possible to get into a discussion and make decisions, for example <q>we value usability over profitability.</q>
 
 Another criterion to identify useful design principles is the **reversibility test**. The design principle should make sense even if you reverse it, but it would then only make sense for a different organisation, like <q>we value profitability over usability.</q>
 

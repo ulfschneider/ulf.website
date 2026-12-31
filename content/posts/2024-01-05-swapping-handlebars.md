@@ -27,6 +27,6 @@ Therefore I gave it a try and [replaced my Streem with the Zipp](/2023-10-15-cab
 
 I took the chance to replace the Ritchey 80 mm stem I was riding with a 90 mm Ritchey Toyon stem that was unused in my storage. The Zipp, with a reduced reach of 3 mm and the Toyon adding 10 mm of reach, in total add 7 mm of reach when gripping the shifters. The "leg clearance" though increases by 25 mm because of 10 mm stem + 15 mm handlebars! Riding the bike feels better through the slightly increased reach and the leg clearance is *much* better.
 
-This setup allows to adjust the bike better to my needs. It has nothing to do with Zipp being better than Ritchey. Both handlebars are fine. The Zipp is just more suitable for my situation.
+This setup lets me adjust the bike better to my needs. It has nothing to do with Zipp being better than Ritchey. Both handlebars are fine. The Zipp is just more suitable for my situation.
 
 

@@ -6,4 +6,4 @@ tags:
 bookmark: true
 ---
 
-[<cite>Maskable.app</cite>](https://maskable.app) allows to verify if you have enough padding on your PWA's maskable icon.
+[<cite>Maskable.app</cite>](https://maskable.app) lets you verify if you have enough padding on your PWA's maskable icon.

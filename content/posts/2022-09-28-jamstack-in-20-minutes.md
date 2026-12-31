@@ -22,7 +22,7 @@ A _traditional_ architecture would consist of a database, web application server
 <figcaption>A <em>traditional</em> website stack</figcaption>
 </figure>
 
-The Jamstack will eliminate the web application server and the load balancer by _prerendering_ the contents of the website, which results in _static_ HTML files (the **M**arkup), CSS, JavaScript, and data files, like XML and JSON. In other words, the Jamstack takes data from various sources and transfers that data into static files. Those static files are stored on a file system which allows to move that content to a Content Delivery Network (CDN) with ease.
+The Jamstack will eliminate the web application server and the load balancer by _prerendering_ the contents of the website, which results in _static_ HTML files (the **M**arkup), CSS, JavaScript, and data files, like XML and JSON. In other words, the Jamstack takes data from various sources and transfers that data into static files. Those static files are stored on a file system which lets you move that content to a Content Delivery Network (CDN) with ease.
 
 <blockquote><p>A Content Delivery Network is a global network of servers where you can deploy your application to get it closer to users. Without a CDN, If you have a server in London, and you deploy your application on that server, your users in London will have a great experience. That's because the server is close to them so the request-to-response trip is short, hence giving them a very fast experience.</p>
 <p>However, that is not the case for your users in other parts of the world farther from London. This is the problem that CDNs solve. Hosting providers like AWS, Azure, Netlify etc have CDNs scattered all over the world. This means that if your site is deployed on their platform, they will respond to your user's requests from the CDN closest to them. Giving everyone the same fast experience, irrespective of their location.</p>
@@ -114,7 +114,7 @@ Two important things here:
 
 ## Developer Experience
 
-Serverless functions are liberating developers. It's a fast and comfy way of providing server functionality for a website (thumbs up 👍 if you are not confused by the talking about server functionality provided through serverless functions). Tools like `netlify-cli` allow to run serverless functions on the local environments of the developers.
+Serverless functions are liberating developers. It's a fast and comfy way of providing server functionality for a website (thumbs up 👍 if you are not confused by the talking about server functionality provided through serverless functions). Tools like `netlify-cli` make it possible to run serverless functions on the local environments of the developers.
 
 The building of the static artifacts works well on a developer machine in the sense that every developer will build the complete files of the website on his/her machine, and the file output can be served with a local http server on the developer machine by issuing a single command.
 
@@ -150,4 +150,4 @@ The low entry barrier of a PWA, combined with the user experience being close to
 
 ## Conclusion
 
-The Jamstack allows to build websites that are fast, robust, scale well, and are a joy to work with for both users and developers. In my view it's the most current approach to deliver content on the web. The Jamstack might not be suitable for _every_ case, but if it fits your problem you cannot do wrong by choosing it.
+The Jamstack lets you build websites that are fast, robust, scale well, and are a joy to work with for both users and developers. In my view it's the most current approach to deliver content on the web. The Jamstack might not be suitable for _every_ case, but if it fits your problem you cannot do wrong by choosing it.

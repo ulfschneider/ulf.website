@@ -2,7 +2,7 @@
 title: Westfalen Winter Bike Trophy – Capelle
 tags: sports
 ---
-Martin and I are riding the [<cite>Westfalen Winter Bike Trophy</cite>](https://westfalen-winter-bike-trophy.org) and this Sunday the first run in a series of 9 events started in Capelle. We were looking forward to this day because it is a nice start into the cycling season of the new year. Every weekend a run starts in a different location, which allows to ride new places or at least places you are not so often at.
+Martin and I are riding the [<cite>Westfalen Winter Bike Trophy</cite>](https://westfalen-winter-bike-trophy.org) and this Sunday the first run in a series of 9 events started in Capelle. We were looking forward to this day because it is a nice start into the cycling season of the new year. Every weekend a run starts in a different location, which lets us ride new places or at least places you are not so often at.
 
 The route started in the snow at -2 °C. Beautiful riding. Then the weather changed to +2 °C and raining. We were riding 3 hours in the rain on wet snow and the last hour was a fight to stay warm. Thankfully nothing happened with the equipment. I cannot imagine how we would have managed a flat tire under those conditions. Standing 5 minutes without riding immediately got us so cold that our bodies were shaking. It was not a far ride, only 56 km, but I found this one to be tough. I hope for better weather for the upcoming events.
 

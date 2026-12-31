@@ -22,7 +22,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 ```
 
-Here I use `break-inside: avoid`, which WebKit honors, and create a surrounding context that allows to apply the property without adding an additional wrapper. This is how it works:
+Here I use `break-inside: avoid`, which WebKit honors, and create a surrounding context that lets you apply the property without adding an additional wrapper. This is how it works:
 
 - The `::after` pseudo-element adds an empty block, 4 lines high (`--keep`), *inside the heading, below its text*. This creates our wrapping context, which works because `::after` adds a last child after the other *children* of the element. ^[[<cite>::before and ::after</cite>](https://ulfschneider.io/2021-10-25-before-and-after/)]
 - `break-inside: avoid` now forbids splitting the heading from the following content because it tells the rendering engine to keep the heading's *box*, which is the heading text plus the empty 4-line block, on one page.

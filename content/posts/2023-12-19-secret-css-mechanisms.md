@@ -44,7 +44,7 @@ Switch on learning mode. Josh's talk, <cite><a href="https://www.youtube.com/wat
 > [!TIP]
 > It's not mentioned in the video, but Josh has this excellent [<cite>Interactive Guide to Flexbox</cite>](https://www.joshwcomeau.com/css/interactive-guide-to-flexbox/).
 
-- Flexbox allows to fine-tune how items are distributed along a main axis, and aligned in the cross axis.
+- Flexbox lets you fine-tune how items are distributed along a main axis, and aligned in the cross axis.
 - The primary axis goes through all flex items at once, while the cross axis will cross each item on its own. `justify-content` will work on the primary axis and affect all flex items as a group (therefore `justify-self` does not exist). `align-items` will work on the cross axis and therefore affect flex items individually (therefore `align-self` exists).
 - `margin-right: auto` on a flex item will push all right handed flex items to the right.
 - Like all layout modes, flexbox can choose to overwrite CSS properties (like for `z-index`).

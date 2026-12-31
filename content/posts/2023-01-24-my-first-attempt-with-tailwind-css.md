@@ -79,7 +79,7 @@ Below is an example showing how the above utility classes can be implemented wit
   /* a large screen is wider than 1280px*/
   .lg\:px-ryt-lg {
     /*the backslash \ in the class name 
-		allows to use the colon as a part of the name*/
+		lets you use the colon as a part of the name*/
 
     /*large horizontal padding ryhthm */
     padding-left: 1.62rem;
@@ -88,7 +88,7 @@ Below is an example showing how the above utility classes can be implemented wit
 
   .lg\:py-ryt-xl {
     /*the backslash \ in the class name 
-		allows to use the colon as a part of the name*/
+		lets you use the colon as a part of the name*/
 
     /* x-large vertical padding rhythm */
     padding-top: 2.62rem;
@@ -138,7 +138,7 @@ extend: {
 //...
 ```
 
-The CSS code will be optimized by Tailwind during the build, so that only those CSS classes remain in the final CSS that are really used in the resulting HTML, which makes the final CSS as small as possible. The content settings in the `tailwind-config.js` allow to define where Tailwind should investigate for possible use of CSS classes:
+The CSS code will be optimized by Tailwind during the build, so that only those CSS classes remain in the final CSS that are really used in the resulting HTML, which makes the final CSS as small as possible. The content settings in the `tailwind-config.js` let you define where Tailwind should investigate for possible use of CSS classes:
 
 ```js
 //tailwind-config.js
@@ -191,7 +191,7 @@ Adam Wathan, the creator of Tailwind, explains what made him prefer utility clas
 }
 ```
 
-**Phase 2: Reduce the coupling of the CSS and the HTML.** This leads to using more CSS classes with a more narrowed down purpose. The approach allows to change single classes more directly with fewer dependencies on other CSS classes. It also reduces [selector specificity](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity)^[[CSS Selector Specificity](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity)]. The CSS will now look like:
+**Phase 2: Reduce the coupling of the CSS and the HTML.** This leads to using more CSS classes with a more narrowed down purpose. The approach lets you change single classes more directly with fewer dependencies on other CSS classes. It also reduces [selector specificity](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity)^[[CSS Selector Specificity](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity)]. The CSS will now look like:
 
 ```css
 .author-bio {
@@ -279,7 +279,7 @@ Following this approach, I think, the reusability of the CSS not only makes you 
 - The level of automation is great. Only some lines of code in the `tailwind-config.js` can transform Tailwind into a CSS system that works exactly to your needs.
 - The documentation site is accurate and to the point.
 - With [Tailwind CSS IntelliSense](https://marketplace.visualstudio.com/items?itemName=bradlc.vscode-tailwindcss) you can have Tailwind-specific autocomplete, syntax highlighting, color indication, and linting in your VS Code IDE. Have a look at [Editor Setup](https://tailwindcss.com/docs/editor-setup) to get more options.
-- I like the short `@apply` notation very much, which allows to inherit existing styles into new components. It's quick to work with and it makes you write much less CSS. The combination of variant-controlled utility classes that can inherit their styles into components, or that can be used on their own within your HTML is a productive combination.
+- I like the short `@apply` notation very much, which lets you inherit existing styles into new components. It's quick to work with and it makes you write much less CSS. The combination of variant-controlled utility classes that can inherit their styles into components, or that can be used on their own within your HTML is a productive combination.
 - I like the naming of the utility classes. E.g. you have a `ml-2` class to assign a _left margin sized 2_. It's short and easy to remember. I like especially, if you want a negative left margin, you use a CSS class named `-ml-2`.
 - I was using the default colors that come with Tailwind. They are already pretty nice. Of course you can adjust that easily. Use a tool like [Primer Prism](https://primer.style/prism/)^[[<cite>Accelerating GitHub theme creation with color tooling</cite>](https://github.blog/2022-06-14-accelerating-github-theme-creation-with-color-tooling/)] to define your colors, and [apply the colors to Tailwind](https://tailwindcss.com/docs/customizing-colors)^[[<cite>Customizing Colors</cite>](https://tailwindcss.com/docs/customizing-colors), Tailwind documentation]. The Tailwind documentation recommends [Palette](https://palettte.app), or [Colorbox](https://colorbox.io) for the same.
 - The resulting CSS is small because of the built-in optimization (CSS purging).

@@ -5,4 +5,4 @@ tags:
   - css
 bookmark: true
 ---
-[<cite>anchor-tool.com</cite>](https://anchor-tool.com) allows to select a desired anchor positioning and see the required CSS code. The tool supports logical properties! As of March 7 only working in Chromium browsers.
+[<cite>anchor-tool.com</cite>](https://anchor-tool.com) lets you select a desired anchor positioning and see the required CSS code. The tool supports logical properties! As of March 7 only working in Chromium browsers.

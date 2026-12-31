@@ -14,7 +14,7 @@ A great intro to web components.
 
 Notes:
 
-- Web components are a set of web platform APIs (Custom Elements, Shadow DOM, ES Modules, HTML Templates, Element Internals) that allow to build fully-featured custom DOM elements.
+- Web components are a set of web platform APIs (Custom Elements, Shadow DOM, ES Modules, HTML Templates, Element Internals) that let you build fully-featured custom DOM elements.
 - Custom Elements is the only mandatory API to create a web component.
 - An undefined custom element is a tag with a dash in between and assigned CSS.
   ```html

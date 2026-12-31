@@ -22,7 +22,7 @@ A Content Delivery Network (CDN) is not a must for a website that is serving sta
 
 Client-side JavaScript is used to evaluate user requests at request time and to provide content in a more dynamic way. A simple example are the comments on a blog page. The blog page's content itself is pre-rendered as a static file, but the commenting process cannot be addressed sufficiently by static rendering. The problem can be solved with the strategy that has been around since the beginning of the Jamstack: By leveraging an API that handles the dynamic creation _and_ the data provisioning of comments _on demand._ That means the already existing comments will be queried with REST calls for each user who is opening a blog page.[^intersection-observer] JavaScript will render the comments dynamically on the client-side into the page. This pattern requires a service that offers the management of comments.
 
-It's possible to incorporate the already existing comments into the next complete build of the website and make the previously dynamic content a static rendered content. In our example this would even allow to incorporate the comments into a search index of the website for convenient search and find. Only the comments created _after_ the most recent build will be dynamic content that is then treated with client-side JavaScript.
+It's possible to incorporate the already existing comments into the next complete build of the website and make the previously dynamic content a static rendered content. In our example this would even let you incorporate the comments into a search index of the website for convenient search and find. Only the comments created _after_ the most recent build will be dynamic content that is then treated with client-side JavaScript.
 
 ## Deferred static rendering
 
@@ -49,7 +49,7 @@ For that reason, after a deferred page has been generated, it can only change wi
 
 ## Serverless functions
 
-Similar to client-side JavaScript, serverless functions allow to react to user requests at request time. The difference is: Serverless functions are executed on the server. A fulltext search for a website could be implemented with a serverless function. While running on a server, it is called a serverless function because a developer will not recognize the server. The complexity is hidden away by the provider of the serverless computing service, like with [AWS Lambdas](https://aws.amazon.com/lambda/) and [Azure Functions](https://azure.microsoft.com/en-us/products/functions/).
+Similar to client-side JavaScript, serverless functions can react to user requests at request time. The difference is: Serverless functions are executed on the server. A fulltext search for a website could be implemented with a serverless function. While running on a server, it is called a serverless function because a developer will not recognize the server. The complexity is hidden away by the provider of the serverless computing service, like with [AWS Lambdas](https://aws.amazon.com/lambda/) and [Azure Functions](https://azure.microsoft.com/en-us/products/functions/).
 
 ## Edge Functions
 
@@ -61,7 +61,7 @@ Netlify offers both serverless functions as well as Edge Functions.[^lengstorf-e
 
 To settle on a somewhat lengthy and not super-elegant description, for now, I'd say:
 
-> <p>The Jamstack allows to build very fast, secure, and sturdy websites because it takes data from various sources and compiles that data into static files in advance of future user requests.</p><p>The static files <em>can</em> be distributed via a Content Delivery Network to improve the website speed and reliability even more.</p><p>A faster compile process can be achieved through deferring the static rendering of certain pages until a user requests such a page. Also, deferred static rendering allows to incorporate user input into the rendering of the page, and to define the URL of the page at the first time the page is requested.</p><p>Dynamic content will be handled with REST API calls and client-side JavaScript, or with serverless functions that are executed on the server-side.</p>
+> <p>The Jamstack lets you build very fast, secure, and sturdy websites because it takes data from various sources and compiles that data into static files in advance of future user requests.</p><p>The static files <em>can</em> be distributed via a Content Delivery Network to improve the website speed and reliability even more.</p><p>A faster compile process can be achieved through deferring the static rendering of certain pages until a user requests such a page. Also, deferred static rendering lets you incorporate user input into the rendering of the page, and to define the URL of the page at the first time the page is requested.</p><p>Dynamic content will be handled with REST API calls and client-side JavaScript, or with serverless functions that are executed on the server-side.</p>
 
 I'm referring often to Netlify in this text. I think that's because Netlify is at the heart of the Jamstack and they are heavily pushing the topic in a direction that makes sense to me (static rendering first, keeping things simple, atomic and immutable deploys).
 

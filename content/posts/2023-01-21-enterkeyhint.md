@@ -2,7 +2,7 @@
 title: enterkeyhint
 tags: code
 ---
-The [`enterkeyhint`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/enterkeyhint) global HTML attribute allows to define the action label (or icon) to present for the enter key on virtual keyboards, like on touch devices. E.g.: 
+The [`enterkeyhint`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/enterkeyhint) global HTML attribute lets you define the action label (or icon) to present for the enter key on virtual keyboards, like on touch devices. E.g.: 
 
 ```html
 <input type="submit" enterkeyhint="search">

@@ -20,7 +20,7 @@ UML diagrams have their value, but only if the ones who work with them have a sh
 
 Therefore the usage of the UML diagrams should be decided with care and insight.
 
-The here proposed Box-Bullet-Line notation is an easy to use drop-in that allows to
+The here proposed Box-Bullet-Line notation is an easy to use drop-in that lets you
 
 - model data flow
 - see components and their dependencies

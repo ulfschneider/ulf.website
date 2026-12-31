@@ -383,7 +383,7 @@ It's a steel frame therefore metal cages should complement it. Ideally, titanium
     </thead>
     <tbody>
       <tr><td><a href="https://kingcage.com/collections/water-bottle-cages/products/titanium-cage">King Titanium Cage</a></td><td>28</td><td>60 €</td><td>See how <a href="https://youtu.be/m0HqApJDVI0"><em>The King</em> is making them</a>.</td></tr>
-      <tr><td><a href="https://silca.cc/collections/bottle-cages1/products/sicuro-titanium-bottle-cage-black-cerakote-edition">Sicuro Titanium Bottle Cage V2</a></td><td>30</td><td>65 €</td><td>The baseplate allows to move the cage up and down by 21 mm. They are also available as a Cerakote Black Edition, which costs 95 €.</td></tr>
+      <tr><td><a href="https://silca.cc/collections/bottle-cages1/products/sicuro-titanium-bottle-cage-black-cerakote-edition">Sicuro Titanium Bottle Cage V2</a></td><td>30</td><td>65 €</td><td>The baseplate lets you move the cage up and down by 21 mm. They are also available as a Cerakote Black Edition, which costs 95 €.</td></tr>
       <tr><td><a href="https://www.wolftoothcomponents.com/collections/bottle-cages/products/morse-cage-ti">Wolftooth Morse Cage Ti</a></td><td>33</td><td>77 €</td><td>The baseplate is even more sophisticated than the Sicuro plate and allows for 32 mm vertical adjustment. I think the name <em>Morse</em> is derived from the drilling pattern on the baseplate. The Morse Cage actually is a King Cage (made by the King) with a Wolftooth baseplate! Wolftooth also has an interesting mounting system for bottles and other accessories that is named B-RAD. The cage is optionally available as a Limited Edition Black, which costs 93 €.</td></tr>
     </tbody>
   </table>
