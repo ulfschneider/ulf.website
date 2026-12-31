@@ -1,35 +1,54 @@
 ---
 title: cached-commit-date
+abstract: A [npm package](https://www.npmjs.com/package/cached-commit-date) to get the date of the latest git commit of your files, for example to show when a post was modified.
 tags:
   - tool
   - code
 ---
 
-A [npm package](https://www.npmjs.com/package/cached-commit-date) to get the latest commit date for a given file path. As getting the commit date is a time consuming step (like 100 ms) those dates are cached so that subsequent queries for a commit date of the same file path would use the cache. I'm using it in my 11ty-powered website to show a posts date of modification.
+[<cite>cached-commit-date</cite>](https://www.npmjs.com/package/cached-commit-date) is a npm package to get the date of the latest git commit of a file. This is useful for websites that are built from files in a git repository, for example with [11ty](https://www.11ty.dev), to show when a post was modified.
 
-## Install
+**New in version 1.0:** Getting the dates of many files is much faster, because the package reads the dates of all files in one go, instead of asking git for each file. For the more than 700 pages of this website, that takes less than a second instead of about a minute.
 
-```shell
-npm i cached-commit-date
+Install the package:
+
+```sh
+npm install cached-commit-date
 ```
 
-## Usage
+Hand over the path of a file to get its date:
 
 ```js
-const ccd = require("cached-commit-date")
+import { commitDate } from "cached-commit-date"
 
-//will return a date or null
-let date = ccd.commitDate("./2020-07-04-learn-eleventy-from-scratch.md") //2021-05-23T10:01:41.000Z
-//if the file doesn't exist or is not under git control
-//will return null and not throw an exception
+const date = commitDate("./2020-07-04-learn-eleventy-from-scratch.md")
+// a date, like 2021-05-23T10:01:41.000Z
 ```
 
-## Clearing the cache
+You get `null` if the file doesn't exist or is not under git control.
+
+## Use with 11ty
+
+To have a modification date for all pages, add it to the file `eleventyComputed.js` in your [global data folder](https://www.11ty.dev/docs/data-global/):
 
 ```js
-ccd.clearCache()
+import { commitDate } from "cached-commit-date"
+
+export default {
+  modifiedDate: (data) => commitDate(data.page.inputPath) ?? data.page.date
+}
 ```
 
-## Configuration
+Pages that are not committed yet get the date of the page.
 
-There is no configuration.
+## Clear the cache
+
+The dates are read once and then kept. If your program keeps running while you commit changes, like the development server of 11ty, clear the cache to get the new dates. For 11ty, do this before each build, in your `eleventy.config.js`:
+
+```js
+import { clearCache } from "cached-commit-date"
+
+export default function (eleventyConfig) {
+  eleventyConfig.on("eleventy.before", () => clearCache())
+}
+```
