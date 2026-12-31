@@ -1,11 +1,11 @@
 ---
 title: Text-to-Chart
 abstract: |
-  *Text-to-chart* is the process of describing a diagram in text form,  and letting software render the actual output. I've been investigating the topic by examining [Mermaid](https://mermaid.js.org), a free software library created in 2014 by Knut Sveidqvist with a focus on *development related charts*, and [ECharts](https://echarts.apache.org/), a flexible general-purpose diagramming solution that follows the *code-to-chart* approach. Unlike Mermaid, which uses a domain-specific language, ECharts is relying on JavaScript to describe the diagrams it renders.
+  *Text-to-chart* is the process of describing a diagram in text form, and letting software render the actual output. I've been investigating the topic by examining [Mermaid](https://mermaid.js.org), a free software library created in 2014 by Knut Sveidqvist with a focus on *development-related charts*, and [ECharts](https://echarts.apache.org/), a flexible general-purpose diagramming solution that follows the *code-to-chart* approach. Unlike Mermaid, which uses a domain-specific language, ECharts relies on JavaScript to describe the diagrams it renders.
 
-  Along the way I couldn't resist to write two markdown-it plugins, allowing to integrate the charting solutions into your [Markdown](https://daringfireball.net/projects/markdown/syntax) writing:
+  Along the way I couldn't resist writing two markdown-it plugins, allowing you to integrate the charting solutions into your [Markdown](https://daringfireball.net/projects/markdown/syntax) writing:
 
-  - [markdown-it-mermaid-server](https://www.npmjs.com/package/markdown-it-mermaid-server). **New in December 2026:** Other than previous 0.* versions of the plugin, version 1.0 uses Mermaid 13 as a peer dependency, so you can update your mermaid  independently of the plugin version. Builds are a lot simpler and faster, with fewer dependencies, and the charts can follow the colors, the dark mode, and the typeface of your website.
+  - [markdown-it-mermaid-server](https://www.npmjs.com/package/markdown-it-mermaid-server). **New in December 2026:** Unlike previous 0.* versions of the plugin, version 1.0 uses Mermaid 13 as a peer dependency, so you can update your Mermaid independently of the plugin version. Builds are a lot simpler and faster, with fewer dependencies, and the charts can follow the colors, the dark mode, and the typeface of your website.
   - [markdown-it-responsive-echarts](https://www.npmjs.com/package/markdown-it-responsive-echarts).
 
 
@@ -19,31 +19,31 @@ tags:
 
 ## Text-to-chart, what is it good for?
 
-The idea of creating charts from text is appealing to me since I got aware of Mermaid several years ago. When creating output for the web by writing Markdown, text-to-chart has similar advantages as [Markdown](https://daringfireball.net/projects/markdown/syntax).
+The idea of creating charts from text has been appealing to me since I became aware of Mermaid several years ago. When creating output for the web by writing Markdown, text-to-chart has similar advantages to [Markdown](https://daringfireball.net/projects/markdown/syntax).
 
-- **Use your environment**: Write chart definitions with any text editor, which means, you can stay in your familiar writing environment without installing additional software to create the charts.
-- **Quick**: Save time because your focus is on data, content and writing, and not on formatting. It's important to mention, the time-saving aspect is only achieved if the text-to-chart software suits your context in terms of syntax and available diagram types!
+- **Use your environment**: Write chart definitions with any text editor, which means you can stay in your familiar writing environment without installing additional software to create the charts.
+- **Quick**: Save time because your focus is on data, content and writing, and not on formatting. It's important to mention that the time-saving aspect is only achieved if the text-to-chart software suits your context in terms of syntax and available diagram types!
 - **Ideal web output**: The charts can be created in a web-friendly output format – in the case of Mermaid it can be SVG, PNG or PDF. SVG, I believe, is a good starting point for charts on the web, because it is lightweight and scales well up and down.
-- **Standardized output**: The resulting charts have a standardized appearance and can be themed to a certain look, which means you can fit the charts into your design language. This again might help to improve shared understanding in collaborative contexts, because even with multiple people creating charts, the charts are rendered by the same rules and thus create a kind of a shared language.
-- **Up-to-date charts**: The possibility of quick text-based changes leading to optimal output rendering helps to avoid what the Mermaid creator Knut Sveidqvist calls _doc-rot,_ the gap between a current development state and the outdated diagram documentation aiming to describe that state. This gives a hint that Mermaid has a tendency to provide diagrams that fit well into the software development domain, like flowcharts or sequence diagrams. Other text-to-chart software can have a different focus and produce different diagram types with the same general advantages for your workflow. The benefit of always having up-to-date charts published in the correct standardized look on even a large website is huge, in my view.
+- **Standardized output**: The resulting charts have a standardized appearance and can be themed to a certain look, which means you can fit the charts into your design language. This again might help to improve shared understanding in collaborative contexts, because even with multiple people creating charts, the charts are rendered by the same rules and thus create a kind of shared language.
+- **Up-to-date charts**: The possibility of quick text-based changes leading to optimal output rendering helps to avoid what the Mermaid creator Knut Sveidqvist calls _doc-rot_, the gap between a current development state and the outdated diagram documentation aiming to describe that state. This gives a hint that Mermaid has a tendency to provide diagrams that fit well into the software development domain, like flowcharts or sequence diagrams. Other text-to-chart software can have a different focus and produce different diagram types with the same general advantages for your workflow. The benefit of always having up-to-date charts published in the correct standardized look on even a large website is huge, in my view.
 - **Version control**: The chart definitions are made of text and as such can be versioned in an excellent way by Git.
 - **Well suited for AI**: Text-to-chart is a formal language, and AI agents can do a lot with it. They can read, write, and change a chart definition like any other text. A coding agent, for example, can analyze your code, document it with flowcharts or sequence diagrams, and update the charts when the code changes. As the result is text, you can review and correct it like code.
-- **Fast and lightweight delivery**: Sometimes the charts can be rendered as part of the build process of a static website on the server, which means users get the charts as quick and as lean as possible delivered to their web browsers, without the need to run JavaScript on the browser. This can be done with Mermaid and it makes sense in that case, because Mermaid charts do not offer options for interactive changes.
-- **Interaction**: When the charts are rendered by JavaScript on the browser client, as opposed to the server, you can have other advantages, like interactive charts, allowing to filter out certain visualization aspects to analyze the data. ECharts delivers charts this way.
+- **Fast and lightweight delivery**: Sometimes the charts can be rendered as part of the build process of a static website on the server, which means users get the charts delivered to their web browsers as quickly and as leanly as possible, without the need to run JavaScript in the browser. This can be done with Mermaid and it makes sense in that case, because Mermaid charts do not offer options for interactive changes.
+- **Interaction**: When the charts are rendered by JavaScript on the browser client, as opposed to the server, you can have other advantages, like interactive charts, allowing you to filter out certain visualization aspects to analyze the data. ECharts delivers charts this way.
 
 ## Could there be problems?
 
 There can be downsides.
 
-- **Syntax**: The syntax of text-to-chart, in this case the Mermaid-syntax, as simple as the maintainers are aiming to keep it, takes time to learn. I sometimes have to visit the Mermaid website to understand how to achieve certain results. Same comes true with code-to-chart in ECharts. There are certain building blocks which appear repeatedly, which helps a lot getting into the concepts, but the resulting charts can cover such a wide range of visualization variants that it's natural the code handling requires learning.
-- **Feedback loop**: When rendering the charts within the build process of a static website, the feedback cycle to see what chart is getting produced by processing your textual definition is slowed down, because every change of the chart definition requires a build step to get the chart results. To overcome this problem, Mermaid has a free online editor [mermaid.live](https://mermaid.live/) which you can use to set up diagrams and see immediately how your chart does look like. Once you have your desired result, you can copy your chart definition and paste it into the final location. ECharts is the same. Their online editor is [echarts.apache.org/examples/editor.html](https://echarts.apache.org/examples/editor.html).
-- **Software complexity**: Generating charts at build time or at run time is more complex than creating an image once and referencing that image in your website. You can be sure a web browser is able to visualize a .png image or a .jpg image 20 years into the future without the need for you to ever touch it. Generating charts on the other hand will touch your chart definition with every build or with every page view and will carry out computational tasks to translate your text into a graphic. Sure there are chances something might break and your users will end up seeing no chart at all. You have to have your software stack under control to keep this in a working state.
+- **Syntax**: The syntax of text-to-chart, in this case the Mermaid syntax, as simple as the maintainers are aiming to keep it, takes time to learn. I sometimes have to visit the Mermaid website to understand how to achieve certain results. The same is true for code-to-chart in ECharts. There are certain building blocks which appear repeatedly, which helps a lot in getting into the concepts, but the resulting charts can cover such a wide range of visualization variants that it's natural that the code handling requires learning.
+- **Feedback loop**: When rendering the charts within the build process of a static website, the feedback cycle to see what chart is getting produced by processing your textual definition is slowed down, because every change of the chart definition requires a build step to get the chart results. To overcome this problem, Mermaid has a free online editor, [mermaid.live](https://mermaid.live/), which you can use to set up diagrams and see immediately what your chart looks like. Once you have your desired result, you can copy your chart definition and paste it into the final location. ECharts is the same. Their online editor is [echarts.apache.org/examples/editor.html](https://echarts.apache.org/examples/editor.html).
+- **Software complexity**: Generating charts at build time or at run time is more complex than creating an image once and referencing that image in your website. You can be sure a web browser is able to visualize a .png image or a .jpg image 20 years into the future without the need for you to ever touch it. Generating charts, on the other hand, will touch your chart definition with every build or with every page view and will carry out computational tasks to translate your text into a graphic. Sure, there are chances something might break and your users will end up seeing no chart at all. You have to have your software stack under control to keep this in a working state.
 
 ## Mermaid
 
-Mermaid has its roots in creating _development charts_ from text, like flowcharts, sequence diagrams, and state diagrams. The mind map chart can as well be seen to be in this domain. A strength of Mermaid is the lean syntax for describing the charts, and Sveidqvist's intent to fight doc-rot is well addressed in my view. There are good ideas in Mermaid, but the actual execution could be more standardized. The different chart types sometimes appear to me as not generated by the same software but by different software stacks.
+Mermaid has its roots in creating _development charts_ from text, like flowcharts, sequence diagrams, and state diagrams. The mind map chart can also be seen to be in this domain. A strength of Mermaid is the lean syntax for describing the charts, and Sveidqvist's intent to fight doc-rot is well addressed in my view. There are good ideas in Mermaid, but the actual execution could be more standardized. The different chart types sometimes appear to me as not generated by the same software but by different software stacks.
 
-Mermaid supports class diagrams, but generating them directly from your code base with a different software might be more effective.
+Mermaid supports class diagrams, but generating them directly from your code base with different software might be more effective.
 
 ### Mermaid Flowchart
 
@@ -66,7 +66,7 @@ optionB["Option B"]
 The above chart definition will produce the following diagram, and the simplicity of the creation is a source of joy to me.
 
 ```mermaid
-figcaption A basic Mermaid-generated flowchart. I usually start with describing the flows between the nodes and then add a second block to describe how the nodes should be shaped.
+figcaption A basic Mermaid-generated flowchart. I usually start by describing the flows between the nodes and then add a second block to describe how the nodes should be shaped.
 
 alt A flowchart starting at a node "Start", flowing to a decision point "Decision", from where the flow can go further to either node "Option A" or "Option B"
 
@@ -85,7 +85,7 @@ The flowchart syntax is powerful and simple. It's basically nodes and edges to c
 
 ### Mermaid Radar Chart
 
-Mermaid does also have more _exotic_ chart types, like the radar or the Sankey.
+Mermaid also has more _exotic_ chart types, like the radar or the Sankey.
 
 ```mermaid
 figcaption A Mermaid-generated radar chart, made with a few lines of text
@@ -289,14 +289,14 @@ Wind,Electricity grid,289.366
 
 ### Mermaid Pie Chart
 
-Other examples are the xy chart or the pie chart. Those charts can be useful, but they are fairly simple and some might find they are not polished enough. The syntax isn't consistent either. The xy chart requires a title to be in double quotes to avoid having all spaces removed from the title text, while for the pie chart double quotes are supported, but the title would be better without quotes because the quotes are rendered into the diagram. Also, the titles of the two diagram types are rendered in different font sizes. Generally, font sizes vary across the different Mermaid chart types. At the beginning of this document I mentioned standardized output creation from text definitions is a benefit of text-to-chart, but it is not to 100% achieved in this case. It is a probably a minor complaint, depending on your context, but I expect these things to be aligned when using a charting software.
+Other examples are the xy chart or the pie chart. Those charts can be useful, but they are fairly simple, and some might find they are not polished enough. The syntax isn't consistent either. The xy chart requires a title to be in double quotes to avoid having all spaces removed from the title text, while for the pie chart double quotes are supported, but the title would be better without quotes because the quotes are rendered into the diagram. Also, the titles of the two diagram types are rendered in different font sizes. Generally, font sizes vary across the different Mermaid chart types. At the beginning of this document I mentioned that standardized output creation from text definitions is a benefit of text-to-chart, but it is not 100% achieved in this case. It is probably a minor complaint, depending on your context, but I expect these things to be aligned when using charting software.
 
 ```mermaid
 figcaption A simple pie chart generated by Mermaid
 
 pie
 
-title What Voldemort doesn't have?
+title What Voldemort doesn't have
 "Friends" : 2
 "Family" : 3
 "Nose" : 45
@@ -308,7 +308,7 @@ title What Voldemort doesn't have?
 ```mermaid
 pie
 
-title What Voldemort doesn't have?
+title What Voldemort doesn't have
 "Friends" : 2
 "Family" : 3
 "Nose" : 45
@@ -349,20 +349,20 @@ line "Cumulated over days" [40, 70, 91, 121, 155, 195, 233]
 
 ### Mermaid Chart Appearance
 
-The appearance of each Mermaid chart can be configured through a frontmatter configuration within the chart definition, see [<cite>Frontmatter config</cite>](https://mermaid.js.org/config/configuration.html#frontmatter-config) in the Mermaid documentation. In addition, a software developer can apply a custom styling to all diagrams by using a Mermaid config object and a theme CSS.
+The appearance of each Mermaid chart can be configured through a frontmatter configuration within the chart definition, see [<cite>Frontmatter config</cite>](https://mermaid.js.org/config/configuration.html#frontmatter-config) in the Mermaid documentation. In addition, a software developer can apply custom styling to all diagrams by using a Mermaid config object and a theme CSS.
 
-The application of styles to the diagrams is inconsistent, not well documented, and I didn't find it straight forward. For example, you can set the colors of the bars and lines for the xy chart in the Mermaid config object (which is JSON), but the background of the xy chart needs to be set via the theme CSS. At some point I refrained from doing my own styling and now I just use the default. Unfortunately that means I do not have a dark mode switch, because Mermaid is not supporting an automatic switch by reacting to system settings out of the box, and the font size of the data series legends is too tiny, but I have to accept that.
+The application of styles to the diagrams is inconsistent, not well documented, and I didn't find it straightforward. For example, you can set the colors of the bars and lines for the xy chart in the Mermaid config object (which is JSON), but the background of the xy chart needs to be set via the theme CSS. At some point I refrained from doing my own styling and now I just use the default. Unfortunately that means I do not have a dark mode switch, because Mermaid does not support an automatic switch by reacting to system settings out of the box, and the font size of the data series legends is too tiny, but I have to accept that.
 
-In the end, the limitations of Mermaid's general purpose charts made me watch out for other solutions and I came to ECharts.
+In the end, the limitations of Mermaid's general-purpose charts made me look out for other solutions and I came to ECharts.
 
 ### Update on December 30, 2026: Styling Mermaid got better
 
 Since I wrote the section above, [Mermaid 13](https://mermaid.js.org) was released, and I published version 1.0 of [<cite>markdown-it-mermaid-server</cite>](https://www.npmjs.com/package/markdown-it-mermaid-server), which makes use of it. The Mermaid charts on this page are now rendered with these versions, and most of my complaints about the appearance are solved:
 
 - **Dark mode**: The charts switch between light and dark mode together with the page. The generated SVGs read their colors from CSS custom properties, which means a few lines of CSS are enough to use the colors of the website. No theme CSS and no JavaScript on the browser client are needed.
-- **Background**: Most charts do not have a background any more. The one of the xy chart can be set to transparent with a CSS custom property, too.
+- **Background**: Most charts do not have a background anymore. The one of the xy chart can be set to transparent with a CSS custom property, too.
 - **Typeface**: The charts use the typeface of this blog. Mermaid can create a table with the letter widths of a font file, and uses it to size the shapes, so that the text fits.
-- **Font size**: The labels of the radar chart are not tiny any more. The size of the chart and its labels can be configured.
+- **Font size**: The labels of the radar chart are not tiny anymore. The size of the chart and its labels can be configured.
 - **Legend**: The xy chart has an automatically generated legend.
 
 The switch between light and dark mode is done with the CSS function [<cite>light-dark()</cite>](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark). It takes two colors, and the browser uses the first one in light mode and the second one in dark mode. For this to work, `color-scheme` has to announce that the page supports both. I define the text color `--write` and the background color `--canvas` of my website that way, and hand them over to Mermaid:
@@ -390,22 +390,22 @@ The SVG is generated only once, during the build, and does not contain a light a
 
 Builds got a lot simpler, too. They are faster, have fewer dependencies, and there is nothing to set up besides installing the plugin and Mermaid. You can update Mermaid at any time, without waiting for a new version of the plugin.
 
-It is still not perfect. Some diagram types have fixed colors, which need additional CSS to be legible in dark mode, and the font sizes vary between the chart types, unless you set them yourself. But I'm not limited to the default styles any more.
+It is still not perfect. Some diagram types have fixed colors, which need additional CSS to be legible in dark mode, and the font sizes vary between the chart types, unless you set them yourself. But I'm not limited to the default styles anymore.
 
 ## ECharts
 
-ECharts is a free and capable charting software under the Apache License 2.0. It covers general purpose charts in various flavours and can be used for specific charts that go well beyond of what I would expect to get from a charting software. The charts are rendered on the client and can be interactive in the sense that users are able to filter out certain data series to shift focus on other data series to better analyze the data.
+ECharts is a free and capable charting software under the Apache License 2.0. It covers general-purpose charts in various flavors and can be used for specific charts that go well beyond what I would expect to get from charting software. The charts are rendered on the client and can be interactive in the sense that users are able to filter out certain data series to shift focus on other data series to better analyze the data.
 
 I'm impressed by the [ECharts demo page](https://echarts.apache.org/examples/index.html).
 
-Other than Mermaid, ECharts does not rely on text to describe a chart. Instead the chart has to be defined with JavaScript. It's a steeper learning curve, but the concepts are well thought through, pretty flexible, and the resulting charts can be tailored to certain needs much better than with Mermaid. To directly jump in, let's pick up some chart types we rendered previously with Mermaid and do the same with ECharts.
+Unlike Mermaid, ECharts does not rely on text to describe a chart. Instead, the chart has to be defined with JavaScript. It's a steeper learning curve, but the concepts are well thought through, pretty flexible, and the resulting charts can be tailored to certain needs much better than with Mermaid. To directly jump in, let's pick up some chart types we rendered previously with Mermaid and do the same with ECharts.
 
 ### ECharts Pie Chart
 
 ```echarts
 const config = {
   title: {
-    text: 'What Voldemort doesn't have',
+    text: "What Voldemort doesn't have",
   },
   figcaption: `A simple pie chart rendered by ECharts.
   You will probably notice it's more interactive,
@@ -440,7 +440,7 @@ const config = {
 ```echarts
 const config = {
   title: {
-    text: 'What Voldemort doesn't have',
+    text: "What Voldemort doesn't have",
   },
   tooltip: {
     trigger: 'item'
@@ -847,7 +847,7 @@ const config = {
 +++ How to embed into Markdown
 
 ````markdown
-```charts
+```echarts
 const config = {
   tooltip: {
     trigger: "item",
@@ -1228,6 +1228,6 @@ const config = {
 
 ## Conclusion
 
-Mermaid works well and allows to be quick with charts that fit into the software development domain. Though it was possible to influence the styling of the diagrams, it was not straight-forward enough in my view so that I refrained from doing any custom styling for a long time. This has changed with Mermaid 13, see the [update on December 30, 2026](#update-on-december-30%2C-2026%3A-styling-mermaid-got-better). I enjoy getting a proper flowchart from a few lines of text and being able to change the chart with ease. This is a good example for the power of text-to-chart when the chart syntax fits its context.
+Mermaid works well and allows you to be quick with charts that fit into the software development domain. Though it was possible to influence the styling of the diagrams, it was not straightforward enough in my view, so I refrained from doing any custom styling for a long time. This has changed with Mermaid 13; see the [update on December 30, 2026](#update-on-december-30%2C-2026%3A-styling-mermaid-got-better). I enjoy getting a proper flowchart from a few lines of text and being able to change the chart with ease. This is a good example of the power of text-to-chart when the chart syntax fits its context.
 
-ECharts is my go-to choice for general purpose charts. The concepts are powerful yet simple enough, the results are beautiful, interactive, and can be styled to a certain look, including a dark-mode switch. The ECharts approach of enhancing accessibility by the automatic generation of aria-labels from the data shown is a smart move and a big plus on the feature list. I'm impressed of what is doable with this charting library.
+ECharts is my go-to choice for general-purpose charts. The concepts are powerful yet simple enough, the results are beautiful, interactive, and can be styled to a certain look, including a dark mode switch. The ECharts approach of enhancing accessibility by the automatic generation of aria-labels from the data shown is a smart move and a big plus on the feature list. I'm impressed by what is doable with this charting library.
