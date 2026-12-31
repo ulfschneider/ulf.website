@@ -1,4 +1,5 @@
 import feedPlugin from "@11ty/eleventy-plugin-rss"
+import { clearCache } from "cached-commit-date"
 import chalk from "chalk"
 import { execSync } from "node:child_process"
 
@@ -54,6 +55,7 @@ export default async function (eleventyConfig) {
           "******** eleventy before build event, configured in .eleventy.js config file"
         )
       )
+      clearCache() // to get the dates of new commits while serving
       prepareTailwind()
       resetAssets()
     }

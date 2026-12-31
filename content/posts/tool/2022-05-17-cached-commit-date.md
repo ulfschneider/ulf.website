@@ -1,12 +1,12 @@
 ---
 title: cached-commit-date
-abstract: A [npm package](https://www.npmjs.com/package/cached-commit-date) to get the date of the latest git commit of your files, for example to show when a post was modified.
+abstract: Show your readers when a post was last modified, without maintaining the date by hand. If the files of your website are in a git repository, this package gets the date of the latest commit for each of them, fast enough to do it for all pages in every build. An example for how to use it with 11ty is included in this document.
 tags:
   - tool
   - code
 ---
 
-[<cite>cached-commit-date</cite>](https://www.npmjs.com/package/cached-commit-date) is a npm package to get the date of the latest git commit of a file. This is useful for websites that are built from files in a git repository, for example with [11ty](https://www.11ty.dev), to show when a post was modified.
+[<cite>cached-commit-date</cite>](https://www.npmjs.com/package/cached-commit-date) is an npm package to get the date of the latest git commit of a file. This is useful for websites that are built from files in a git repository, for example with [11ty](https://www.11ty.dev), to show when a post was modified. I'm using it for this website, too.
 
 **New in version 1.0:** Getting the dates of many files is much faster, because the package reads the dates of all files in one go, instead of asking git for each file. For the more than 700 pages of this website, that takes less than a second instead of about a minute.
 

@@ -1,10 +1,8 @@
+import { commitDate } from "cached-commit-date"
 import dayjs from "dayjs"
-import { execSync } from "node:child_process"
 
 import { sortTags } from "../_11ty/collections.mjs"
 import site from "./site.mjs"
-
-const dateCache = new Map()
 
 export default {
   layout: (data) => {
@@ -91,34 +89,7 @@ export default {
   publishedDate: (data) => {
     return data.page.date
   },
-  modifiedDate: (data) => {
-    let date = dateCache.get(data.page.inputPath)
-    if (site.getGitCommitDates && !date) {
-      date = data.page.date
-
-      try {
-        console.log(`get git commit date for ${data.page.inputPath}`)
-        const lastUpdatedFromGit = execSync(
-          `git log -1 --format=%cd --date=iso -- ${data.page.inputPath}`
-        )
-          .toString()
-          .trim()
-        if (lastUpdatedFromGit) {
-          date = dayjs(lastUpdatedFromGit)
-        }
-      } catch (err) {
-        console.error(
-          `Failure getting last commit date of ${data.page.inputPath}`
-        )
-      }
-      dateCache.set(data.page.inputPath, date)
-    }
-    if (!date) {
-      return data.page.date
-    } else {
-      return date
-    }
-  },
+  modifiedDate: (data) => commitDate(data.page.inputPath) ?? data.page.date,
   published: (data) => dayjs(data.publishedDate).format("MMM D, YYYY"),
   modified: (data) => dayjs(data.modifiedDate).format("MMM D, YYYY"),
   search: (data) =>

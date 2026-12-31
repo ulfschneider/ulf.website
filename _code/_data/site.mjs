@@ -25,18 +25,6 @@ function useServiceWorker() {
   return true
 }
 
-function getGitCommitDates() {
-  if (process.env.GIT_COMMIT_DATES == "false") {
-    console.log(
-      chalk.yellow(
-        "Not getting git commit dates because of environment variable setting GIT_COMMIT_DATES=false"
-      )
-    )
-    return false
-  }
-  return true
-}
-
 export default {
   locale: "en",
   direction: "ltr",
@@ -49,7 +37,6 @@ export default {
   buildTime: buildTime,
   buildTimestamp: `${buildTimestamp}`,
   useServiceWorker: useServiceWorker(),
-  getGitCommitDates: getGitCommitDates(),
   cache: {
     name: "",
     ignore: undefined,
