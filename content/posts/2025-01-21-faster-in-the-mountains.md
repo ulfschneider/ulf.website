@@ -10,7 +10,7 @@ tags:
 <figure>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/SMSigREUtYo?si=5UFJxmNXeBqBUluD" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 <figcaption>SCHNELLER AM BERG mit diesen 3 Hinweisen! SCYENCE</figcaption>
-<figure>
+</figure>
 
 Summary:
 
