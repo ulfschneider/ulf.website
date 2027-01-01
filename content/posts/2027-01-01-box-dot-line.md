@@ -22,6 +22,20 @@ flowchart LR
 Shop --> Warehouse
 ```
 
++++ How to write it in Mermaid syntax
+
+<figure>
+
+```
+flowchart LR
+Shop --> Warehouse
+```
+
+<figcaption><code>--&gt;</code> is the arrow of a flowchart</figcaption>
+</figure>
+
++++
+
 Maybe the shop calls the warehouse. Or the shop gives data to the warehouse. It could be both, but it doesn't have to be: when the warehouse asks the shop for new orders every ten minutes, the warehouse is calling, and the data still flows from the shop to the warehouse.
 
 The person who made the diagram knows what the arrow means. Everybody else has to guess, and two people can look at the same diagram, agree on it, and have different systems in mind.
@@ -43,6 +57,20 @@ box-dot-line
 Shop ->* Warehouse : new orders
 ```
 
++++ How to write it in Mermaid syntax
+
+<figure>
+
+```
+box-dot-line
+Shop ->* Warehouse : new orders
+```
+
+<figcaption><code>-&gt;*</code> puts the dot at the warehouse</figcaption>
+</figure>
+
++++
+
 And this is the shop that sends them:
 
 ```mermaid
@@ -52,6 +80,20 @@ alt The dot is at the shop, the arrow points to the warehouse
 box-dot-line
 Shop *-> Warehouse : new orders
 ```
+
++++ How to write it in Mermaid syntax
+
+<figure>
+
+```
+box-dot-line
+Shop *-> Warehouse : new orders
+```
+
+<figcaption><code>*-&gt;</code> puts the dot at the shop</figcaption>
+</figure>
+
++++
 
 The data takes the same way in both diagrams, but these are two different systems. In the first one, the shop doesn't need to know that there is a warehouse. In the second one, it does, and it has to deal with a warehouse that doesn't answer.
 
@@ -81,7 +123,23 @@ Billing -- Bank
 Shop -- Warehouse
 ```
 
-Then you find out which data is exchanged:
++++ How to write it in Mermaid syntax
+
+<figure>
+
+```
+box-dot-line
+Shop -- Billing
+Billing -- Bank
+Shop -- Warehouse
+```
+
+<figcaption><code>--</code> is a plain line</figcaption>
+</figure>
+
++++
+
+Then you find out where the data goes:
 
 ```mermaid
 figcaption The data that flows between them
@@ -92,6 +150,22 @@ Shop -> Billing : order
 Billing <-> Bank : payment
 Shop -> Warehouse : new orders
 ```
+
++++ How to write it in Mermaid syntax
+
+<figure>
+
+```
+box-dot-line
+Shop -> Billing : order
+Billing <-> Bank : payment
+Shop -> Warehouse : new orders
+```
+
+<figcaption>Arrows, and the names of the data after the colon</figcaption>
+</figure>
+
++++
 
 And finally, who is calling, and in which order:
 
@@ -104,6 +178,22 @@ box-dot-line
 2: Billing *<-> Bank : payment
 3: Shop ->* Warehouse : new orders
 ```
+
++++ How to write it in Mermaid syntax
+
+<figure>
+
+```
+box-dot-line
+1: Shop *-> Billing : order
+2: Billing *<-> Bank : payment
+3: Shop ->* Warehouse : new orders
+```
+
+<figcaption>Dots for the callers, and numbers for the order</figcaption>
+</figure>
+
++++
 
 ## Which data comes first?
 
@@ -119,6 +209,20 @@ box-dot-line
 Billing *<->> Bank : payment
 ```
 
++++ How to write it in Mermaid syntax
+
+<figure>
+
+```
+box-dot-line
+Billing *<->> Bank : payment
+```
+
+<figcaption><code>&lt;-&gt;&gt;</code> points the double arrow to the bank</figcaption>
+</figure>
+
++++
+
 And here, the shop first reads what is in stock, and then sends its reservation to the warehouse:
 
 ```mermaid
@@ -129,24 +233,76 @@ box-dot-line
 Shop *<<-> Warehouse : stock
 ```
 
++++ How to write it in Mermaid syntax
+
+<figure>
+
+```
+box-dot-line
+Shop *<<-> Warehouse : stock
+```
+
+<figcaption><code>&lt;&lt;-&gt;</code> points the double arrow to the shop</figcaption>
+</figure>
+
++++
+
 As text, these are `Billing *<->> Bank : payment` and `Shop *<<-> Warehouse : stock`.
 
 The double arrow is only needed when the order matters. An arrow with a single head at both ends still says that data flows in both directions, and leaves the order open.
 
 ## From the whiteboard into text
 
-What you draw on a whiteboard is gone when somebody cleans it. That's why [<cite>box-dot-line</cite>](https://www.npmjs.com/package/box-dot-line) is now a plugin for Mermaid, which has become a standard for creating charts from text. The text for the last diagram looks like this:
+What you draw on a whiteboard is gone when somebody cleans it. That's why [<cite>box-dot-line</cite>](https://www.npmjs.com/package/box-dot-line) is now a plugin for Mermaid, which has become a standard for creating charts from text. This diagram uses the complete notation, with labels, numbers, and boxes within boxes:
+
+```mermaid
+figcaption An online shop, and the systems it works with
+alt The online shop contains a cart and a checkout. The cart calls the checkout with an order. The checkout calls the warehouse, receives the stock first, and then sends data. It calls the bank, sends the payment first, and then receives data. The reporting calls the online shop to get the sales. The warehouse and the supplier are connected by a plain line.
+
+box-dot-line TB
+shop["Online shop"] {
+  1: Cart *-> Checkout : order
+}
+2: Checkout *<<-> Warehouse : stock
+3: Checkout *<->> Bank : payment
+4: shop ->* Reporting : sales
+Warehouse -- Supplier
+```
+
++++ How to write it in Mermaid syntax
+
+<figure>
 
 ```
-box-dot-line
-1: Shop *-> Billing : order
-2: Billing *<-> Bank : payment
-3: Shop ->* Warehouse : new orders
+box-dot-line TB
+shop["Online shop"] {
+  1: Cart *-> Checkout : order
+}
+2: Checkout *<<-> Warehouse : stock
+3: Checkout *<->> Bank : payment
+4: shop ->* Reporting : sales
+Warehouse -- Supplier
 ```
+
+<figcaption><code>{…}</code> puts boxes into another box, and <code>["…"]</code> shows a text instead of the name</figcaption>
+</figure>
+
++++
 
 The text is nearly a drawing itself: `*` is the dot, and `->` is the arrow. Instead of `box-dot-line`, you can also start with the short form `bdl`.
 
 Building on Mermaid brings all the advantages I described in [<cite>Text-to-Chart</cite>](/2025-08-16-text-to-chart/). The diagram lives next to the code or the documentation, it has a history in Git, it follows the theme of your website, and an AI agent can read and change it. And if you use Mermaid already, there is no new tool to learn, only a few signs.
+
+## As a presentation
+
+If you prefer slides, this presentation is another way into the topic. It leads through the same ideas step by step, from the arrow that leaves everybody guessing to a complete diagram. You can also use it to explain box-dot-line to somebody else, for example to your team.
+
+I made the slides with [<cite>iA Presenter</cite>](/2023-12-28-ia-presenter/) and my theme [<cite>Plex</cite>](/tools/plex/).
+
+<figure>
+<iframe src="/assets/box-dot-line/" width="960" height="540" title="Presentation: box-dot-line" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+<figcaption>Click or tap the arrows on the slides to move through them, or <a href="/assets/box-dot-line/">open the presentation in the full window</a>.</figcaption>
+</figure>
 
 ## What it is not for
 

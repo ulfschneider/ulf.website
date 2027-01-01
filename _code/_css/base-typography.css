@@ -51,7 +51,8 @@
     @apply indent-0 sm:text-pretty;
   }
 
-  p + p {
+  p + p,
+  details + p {
     margin-block-start: var(--block-space, var(--flow-space));
   }
 

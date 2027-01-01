@@ -3,7 +3,14 @@ title: Serverless
 tags: code
 ---
 
-<a href="/assets/serverless/"><cite>Serverless</cite></a> is a brief presentation that compares the Serverless virtualization strategy with hardware servers, virtual machines, and [containers](/2023-06-13-docker-kubernetes/).
+<cite>Serverless</cite> is a brief presentation that compares the Serverless virtualization strategy with hardware servers, virtual machines, and [containers](/2023-06-13-docker-kubernetes/).
+
+This presentation shows the way from hardware servers to Serverless:
+
+<figure>
+<iframe src="/assets/serverless/" width="960" height="540" title="Presentation: Serverless" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+<figcaption>Click or tap the arrows on the slides to move through them, or <a href="/assets/serverless/">open the presentation in the full window</a>.</figcaption>
+</figure>
 
 ## ChatGPT Summary of the presentation
 

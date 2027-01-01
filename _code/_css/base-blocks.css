@@ -77,6 +77,14 @@
     }
   }
 
+  /* code with a caption: the figure has the margin, and not the code */
+  figure > pre {
+    margin-block: 0;
+  }
+  details figure:has(> pre) {
+    margin-block: var(--flow-md);
+  }
+
   .split.reverse figure {
     figcaption:first-child {
       margin-block: var(--caption-space) 0;
