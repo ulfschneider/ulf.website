@@ -20,7 +20,7 @@
     "@11ty/eleventy-plugin-rss": "^4.0.1",
     "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
     "@tailwindcss/cli": "^4.3.5",
-    "box-dot-line": "^0.1.0",
+    "box-dot-line": "^0.2.0",
     "cached-commit-date": "^1.0.0",
     "chalk": "^6.0.1",
     "dayjs": "^1.11.23",
