@@ -1,6 +1,7 @@
 import feedPlugin from "@11ty/eleventy-plugin-rss"
 import { clearCache } from "cached-commit-date"
 import chalk from "chalk"
+import liteYoutube from "eleventy-plugin-lite-youtube"
 import { execSync } from "node:child_process"
 
 import {
@@ -40,6 +41,7 @@ export default async function (eleventyConfig) {
   eleventyConfig.addLayoutAlias("gallery", "gallery.html")
   eleventyConfig.addLayoutAlias("about", "about.html")
   eleventyConfig.addPlugin(feedPlugin)
+  eleventyConfig.addPlugin(liteYoutube)
 
   configureAssets(eleventyConfig)
   configureImages(eleventyConfig)

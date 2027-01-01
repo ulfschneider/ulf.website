@@ -254,3 +254,9 @@
     }
   }
 }
+
+/* YouTube videos, as wide as other embeds. Not in a layer, because the styles of
+eleventy-plugin-lite-youtube are not in a layer, too, and would win otherwise. */
+lite-youtube {
+  max-width: 65ch; /* same as the Tailwind class max-w-prose */
+}
