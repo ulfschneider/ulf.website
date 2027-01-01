@@ -103,6 +103,44 @@ addEventListener("resize", throttle(maintainBackToTop))
 
 //keyboard navigation
 
+//the focused element needs the key for itself, e.g. to write text or to scroll a table
+function isKeyUsedByFocus(key) {
+  const focus = document.activeElement
+  if (!focus || focus == document.body) {
+    return false
+  }
+
+  if (focus.tagName == "INPUT") {
+    return !["submit", "button", "image", "reset", "hidden"].includes(
+      focus.type
+    )
+  }
+  if (
+    ["TEXTAREA", "SELECT", "AUDIO", "VIDEO"].includes(focus.tagName) ||
+    focus.isContentEditable
+  ) {
+    return true
+  }
+
+  return (
+    (key == "ArrowLeft" || key == "ArrowRight") && isWithinHorizontalScroll(focus)
+  )
+}
+
+//true also at the start and the end of the scrolling, to not leave the page by accident.
+//false when everything fits on the screen and there is nothing to scroll
+function isWithinHorizontalScroll(element) {
+  for (; element && element != document.body; element = element.parentElement) {
+    if (
+      element.scrollWidth > element.clientWidth &&
+      ["auto", "scroll"].includes(getComputedStyle(element).overflowX)
+    ) {
+      return true
+    }
+  }
+  return false
+}
+
 function registerKeyAction(key, callback) {
   registerKeyNav(key, "", callback)
 }
@@ -110,18 +148,7 @@ function registerKeyAction(key, callback) {
 function registerKeyNav(key, path, callback) {
   if (key && (path || callback)) {
     addEventListener("keydown", (event) => {
-      let focus = document.querySelector(":focus")
-      if (
-        focus &&
-        "INPUT" == focus.tagName &&
-        "submit" != focus.type &&
-        "button" != focus.type &&
-        "image" != focus.type &&
-        "reset" != focus.type &&
-        "hidden" != focus.type
-      ) {
-        return
-      } else if (focus && "TEXTAREA" == focus.tagName) {
+      if (isKeyUsedByFocus(event.key)) {
         return
       }
 
