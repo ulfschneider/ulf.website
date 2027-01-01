@@ -10,8 +10,10 @@
     > :last-child {
       margin-block-end: 0 !important;
     }
-    > ul,
-    > ol,
+    /* the markers are outside of the text. Lists without markers stay aligned with the text,
+    :where() keeps the specificity low enough for other list styles */
+    > ul:not(:where(.reset)),
+    > ol:not(:where(.reset)),
     > details > summary,
     > blockquote {
       @apply md:outdent-prose-measure;
