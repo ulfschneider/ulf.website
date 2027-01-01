@@ -29,6 +29,10 @@
     > li::before {
       @apply hidden;
     }
+    /* the number of results that are not in the list */
+    > li.more {
+      @apply meta border-t border-current;
+    }
     > li:hover,
     > li[aria-selected="true"] {
       @apply bg-active-button-canvas text-active-button-write;

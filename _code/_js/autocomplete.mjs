@@ -112,7 +112,41 @@ function updateSelection(element) {
   }
 }
 
-function renderSuggestions({ element, suggestions = [], onSelect }) {
+/*
+ * The last row of the list, when there are more suggestions than shown.
+ *
+ * It is not a suggestion, but can be selected like one to call onMore.
+ */
+function createMoreItem({ element, more, onMore }) {
+  const item = document.createElement("li")
+
+  item.classList.add("more")
+  item.textContent = `… ${more} more ${more === 1 ? "result" : "results"}`
+
+  /*
+   * Keep the input focused.
+   */
+  item.addEventListener("mousedown", (event) => {
+    event.preventDefault()
+  })
+
+  if (onMore) {
+    item.addEventListener("click", () => {
+      hideSuggestionWrapper(element)
+      onMore()
+    })
+  }
+
+  return item
+}
+
+function renderSuggestions({
+  element,
+  suggestions = [],
+  more = 0,
+  onSelect,
+  onMore
+}) {
   const state = getState(element)
 
   if (!state) return
@@ -122,6 +156,7 @@ function renderSuggestions({ element, suggestions = [], onSelect }) {
    *
    * Therefore an old selected index MUST NOT survive.
    */
+  suggestions = suggestions.filter(Boolean)
   state.suggestions = suggestions
   state.selectedIndex = -1
   state.resultVersion++
@@ -135,8 +170,6 @@ function renderSuggestions({ element, suggestions = [], onSelect }) {
   const fragment = document.createDocumentFragment()
 
   for (const suggestion of suggestions) {
-    if (!suggestion) continue
-
     const item = document.createElement("li")
     const key = extractSuggestKey(suggestion)
 
@@ -161,6 +194,10 @@ function renderSuggestions({ element, suggestions = [], onSelect }) {
     })
 
     fragment.appendChild(item)
+  }
+
+  if (more > 0) {
+    fragment.appendChild(createMoreItem({ element, more, onMore }))
   }
 
   /*
@@ -191,6 +228,15 @@ function getSelectedSuggestion(element) {
   }
 
   return state.suggestions[state.selectedIndex]
+}
+
+/*
+ * The row for more suggestions comes after all suggestions.
+ */
+function isMoreSelected(element) {
+  const state = getState(element)
+
+  return !!state && state.selectedIndex === state.suggestions.length
 }
 
 function moveSelection(element, direction) {
@@ -259,12 +305,12 @@ function throttle(func, waitMillis = WAIT_MILLIS) {
  * queryData must have this API:
  *
  *   async function queryData(value, signal) {
- *     return suggestions
+ *     return { suggestions, more }
  *   }
  *
- * It returns:
- *
- *   Promise<Array>
+ * suggestions is an array, and more is the number of
+ * suggestions that exist in addition to the array.
+ * It is possible to return only the array.
  */
 function createSuggestionFetcher(queryData, debounceMillis = WAIT_MILLIS) {
   let timer = null
@@ -367,7 +413,7 @@ function querySuggestions(element) {
 
   if (!state) return
 
-  state.fetcher.query(element.value, (error, suggestions) => {
+  state.fetcher.query(element.value, (error, result) => {
     const currentState = getState(element)
 
     if (!currentState) return
@@ -390,10 +436,16 @@ function querySuggestions(element) {
      * renderSuggestions() replaces both the data and
      * selection state atomically from our perspective.
      */
+    const { suggestions, more } = Array.isArray(result)
+      ? { suggestions: result }
+      : result
+
     renderSuggestions({
       element,
       suggestions,
-      onSelect: currentState.onSelect
+      more,
+      onSelect: currentState.onSelect,
+      onMore: currentState.onMore
     })
   })
 }
@@ -442,6 +494,19 @@ function handleKeyEvent({ element, event, threshold }) {
    * Enter selects the currently selected suggestion.
    */
   if (event.type === "keydown" && key === "Enter") {
+    if (isMoreSelected(element)) {
+      hideSuggestionWrapper(element)
+
+      if (state.onMore) {
+        event.preventDefault()
+        event.stopImmediatePropagation()
+
+        state.onMore()
+      }
+
+      return
+    }
+
     const selection = getSelectedSuggestion(element)
 
     if (selection !== undefined) {
@@ -533,7 +598,8 @@ function prepareElement({
   queryData,
   threshold,
   debounceMillis,
-  onSelect
+  onSelect,
+  onMore
 }) {
   /*
    * Don't initialize the same input twice.
@@ -580,6 +646,8 @@ function prepareElement({
     fetcher: null,
 
     onSelect,
+
+    onMore,
 
     reposition: null
   }
@@ -631,7 +699,8 @@ export function AutoComplete({
   queryData,
   threshold,
   debounceMillis,
-  onSelect
+  onSelect,
+  onMore
 }) {
   for (const element of document.querySelectorAll(selector)) {
     prepareElement({
@@ -639,7 +708,8 @@ export function AutoComplete({
       queryData,
       threshold,
       debounceMillis,
-      onSelect
+      onSelect,
+      onMore
     })
   }
 }

@@ -90,7 +90,10 @@
           throw new DOMException("Aborted", "AbortError")
         }
 
-        return suggestions
+        return {
+          suggestions,
+          more: search.results.length - results.length
+        }
       }
 
       function openPage(suggestion) {
@@ -139,7 +142,8 @@
             selector: "#{{id}} .search-query",
             queryData: suggestPages,
             threshold: 1,
-            onSelect: openPage
+            onSelect: openPage,
+            onMore: submitQuery
           })
         })
 
