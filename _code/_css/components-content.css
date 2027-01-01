@@ -87,8 +87,8 @@
       fill: var(--canvas);
     }
 
-    /* flowcharts with thin lines in a single color, the one of the text */
-    svg.mermaid-flowchart {
+    /* flowcharts and box-dot-line with thin lines in a single color, the one of the text */
+    svg:is(.mermaid-flowchart, .mermaid-box-dot-line) {
       --mermaid-nodeBorder: var(--write);
       --mermaid-strokeWidth: 1px;
 
@@ -97,7 +97,7 @@
         stroke-width: 2.5px;
       }
 
-      .cluster > rect {
+      :is(.cluster, .outer-box) > rect {
         stroke: var(--write);
       }
     }

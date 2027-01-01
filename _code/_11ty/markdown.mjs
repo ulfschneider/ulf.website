@@ -1,4 +1,5 @@
 import eleventySyntaxHighlightPlugin from "@11ty/eleventy-plugin-syntaxhighlight"
+import boxDotLine from "box-dot-line"
 import markdownItAnchor from "markdown-it-anchor"
 import markdownItAttrs from "markdown-it-attrs"
 import markdownItCollapsible from "markdown-it-collapsible"
@@ -97,6 +98,7 @@ export function configureMarkdown(eleventyConfig) {
         radar: { axisLabelFontSize: 16, legendFontSize: 16 }
       }
     })
+    await mermaid.registerPlugins([boxDotLine])
     await mermaid.preload({})
     mdLib.use(markdownItMermaidServer, { throwOnError: true })
 
