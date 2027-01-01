@@ -136,6 +136,17 @@
       @apply p-sm align-baseline break-normal;
     }
 
+    /* the text at the edges aligns with the text around the table,
+    except in colored cells, where it would touch the edge of the color */
+    :is(th, td):not([class*="bg-"]) {
+      &:first-child {
+        @apply ps-0;
+      }
+      &:last-child {
+        @apply pe-0;
+      }
+    }
+
     th {
       @apply font-bold flow-t;
     }
