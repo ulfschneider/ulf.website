@@ -1,7 +1,8 @@
 <div class="grid grid-cols-1 md:grid-cols-2 gap-y-lg md:gap-x-xl">
   {%- for topic in topics -%}
   <section>
-    <h3 class="mt-0 flow-b">{{topic.title}}</h3>
+    <h3 class="mt-0{% unless topic.intro %} flow-b{% endunless %}">{{topic.title}}</h3>
+    {%- if topic.intro -%} {{topic.intro | markdown }} {%- endif -%}
     <ul class="line-list flow">
       {%- for url in topic.urls -%} {% assign post = collections.livePosts |
       item_from_url: url %} {%- if post -%}

@@ -29,6 +29,7 @@ topics:
       - /2017-02-26-balanced-organization/
       - /2023-06-29-the-lost-interview/
   - title: Emil's drawings
+    intro: See [Emil's entire oeuvre](/gallery/emil-drawing/) in the gallery.
     urls:
       - /2025-07-28-tosbot/
       - /2021-10-22-a-smiling-unicorn-with-a-kite/
@@ -48,6 +49,7 @@ topics:
       - /2022-02-06-how-to-change-an-inner-tube/
       - /2025-04-20-fairlight-torque/
   - title: Tools
+    intro: Get a list of all tools at [tools](/blog/tool/).
     urls:
       - /tools/ia-writer-letter/
       - /tools/plex/
@@ -63,7 +65,14 @@ processed as Markdown, that HTML would go through Markdown a second time.
 An empty line ends an HTML block in Markdown, so code blocks would lose their
 indentation after the first empty line. That is why templateEngineOverride
 is set to liquid in the front matter.
-{%- endcomment -%}
+
+Each topic in the front matter can have an intro. It is optional, and can
+contain Markdown:
+
+- title: Web
+  intro: Notes about [accessibility](/blog/accessibility/) and more.
+  urls:
+  {%- endcomment -%}
 
 {% if collections.pinned.length > 0 %}
 
