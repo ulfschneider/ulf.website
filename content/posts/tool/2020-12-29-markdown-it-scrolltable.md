@@ -1,14 +1,16 @@
 ---
 title: markdown-it-scrolltable
+abstract: A markdown-it plugin that keeps wide tables readable on a phone. Visitors can scroll them sideways, with a finger or the keyboard, while the rest of the page stays in place.
 tags: 
   - tool
   - code
 ---
-[<cite>markdown-it-scrolltable</cite>](https://www.npmjs.com/package/markdown-it-scrolltable) is a [markdown-it](https://github.com/markdown-it/markdown-it) plugin to wrap any `<table>` into a `<div>` for horizontal scrolling on narrow screens. Without it, a wide table makes the whole page too wide on a phone. With it, only the table scrolls.
 
 [[toc]]
 
 ## Example
+
+[<cite>markdown-it-scrolltable</cite>](https://www.npmjs.com/package/markdown-it-scrolltable) is a [markdown-it](https://github.com/markdown-it/markdown-it) plugin to wrap any `<table>` into a `<div>` for horizontal scrolling on narrow screens. Without it, a wide table makes the whole page too wide on a phone. With it, only the table scrolls.
 
 The following Markdown table
 
@@ -22,20 +24,20 @@ will become
 
 ```html
 <div class="scroll-table" style="overflow-x:auto;" tabindex="0">
-<table>
-<thead>
-<tr>
-<th>Column</th>
-<th>Column</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Cell</td>
-<td>Cell</td>
-</tr>
-</tbody>
-</table>
+  <table>
+    <thead>
+      <tr>
+        <th>Column</th>
+        <th>Column</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Cell</td>
+        <td>Cell</td>
+      </tr>
+    </tbody>
+  </table>
 </div>
 ```
 
