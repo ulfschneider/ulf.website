@@ -1,14 +1,15 @@
 ---
-title: Who calls, and where does the data go?
-abstract: An arrow between two boxes can mean "A calls B" or "A gives data to B". Box-dot-line is a small notation that shows both in one diagram. You can draw it by hand, or write it as text and let [Mermaid](https://mermaid.js.org) draw it.
+title: box-dot-line
+abstract: |
+  Who calls, and where does the data go? Most diagrams leave that open, because an arrow between two boxes can mean "A calls B" or "A gives data to B". Box-dot-line (BDL) is a small notation that shows both in one diagram. The arrow shows where the data goes, and the dot shows who is calling.
+
+  To draw the notation by hand, all you need is a pen. To write it as text, use the plugin of the same name, [<cite>box-dot-line</cite>](https://www.npmjs.com/package/box-dot-line), and [Mermaid](https://mermaid.js.org) draws the diagram for you.
 tags:
   - tool
   - code
   - agile
 permalink: /tools/box-dot-line/
 ---
-
-[<cite>box-dot-line</cite>](https://www.npmjs.com/package/box-dot-line) is a Mermaid plugin to draw diagrams that show who is calling, and where the data goes.
 
 [[toc]]
 
@@ -143,13 +144,13 @@ box-dot-line
 3: Shop ->* Warehouse : new orders
 ```
 
-The text is nearly a drawing itself: `*` is the dot, and `->` is the arrow.
+The text is nearly a drawing itself: `*` is the dot, and `->` is the arrow. Instead of `box-dot-line`, you can also start with the short form `bdl`.
 
 Building on Mermaid brings all the advantages I described in [<cite>Text-to-Chart</cite>](/2025-08-16-text-to-chart/). The diagram lives next to the code or the documentation, it has a history in Git, it follows the theme of your website, and an AI agent can read and change it. And if you use Mermaid already, there is no new tool to learn, only a few signs.
 
 ## What it is not for
 
-Box-dot-line shows how the parts of a system work together. It doesn't show decisions, states, or long conversations between systems. Mermaid has flowcharts, state diagrams, and sequence diagrams for that.
+BDL shows how the parts of a system work together. It doesn't show decisions, states, or long conversations between systems. Mermaid has flowcharts, state diagrams, and sequence diagrams for that.
 
 And as it is a plugin, it has to be installed. Websites with a built-in Mermaid, like GitHub, can't draw it.
 
