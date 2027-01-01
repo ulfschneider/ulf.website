@@ -5,7 +5,7 @@ I build and share these tools. Highlighted:
   <h2>iA</h2>
   <ul class="line-list flow-sm">
   <li><a href="/tools/plex/">Plex</a></li>
-  <li><a href="/tools/ia-letter/">Letter</a></li>
+  <li><a href="/tools/ia-writer-letter/">Letter</a></li>
   </ul>
 </section>
 <section>

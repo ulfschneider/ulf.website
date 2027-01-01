@@ -49,7 +49,7 @@ topics:
       - /2025-04-20-fairlight-torque/
   - title: Tools
     urls:
-      - /tools/ia-letter/
+      - /tools/ia-writer-letter/
       - /tools/plex/
       - /tools/markdown-it-mermaid-server/
 ---

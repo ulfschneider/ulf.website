@@ -4,7 +4,7 @@ tags:
   - code
   - css
 ---
-While working on my [Letter template for iA Writer](/tools/ia-letter/), which is typically used to create print output, one of the improvements I had in mind was to ensure a page break would not create a split between a heading and its following text content. Modern CSS has the `break-after: avoid` property to target this problem, but WebKit, which iA Writer on Apple devices renders with, ignores it. Still, there is a solution:
+While working on my [Letter template for iA Writer](/tools/ia-writer-letter/), which is typically used to create print output, one of the improvements I had in mind was to ensure a page break would not create a split between a heading and its following text content. Modern CSS has the `break-after: avoid` property to target this problem, but WebKit, which iA Writer on Apple devices renders with, ignores it. Still, there is a solution:
 
 ```css
 h1, h2, h3, h4, h5, h6 {
