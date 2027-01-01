@@ -6,8 +6,8 @@
 <style>
 :root{
 --logo: ;
---logo-size: ;
---text-scale-intensity: ;
+--logo-size: 14;
+--text-scale-intensity: 1;
 --darkaccent1color: #fff;
 --lightaccent1color: #fff;
 --accent2: #43aa8b;
@@ -30,189 +30,124 @@
 </style>
 <link rel="stylesheet" href="engine/main.css">
 <link rel="stylesheet" href="theme/plex.css">
+<style>.reveal .pause-overlay .resume-button { display: none; }</style>
 <link rel="stylesheet" href="engine/katex/katex.min.css">
+<link rel="stylesheet" href="engine/billboard.min.css">
 </head>
-<body class="responsive ">
+<body class="responsive  ">
 <div class="reveal">
 <div class="slides">
 <section class="light cover-container responsive"  data-background-color="#2e3bff"style="--lightbackgroundcolor: #2e3bff;">
-<div class="header">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div> 
-<div class="layout-cover slide-contents"> 
- <div class="element-group">
-  <h1 id="dockerandkubernetes">Docker and Kubernetes</h1> 
-  <p>Feb 2024, Ulf Schneider</p>
- </div> 
-</div> 
-<div class="footnotes"></div> 
-<div class="footer">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div>
+
+      <div class="header"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
+      <div class="layout-cover slide-contents">
+        <div class="element-group"><h1 id="docker-and-kubernetes">Docker and Kubernetes</h1>
+<p>Feb 2024, Ulf Schneider</p></div>
+      </div>
+      <div class="footnotes"></div>
+      <div class="footer"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
+      
 </section>
 <section class="light title-container responsive"  data-background-color="#3b28ff"style="--lightbackgroundcolor: #3b28ff;">
-<div class="header">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div> 
-<div class="layout-title slide-contents"> 
- <div class="element-group">
-  <h2 id="▦▦▦">▦ ▦ ▦</h2> 
-  <h2 id="dockercontainers">Docker Containers</h2>
- </div> 
-</div> 
-<div class="footnotes"></div> 
-<div class="footer">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div>
+
+      <div class="header"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
+      <div class="layout-title slide-contents">
+        <div class="element-group"><h2 id="▦-▦-▦">▦ ▦ ▦</h2>
+<h2 id="docker-containers">Docker Containers</h2></div>
+      </div>
+      <div class="footnotes"></div>
+      <div class="footer"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
+      
 </section>
 <section class="light section-container responsive"  data-background-color="#4816ff"style="--lightbackgroundcolor: #4816ff;">
-<div class="header">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div> 
-<div class="layout-section slide-contents"> 
- <div class="element-group"> 
-  <h3 id="dockerallowstopackagesoftwareapplicationsintoimages">Docker allows to package software applications into images</h3> 
- </div> 
-</div> 
-<div class="footnotes"></div> 
-<div class="footer">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div>
+
+      <div class="header"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
+      <div class="layout-section slide-contents">
+        <div class="element-group">
+          <h3 id="docker-allows-to-package-software-applications-into-images">Docker allows to package software applications into images</h3>
+        </div>
+      </div>
+      <div class="footnotes"></div>
+      <div class="footer"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
 </section>
 <section class="light title-container responsive"  data-background-color="#5504ff"style="--lightbackgroundcolor: #5504ff;">
-<div class="header">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div> 
-<div class="layout-title slide-contents"> 
- <div class="element-group">
-  <h2 id="theimage">The image</h2>
- </div> 
-</div> 
-<div class="footnotes"></div> 
-<div class="footer">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div>
+
+      <div class="header"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
+      <div class="layout-title slide-contents">
+        <div class="element-group"><h2 id="the-image">The image</h2></div>
+      </div>
+      <div class="footnotes"></div>
+      <div class="footer"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
+      
 </section>
 <section class="light section-container responsive"  data-background-color="#6200ff"style="--lightbackgroundcolor: #6200ff;">
-<div class="header">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div> 
-<div class="layout-section slide-contents"> 
- <div class="element-group"> 
-  <h3 id="theimagehaseverythingtheapplicationneedstorun">The image has everything the application needs to run</h3> 
-  <p><code>code, runtime, libraries, settings, ...</code></p> 
- </div> 
-</div> 
-<div class="footnotes"></div> 
-<div class="footer">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div>
+
+      <div class="header"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
+      <div class="layout-section slide-contents">
+        <div class="element-group">
+          <h3 id="the-image-has-everything-the-application-needs-to-run">The image has everything the application needs to run</h3>
+<p><code>code, runtime, libraries, settings, ...</code></p>
+        </div>
+      </div>
+      <div class="footnotes"></div>
+      <div class="footer"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
 </section>
 <section class="light section-container responsive"  data-background-color="#6f00ff"style="--lightbackgroundcolor: #6f00ff;">
-<div class="header">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div> 
-<div class="layout-section slide-contents"> 
- <div class="element-group"> 
-  <h3 id="theimagecanbeuploadedtoaregistrypublicandprivateforreusee.g.hub.docker.com">The image can be uploaded to a registry (public and private) for reuse, e.g. <a href="https://hub.docker.com">hub.docker.com</a></h3> 
- </div> 
-</div> 
-<div class="footnotes"></div> 
-<div class="footer">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div>
+
+      <div class="header"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
+      <div class="layout-section slide-contents">
+        <div class="element-group">
+          <h3 id="the-image-can-be-uploaded-to-a-registry-public-and-private-for-reuse-eg-hubdockercom">The image can be uploaded to a registry (public and private) for reuse, e.g. <a href="https://hub.docker.com">hub.docker.com</a></h3>
+        </div>
+      </div>
+      <div class="footnotes"></div>
+      <div class="footer"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
 </section>
 <section class="light section-container responsive"  data-background-color="#7c00ff"style="--lightbackgroundcolor: #7c00ff;">
-<div class="header">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div> 
-<div class="layout-section slide-contents"> 
- <div class="element-group"> 
-  <h3 id="theimagecaneasilybesharedanddistributedacrossplatformslinuxwinmac">The image can easily be shared and distributed across platforms (Linux, Win, Mac)</h3> 
- </div> 
-</div> 
-<div class="footnotes"></div> 
-<div class="footer">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div>
+
+      <div class="header"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
+      <div class="layout-section slide-contents">
+        <div class="element-group">
+          <h3 id="the-image-can-easily-be-shared-and-distributed-across-platforms-linux-win-mac">The image can easily be shared and distributed across platforms (Linux, Win, Mac)</h3>
+        </div>
+      </div>
+      <div class="footnotes"></div>
+      <div class="footer"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
 </section>
 <section class="light section-container responsive"  data-background-color="#8b00ff"style="--lightbackgroundcolor: #8b00ff;">
-<div class="header">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div> 
-<div class="layout-section slide-contents"> 
- <div class="element-group"> 
-  <h3 id="arunninginstanceofanimageisacontainer">A running instance of an image is a container</h3> 
- </div> 
-</div> 
-<div class="footnotes"></div> 
-<div class="footer">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div>
+
+      <div class="header"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
+      <div class="layout-section slide-contents">
+        <div class="element-group">
+          <h3 id="a-running-instance-of-an-image-is-a-container">A running instance of an image is a container</h3>
+        </div>
+      </div>
+      <div class="footnotes"></div>
+      <div class="footer"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
 </section>
 <section class="light default-container responsive"  data-background-color="#9d00ff"style="--lightbackgroundcolor: #9d00ff;">
-<div class="header">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div> 
-<div class="layout-default slide-contents"> 
- <div class="element-group">
-  <h4 id="runawebserverwithadockertutorial">Run a web server with a Docker tutorial</h4> 
-  <ol> 
-   <li><code>docker run --rm -p 4230:80 docker/getting-started</code></li> 
-   <li>Point your browser to <a href="http://localhost:4230/">http://localhost:4230/</a></li> 
-  </ol>
- </div> 
-</div> 
-<div class="footnotes"></div> 
-<div class="footer">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div>
+
+      <div class="header"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
+      <div class="layout-default slide-contents">
+        <div  class="element-group"><h4 id="run-a-web-server-with-a-docker-tutorial">Run a web server with a Docker tutorial</h4>
+<ol>
+<li><code>docker run --rm -p 4230:80 docker/getting-started</code></li>
+<li>Point your browser to <a href="http://localhost:4230/">http://localhost:4230/</a></li>
+</ol></div>
+      </div>
+      <div class="footnotes"></div>
+      <div class="footer"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
+      
 </section>
-<section class="light default-container responsive"  data-background-color="#ae00ff"style="--lightbackgroundcolor: #ae00ff;">
+<section class="light grid-container responsive"  data-background-color="#ae00ff"style="--lightbackgroundcolor: #ae00ff;">
 <div class="header">
  <div class="leading"></div>
  <div class="middle"></div>
  <div class="trailing"></div>
 </div> 
-<div class="layout-default slide-contents media-grid"> 
+<div class="layout-grid {@{HAS_MEDIA_CLASSES}@} slide-contents grid-items-1 media-grid"> 
  <div class="element-group has-media has-media-last">
-  <h4 id="multiplecontainerscanbestartedfromasingleimage">Multiple containers can be started from a single image</h4> 
+  <h4 id="multiple-containers-can-be-started-from-a-single-image">Multiple containers can be started from a single image</h4> 
   <div class="single-image-wrapper">
    <figure class="">
     <img src="media/image-container.png" class=" size-contain position-center-center" />
@@ -228,58 +163,37 @@
 </div>
 </section>
 <section class="light section-container responsive"  data-background-color="#bf00fc"style="--lightbackgroundcolor: #bf00fc;">
-<div class="header">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div> 
-<div class="layout-section slide-contents"> 
- <div class="element-group"> 
-  <h3 id="containersrunondifferentplatformsbecauseofvirtualization">Containers run on different platforms because of virtualization</h3> 
- </div> 
-</div> 
-<div class="footnotes"></div> 
-<div class="footer">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div>
+
+      <div class="header"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
+      <div class="layout-section slide-contents">
+        <div class="element-group">
+          <h3 id="containers-run-on-different-platforms-because-of-virtualization">Containers run on different platforms because of virtualization</h3>
+        </div>
+      </div>
+      <div class="footnotes"></div>
+      <div class="footer"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
 </section>
 <section class="light section-container responsive"  data-background-color="#cc00f2"style="--lightbackgroundcolor: #cc00f2;">
-<div class="header">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div> 
-<div class="layout-section slide-contents"> 
- <div class="element-group"> 
-  <h3 id="virtualizationallowsasinglecomputertobedividedintomultiplevirtualcomputers">Virtualization allows a single computer to be divided into <em>multiple</em> virtual computers</h3> 
- </div> 
-</div> 
-<div class="footnotes"></div> 
-<div class="footer">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div>
+
+      <div class="header"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
+      <div class="layout-section slide-contents">
+        <div class="element-group">
+          <h3 id="virtualization-allows-a-single-computer-to-be-divided-into-multiple-virtual-computers">Virtualization allows a single computer to be divided into <em>multiple</em>	 virtual computers</h3>
+        </div>
+      </div>
+      <div class="footnotes"></div>
+      <div class="footer"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
 </section>
 <section class="light section-container responsive"  data-background-color="#d900e8"style="--lightbackgroundcolor: #d900e8;">
-<div class="header">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div> 
-<div class="layout-section slide-contents"> 
- <div class="element-group"> 
-  <h3 id="whatisthedifferenceofacontainerandavirtualmachine">What is the difference of a container and a virtual machine?</h3> 
- </div> 
-</div> 
-<div class="footnotes"></div> 
-<div class="footer">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div>
+
+      <div class="header"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
+      <div class="layout-section slide-contents">
+        <div class="element-group">
+          <h3 id="what-is-the-difference-of-a-container-and-a-virtual-machine">What is the difference of a container and a virtual machine?</h3>
+        </div>
+      </div>
+      <div class="footnotes"></div>
+      <div class="footer"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
 </section>
 <section class="light v-split-container responsive"  data-background-color="#e600de"style="--lightbackgroundcolor: #e600de;">
 <div class="header">
@@ -289,7 +203,7 @@
 </div> 
 <div class="layout-v-split slide-contents media-grid"> 
  <div class="element-group has-media has-media-last">
-  <h4 id="dockercontainersusethehostsoperatingsystem">Docker containers use the hosts operating system</h4> 
+  <h4 id="docker-containers-use-the-hosts-operating-system">Docker containers use the hosts operating system</h4> 
   <div class="single-image-wrapper">
    <figure class="">
     <img src="media/container.png" class=" size-contain position-center-center" />
@@ -297,7 +211,7 @@
   </div>
  </div> 
  <div class="element-group has-media has-media-last">
-  <h4 id="virtualmachinesbringtheirownoperatingsystem">Virtual machines bring their own operating system</h4> 
+  <h4 id="virtual-machines-bring-their-own-operating-system">Virtual machines bring their own operating system</h4> 
   <div class="single-image-wrapper">
    <figure class="">
     <img src="media/vm.png" class=" size-contain position-center-center" />
@@ -312,15 +226,15 @@
  <div class="trailing"></div>
 </div>
 </section>
-<section class="light default-container responsive"  data-background-color="#ed02cb"style="--lightbackgroundcolor: #ed02cb;">
+<section class="light grid-container responsive"  data-background-color="#ed02cb"style="--lightbackgroundcolor: #ed02cb;">
 <div class="header">
  <div class="leading"></div>
  <div class="middle"></div>
  <div class="trailing"></div>
 </div> 
-<div class="layout-default slide-contents media-grid"> 
+<div class="layout-grid {@{HAS_MEDIA_CLASSES}@} slide-contents grid-items-1 media-grid"> 
  <div class="element-group has-media has-media-last">
-  <h4 id="containersreusetheoskernel">Containers reuse the OS Kernel</h4> 
+  <h4 id="containers-reuse-the-os-kernel">Containers reuse the OS Kernel</h4> 
   <div class="single-image-wrapper">
    <figure class="">
     <img src="media/kernel.png" class=" size-contain position-center-center" />
@@ -336,40 +250,32 @@
 </div>
 </section>
 <section class="light default-container responsive"  data-background-color="#f504b8"style="--lightbackgroundcolor: #f504b8;">
-<div class="header">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div> 
-<div class="layout-default slide-contents"> 
- <div class="element-group">
-  <h4 id="comparedtoavmadockercontainer">Compared to a VM, a Docker container</h4> 
-  <ul> 
-   <li>needs much less cpu and memory</li> 
-   <li>is smaller in size (mb vs. gb)</li> 
-   <li>will startup much faster (sec vs. min)</li> 
-  </ul>
- </div> 
-</div> 
-<div class="footnotes"></div> 
-<div class="footer">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div>
+
+      <div class="header"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
+      <div class="layout-default slide-contents">
+        <div  class="element-group"><h4 id="compared-to-a-vm-a-docker-container">Compared to a VM, a Docker container</h4>
+<ul>
+<li>needs much less cpu and memory</li>
+<li>is smaller in size (mb vs. gb)</li>
+<li>will startup much faster (sec vs. min)</li>
+</ul></div>
+      </div>
+      <div class="footnotes"></div>
+      <div class="footer"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
+      
 </section>
-<section class="light full-image-container responsive"  data-background-color="#fd07a5"style="--lightbackgroundcolor: #fd07a5;">
+<section class="light grid-container responsive"  data-background-color="#fd07a5"style="--lightbackgroundcolor: #fd07a5;">
 <div class="header">
  <div class="leading"></div>
  <div class="middle"></div>
  <div class="trailing"></div>
 </div> 
-<div class="layout-full-image slide-contents media-grid"> 
- <div class="element-group has-media has-media-first has-media-last">
-  <div class="videoWrapper youtube" data-id="pg19Z8LL06w" onclick="iASpeaker.insertYouTubeIFrame(this);">
+<div class="layout-grid {@{HAS_MEDIA_CLASSES}@} slide-contents grid-items-1 media-grid"> 
+ <div class="videoWrapper youtube" data-id="pg19Z8LL06w" onclick="iASpeaker.insertYouTubeIFrame(this);">
+  <div class="single-image-wrapper">
    <img src="https://i.ytimg.com/vi/pg19Z8LL06w/sddefault.jpg" />
-   <div class="playButton"></div>
   </div>
+  <div class="playButton"></div>
  </div> 
 </div> 
 <div class="footnotes"></div> 
@@ -380,88 +286,59 @@
 </div>
 </section>
 <section class="light title-container responsive"  data-background-color="#ff138e"style="--lightbackgroundcolor: #ff138e;">
-<div class="header">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div> 
-<div class="layout-title slide-contents"> 
- <div class="element-group">
-  <h2 id="⎈">⎈</h2> 
-  <h2 id="kubernetes">Kubernetes</h2>
- </div> 
-</div> 
-<div class="footnotes"></div> 
-<div class="footer">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div>
+
+      <div class="header"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
+      <div class="layout-title slide-contents">
+        <div class="element-group"><h2 id="⎈">⎈</h2>
+<h2 id="kubernetes">Kubernetes</h2></div>
+      </div>
+      <div class="footnotes"></div>
+      <div class="footer"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
+      
 </section>
 <section class="light section-container responsive"  data-background-color="#ff2176"style="--lightbackgroundcolor: #ff2176;">
-<div class="header">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div> 
-<div class="layout-section slide-contents"> 
- <div class="element-group"> 
-  <h3 id="kubernetesisamanagementlayertoorchestratemanycontainers100sand1000s">Kubernetes is a management layer to orchestrate many containers (100s and 1000s)</h3> 
- </div> 
-</div> 
-<div class="footnotes"></div> 
-<div class="footer">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div>
+
+      <div class="header"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
+      <div class="layout-section slide-contents">
+        <div class="element-group">
+          <h3 id="kubernetes-is-a-management-layer-to-orchestrate-many-containers-100s-and-1000s">Kubernetes is a management layer to orchestrate many containers (100s and 1000s)</h3>
+        </div>
+      </div>
+      <div class="footnotes"></div>
+      <div class="footer"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
 </section>
 <section class="light section-container responsive"  data-background-color="#ff305e"style="--lightbackgroundcolor: #ff305e;">
-<div class="header">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div> 
-<div class="layout-section slide-contents"> 
- <div class="element-group"> 
-  <h3 id="⎈">⎈</h3> 
-  <h3 id="▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦▦">▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦</h3> 
- </div> 
-</div> 
-<div class="footnotes"></div> 
-<div class="footer">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div>
+
+      <div class="header"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
+      <div class="layout-section slide-contents">
+        <div class="element-group">
+          <h3 id="⎈">⎈</h3>
+<h3 id="▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦-▦">▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦</h3>
+        </div>
+      </div>
+      <div class="footnotes"></div>
+      <div class="footer"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
 </section>
 <section class="light section-container responsive"  data-background-color="#ff3d49"style="--lightbackgroundcolor: #ff3d49;">
-<div class="header">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div> 
-<div class="layout-section slide-contents"> 
- <div class="element-group"> 
-  <h3 id="youmightaswellreadandwritek8sinsteadofkubernetes">You might as well read and write K8s instead of Kubernetes</h3> 
- </div> 
-</div> 
-<div class="footnotes"></div> 
-<div class="footer">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div>
+
+      <div class="header"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
+      <div class="layout-section slide-contents">
+        <div class="element-group">
+          <h3 id="you-might-as-well-read-and-write-k8s-instead-of-kubernetes">You might as well read and write K8s instead of Kubernetes</h3>
+        </div>
+      </div>
+      <div class="footnotes"></div>
+      <div class="footer"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
 </section>
-<section class="light default-container responsive"  data-background-color="#ff4737"style="--lightbackgroundcolor: #ff4737;">
+<section class="light grid-container responsive"  data-background-color="#ff4737"style="--lightbackgroundcolor: #ff4737;">
 <div class="header">
  <div class="leading"></div>
  <div class="middle"></div>
  <div class="trailing"></div>
 </div> 
-<div class="layout-default slide-contents media-grid"> 
+<div class="layout-grid {@{HAS_MEDIA_CLASSES}@} slide-contents grid-items-1 media-grid"> 
  <div class="element-group has-media has-media-last">
-  <h4 id="howkubernetesandcontainersplaytogether">How Kubernetes and Containers play together</h4> 
+  <h4 id="how-kubernetes-and-containers-play-together">How Kubernetes and Containers play together</h4> 
   <div class="single-image-wrapper">
    <figure class="">
     <img src="media/image-container-kubernetes.png" class=" size-contain position-center-center" />
@@ -477,55 +354,40 @@
 </div>
 </section>
 <section class="light default-container responsive"  data-background-color="#ff5226"style="--lightbackgroundcolor: #ff5226;">
-<div class="header">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div> 
-<div class="layout-default slide-contents"> 
- <div class="element-group">
-  <h3 id="kubernetesprovidesforcontainerizedservices">Kubernetes provides for containerized services</h3> 
-  <ul> 
-   <li>high availability</li> 
-   <li>scalability</li> 
-   <li>disaster recovery</li> 
-  </ul>
- </div> 
-</div> 
-<div class="footnotes"></div> 
-<div class="footer">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div>
+
+      <div class="header"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
+      <div class="layout-default slide-contents">
+        <div  class="element-group"><h3 id="kubernetes-provides-for-containerized-services">Kubernetes provides for containerized services</h3>
+<ul>
+<li>high availability</li>
+<li>scalability</li>
+<li>disaster recovery</li>
+</ul></div>
+      </div>
+      <div class="footnotes"></div>
+      <div class="footer"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
+      
 </section>
 <section class="light section-container responsive"  data-background-color="#ff5d17"style="--lightbackgroundcolor: #ff5d17;">
-<div class="header">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div> 
-<div class="layout-section slide-contents"> 
- <div class="element-group"> 
-  <h3 id="acontainerinsideofkubernetesisapod">A container inside of Kubernetes is a <em>pod</em></h3> 
- </div> 
-</div> 
-<div class="footnotes"></div> 
-<div class="footer">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div>
+
+      <div class="header"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
+      <div class="layout-section slide-contents">
+        <div class="element-group">
+          <h3 id="a-container-inside-of-kubernetes-is-a-pod">A container inside of Kubernetes is a <em>pod</em></h3>
+        </div>
+      </div>
+      <div class="footnotes"></div>
+      <div class="footer"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
 </section>
-<section class="light default-container responsive"  data-background-color="#ff690f"style="--lightbackgroundcolor: #ff690f;">
+<section class="light grid-container responsive"  data-background-color="#ff690f"style="--lightbackgroundcolor: #ff690f;">
 <div class="header">
  <div class="leading"></div>
  <div class="middle"></div>
  <div class="trailing"></div>
 </div> 
-<div class="layout-default slide-contents media-grid"> 
+<div class="layout-grid {@{HAS_MEDIA_CLASSES}@} slide-contents grid-items-1 media-grid"> 
  <div class="element-group has-media has-media-last">
-  <h4 id="kubernetesclusterarchitecturesketch">Kubernetes cluster architecture sketch</h4> 
+  <h4 id="kubernetes-cluster-architecture-sketch">Kubernetes cluster architecture sketch</h4> 
   <div class="single-image-wrapper">
    <figure class="">
     <img src="media/kubernetes-architecture.png" class=" size-contain position-center-center" />
@@ -540,18 +402,18 @@
  <div class="trailing"></div>
 </div>
 </section>
-<section class="light full-image-container responsive"  data-background-color="#ff7607"style="--lightbackgroundcolor: #ff7607;">
+<section class="light grid-container responsive"  data-background-color="#ff7607"style="--lightbackgroundcolor: #ff7607;">
 <div class="header">
  <div class="leading"></div>
  <div class="middle"></div>
  <div class="trailing"></div>
 </div> 
-<div class="layout-full-image slide-contents media-grid"> 
- <div class="element-group has-media has-media-first has-media-last">
-  <div class="videoWrapper youtube" data-id="s_o8dwzRlu4" onclick="iASpeaker.insertYouTubeIFrame(this);">
+<div class="layout-grid {@{HAS_MEDIA_CLASSES}@} slide-contents grid-items-1 media-grid"> 
+ <div class="videoWrapper youtube" data-id="s_o8dwzRlu4" onclick="iASpeaker.insertYouTubeIFrame(this);">
+  <div class="single-image-wrapper">
    <img src="https://i.ytimg.com/vi/s_o8dwzRlu4/sddefault.jpg" />
-   <div class="playButton"></div>
   </div>
+  <div class="playButton"></div>
  </div> 
 </div> 
 <div class="footnotes"></div> 
@@ -562,29 +424,24 @@
 </div>
 </section>
 <section class="light cover-container responsive"  data-background-color="#ff8300"style="--lightbackgroundcolor: #ff8300;">
-<div class="header">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div> 
-<div class="layout-cover slide-contents"> 
- <div class="element-group">
-  <h1 id="⎈▦▦▦">⎈ ▦ ▦ ▦</h1> 
-  <h1 id="havefunwithcontainers">Have fun with containers!</h1>
- </div> 
-</div> 
-<div class="footnotes"></div> 
-<div class="footer">
- <div class="leading"></div>
- <div class="middle"></div>
- <div class="trailing"></div>
-</div>
+
+      <div class="header"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
+      <div class="layout-cover slide-contents">
+        <div class="element-group"><h1 id="⎈-▦-▦-▦">⎈ ▦ ▦ ▦</h1>
+<h1 id="have-fun-with-containers">Have fun with containers!</h1></div>
+      </div>
+      <div class="footnotes"></div>
+      <div class="footer"><div class="leading"></div><div class="middle"></div><div class="trailing"></div></div>
+      
 </section>
 </div>
 </div>
 <script src="engine/index.js"></script>
-<script src="engine/pptxgen.min.js"></script>
-<script src="engine/pfill.js"></script>
+<script src="engine/d3v4.min.js"></script>
+<script src="engine/billboard.min.js"></script>
+<script src="engine/infographics.js"></script>
+<script src="engine/highlight.min.js"></script>
+<script src="engine/katex/katex.min.js"></script>
 <script src="engine/published.js"></script>
 <script>
 Reveal.configure({

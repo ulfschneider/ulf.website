@@ -3446,6 +3446,7 @@
       isReady: () => w2,
       loadSlide: J.load.bind(J),
       unloadSlide: J.unload.bind(J),
+      stopEmbeddedContent: J.stopEmbeddedContent.bind(J),
       showPreview: De,
       hidePreview: ze,
       addEventListeners: Ae,
@@ -3679,8 +3680,10 @@
  // var import_katex = __toModule(require_katex());
   //var import_generate_graphs = require_generate_graphs();
   var BACKGROUND_IMAGES_LOADED = false;
+  var backgroundImagesGeneration = 0;
   var updateSection = (section) =>
     __async(void 0, null, function* () {
+      const generation = ++backgroundImagesGeneration;
       BACKGROUND_IMAGES_LOADED = false;
       const elements = document.getElementsByClassName('bg-image-copy');
       while (elements.length > 0) {
@@ -3691,6 +3694,7 @@
           (el) =>
             new Promise(function (resolve, reject) {
               const image = new Image();
+              delete el.dataset.backgroundImageFailed;
               image.addEventListener(
                 'load',
                 () => {
@@ -3701,6 +3705,11 @@
                 },
                 { once: true }
               );
+              image.addEventListener('error', () => {
+                el.dataset.backgroundImageFailed = 'true';
+                image.remove();
+                resolve();
+              }, { once: true });
               if (el.dataset.backgroundImage) {
                 image.src = el.dataset.backgroundImage;
                 image.classList.add('bg-image-copy');
@@ -3711,7 +3720,9 @@
             })
         )
       ).then(() => {
-        BACKGROUND_IMAGES_LOADED = true;
+        if (generation === backgroundImagesGeneration) {
+          BACKGROUND_IMAGES_LOADED = true;
+        }
       });
 
       section.querySelectorAll('span.math, span.inlinemath').forEach((span) => {
@@ -3782,6 +3793,9 @@
         preload.addEventListener('load', () => bgDiv.removeChild(preload));
       }
     }
+    const currentSlide = reveal_default.getCurrentSlide();
+    reveal_default.stopEmbeddedContent(currentSlide);
+    reveal_default.stopEmbeddedContent(reveal_default.getSlideBackground(currentSlide));
     document.querySelector('.backgrounds').innerHTML = '';
     document.querySelector('.slides').innerHTML = htmlString;
     reveal_default.sync();
@@ -3817,12 +3831,12 @@
     return JSON.stringify(images);
   };
 
-  var isFullyLoaded = () => {
+  var isFullyLoaded = (allowFailedImages = false) => {
     const documentIsReady = document.readyState === 'complete';
     const fontsAreLoaded = document.fonts.status === 'loaded';
-    const imagesAreLoaded = Array.from(document.querySelectorAll('img')).every((img) => img.complete && img.naturalHeight);
+    const imagesAreLoaded = Array.from(document.querySelectorAll('img')).every((img) => img.complete && (allowFailedImages || img.naturalHeight));
 
-    const videosAreLoaded = Array.from(document.querySelectorAll('video')).every((vid) => vid.readyState > 4);
+    const videosAreLoaded = Array.from(document.querySelectorAll('video')).every((vid) => vid.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA);
 
     var fitted = false;
     var firstSlideElement = document.querySelector('section');

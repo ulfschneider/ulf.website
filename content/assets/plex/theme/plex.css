@@ -296,3 +296,19 @@ section > :not([class*="layout-"]) h6,
         line-height: 1.4;
     }
 }
+
+/* Name and date on the title slide: smaller, and apart from the title.
+   Either above the title, or below the subtitle. iA Presenter can wrap title
+   and subtitle into a hgroup. Only for the first slide: the cover layout is
+   used for later slides, too. */
+.slides > section:first-of-type {
+    p.kicker:has(+ h1) {
+        font-size: .6em !important;
+        margin-bottom: 2.5em !important;
+    }
+    h1 + :is(h2, h3, h4, h5) + p,
+    hgroup:has(> h1 + :is(h2, h3, h4, h5)) + p {
+        font-size: .6em !important;
+        margin-top: 2.5em !important;
+    }
+}

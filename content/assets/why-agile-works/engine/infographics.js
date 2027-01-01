@@ -82,13 +82,16 @@ function setGraphStyles(jsonObj) {
 }
 
 
-function setAxisLabels(jsonObj, graphContainer, metadataContainer, isRotated) {
+function setAxisLabels(jsonObj, graphFig, graphContainer, metadataContainer, isRotated) {
+  const xLabelHTML = graphFig.getAttribute("data-x-label-html");
+  const yLabelHTML = graphFig.getAttribute("data-y-label-html");
   if (!isRotated) {
     if (jsonObj.axis.y?.label) {
       const yLabelDiv = document.createElement("div");
       yLabelDiv.className = "html-y-axis-label";
       const yLabelSpan = document.createElement("span");
-      yLabelSpan.textContent = jsonObj.axis.y.label;
+      if (yLabelHTML !== null) yLabelSpan.innerHTML = yLabelHTML;
+      else yLabelSpan.textContent = jsonObj.axis.y.label;
       yLabelDiv.appendChild(yLabelSpan);
       metadataContainer.appendChild(yLabelDiv);
     }
@@ -96,7 +99,8 @@ function setAxisLabels(jsonObj, graphContainer, metadataContainer, isRotated) {
       const xLabelDiv = document.createElement("div");
       xLabelDiv.className = "html-x-axis-label";
       const xLabelSpan = document.createElement("span");
-      xLabelSpan.textContent = jsonObj.axis.x.label;
+      if (xLabelHTML !== null) xLabelSpan.innerHTML = xLabelHTML;
+      else xLabelSpan.textContent = jsonObj.axis.x.label;
       xLabelDiv.appendChild(xLabelSpan);
       graphContainer.appendChild(xLabelDiv);
     }
@@ -105,7 +109,8 @@ function setAxisLabels(jsonObj, graphContainer, metadataContainer, isRotated) {
       const xLabelDiv = document.createElement("div");
       xLabelDiv.className = "html-x-axis-label";
       const xLabelSpan = document.createElement("span");
-      xLabelSpan.textContent = jsonObj.axis.y.label;
+      if (yLabelHTML !== null) xLabelSpan.innerHTML = yLabelHTML;
+      else xLabelSpan.textContent = jsonObj.axis.y.label;
       xLabelDiv.appendChild(xLabelSpan);
       graphContainer.appendChild(xLabelDiv);
     }
@@ -113,7 +118,8 @@ function setAxisLabels(jsonObj, graphContainer, metadataContainer, isRotated) {
       const yLabelDiv = document.createElement("div");
       yLabelDiv.className = "html-y-axis-label";
       const yLabelSpan = document.createElement("span");
-      yLabelSpan.textContent = jsonObj.axis.x.label;
+      if (xLabelHTML !== null) yLabelSpan.innerHTML = xLabelHTML;
+      else yLabelSpan.textContent = jsonObj.axis.x.label;
       yLabelDiv.appendChild(yLabelSpan);
       metadataContainer.appendChild(yLabelDiv);
     }
@@ -477,7 +483,7 @@ function generate_graphs(element) {
     var graphContainer = Object.assign(document.createElement("div"), { className: "graph-container" });
     var graphContent = Object.assign(document.createElement("div"), { className: "graph-content" });
     var metadataContainer = Object.assign(document.createElement("div"), { className: "metadata-container" });
-    var graphJson = graphFig.getAttribute("data-graph-json").replace(/'/g, '"');
+    var graphJson = graphFig.getAttribute("data-graph-json");
     var jsonObj = JSON.parse(graphJson);
     jsonObj = limitNumberOfSeries(jsonObj);
     var htmlLegend = graphWrapper.querySelector(".html-legend");
@@ -495,7 +501,7 @@ function generate_graphs(element) {
     addClasses(jsonObj, graphFig, graphContainer, isStacked, isRotated, isStep);
     setGraphToFit(jsonObj, isHandout);
     setGraphStyles(jsonObj);
-    setAxisLabels(jsonObj, graphContainer, metadataContainer, isRotated);
+    setAxisLabels(jsonObj, graphFig, graphContainer, metadataContainer, isRotated);
     setAxisTicks(jsonObj, isRotated, isHandout, graphContainer);
     setLegends(jsonObj, graphContainer, metadataContainer, graphContent, isBar, isStacked, isRotated, isLine, htmlLegend);
     setNumberOfYAxisTicksBasedOnData(jsonObj, isBar, isStacked, isLine, isRotated);
