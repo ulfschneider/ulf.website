@@ -242,7 +242,7 @@ Every now and then, I hear or read that 12-speed is unnecessary and 11-speed is 
   <caption>
     <strong>Gear steps of different cassettes</strong>
       <p>Color-coding for tooth-jumps:</p>
-      <ul class="reset"><li class="bg-green text-white inline-block mr-ryt-sm">1 tooth</li><li class="bg-blue text-white inline-block mr-ryt-sm">2 teeth</li><li class="bg-orange text-white inline-block mr-ryt-sm">3 teeth</li><li class="bg-purple text-white inline-block mr-ryt-sm">4 teeth</li><li class="bg-red text-white inline-block mr-ryt-sm">5 teeth</li>
+      <ul class="reset flex flex-wrap gap-sm"><li class="bg-green text-white">1 tooth</li><li class="bg-blue text-white">2 teeth</li><li class="bg-orange text-white">3 teeth</li><li class="bg-purple text-white">4 teeth</li><li class="bg-red text-white">5 teeth</li>
     </ul>
     <p>My current cassette is <span class="underline">SRAM 11-30 11-speed</span>.</p>
   </caption>

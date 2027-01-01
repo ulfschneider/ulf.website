@@ -50,7 +50,7 @@ polygon { stroke-width: 1px; }
     width="600"
     xmlns="http://www.w3.org/2000/svg"
     ></svg>
-    <div class="h-ryt-xl py-ryt" id="preview"></div>
+    <div class="h-xl py-base" id="preview"></div>
     <figcaption><cite>Web Color Wheel</cite> by <a href="http://arantius.com">Anthony Lieuallen</a>. View the source on <a href="https://github.com/arantius/web-color-wheel">GitHub</a>.</figcaption>
     </figure>
 <!-- https://github.com/gorhill/Javascript-Voronoi -->

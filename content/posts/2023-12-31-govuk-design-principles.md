@@ -9,7 +9,7 @@ The GOV.UK team made [beautiful posters](https://designnotes.blog.gov.uk/2019/09
 
 I find their principles insightful and truly design led. At first I thought I have favorites, like <em>Start with user needs</em>, <em>Do less</em>, and <em>This is for everyone</em>. But taking time looking at it, now I think each one plays a role to form a holistic space to guide behavior and decisions. I can imagine the team enjoyed working on the principles as well as building digital services. The work carried out by the GOV.UK design system team is outstanding in my view.
 
-<div class="sm:grid sm:grid-cols-2 sm:gap-x-ryt-xl">
+<div class="sm:grid sm:grid-cols-2 sm:gap-x-xl">
 <figure>
 <img src="/img/design/govuk-start-with-user-nees.jpeg">
 <figcaption>1. Start with user needs</figcaption>

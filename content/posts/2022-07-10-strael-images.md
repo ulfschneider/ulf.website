@@ -5,7 +5,7 @@ layout: image
 abstract: My Strael without its rider
 ---
 
-<div class="space-y-ryt-2xl my-ryt-2xl">
+<div class="flow-2xl my-2xl">
 <figure>
 <img src="/img/strael/strael-drive-side.jpg">
 </figure>
