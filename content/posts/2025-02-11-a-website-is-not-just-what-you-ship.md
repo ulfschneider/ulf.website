@@ -1,6 +1,7 @@
 ---
 title: A website isn't just what you ship
 tags: design
+bookmark: true
 ---
 
 > Ultimately, a website isn't just what you ship. It's about who you are – and who you become – on the way of shipping.
