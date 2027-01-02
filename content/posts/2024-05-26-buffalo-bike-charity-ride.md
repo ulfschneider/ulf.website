@@ -22,13 +22,13 @@ The cycling clubs from Paderborn, Borchen, Schloß Neuhaus and Rietberg met toda
 
 <figure>
 <img src="/img/journal/2024-05-26-slipstream-for-the-prag-ride.jpeg" alt="A group of riders in their dark blue Rad-Treff-Borchen jerseys standing with their bicycles in front of the Paderborn city hall">
-<figcaption>Prepare to start the ride at the Paderborn city hall<figcaption>
+<figcaption>Prepare to start the ride at the Paderborn city hall</figcaption>
 </figure>
 
 <figure>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/yJkaTPUA21U?si=p9Fl3tUN3oxvbdub" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 <figcaption>The riders of the RMC Schloß Neuhaus made a nice video with impressions of the ride from Paderborn to Warburg</figcaption>
-</fitgure>
+</figure>
 
 
 
