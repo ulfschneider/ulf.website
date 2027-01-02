@@ -3,6 +3,6 @@
 : <span id="m" class="oma"></span> {% include "copy.html" copyId: "copy-m" copyContentId: "m" %}
 {% endif %}
 {% if site.rss.url %}
-**[RSS]({{site.rss.url}}){type="application/rss+xml"}**
+**[RSS]({{site.rss.url}}){type="application/atom+xml"}**
 : {{site.rss.url}} {% include "copy.html" copyId: "rss" copyText: site.rss.url %}
 {% endif %}

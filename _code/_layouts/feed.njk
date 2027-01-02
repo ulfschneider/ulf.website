@@ -15,16 +15,20 @@ eleventyExcludeFromCollections: true
   </author>
   {%- for post in collections.rssPosts  %}
   {%- set absolutePostUrl %}{{site.origin}}{{ post.url | url }}{% endset %}
-  <entry>
-    <title>{{ post.data.title }}</title>
-    <link href="{{ absolutePostUrl }}" />
-    <updated>{{ post.data.modifiedDate | dateToRfc3339 }}</updated>
-    <id>{{ absolutePostUrl }}</id>
-    <content type="html">{{post.data.abstract | markdown | renderTransforms(post.data.page, site.origin)}} {{ post.content | renderTransforms(post.data.page, site.origin) }}
-    <hr/><p><strong><a href="{{absolutePostURL}}">{{ post.data.title }}</a></strong> appeared on <a href="{{site.origin}}">{{site.name}}</a>.</p>
+  {%- set footer %}
+    <hr/><p><strong><a href="{{absolutePostUrl}}">{{ post.data.title }}</a></strong> appeared on <a href="{{site.origin}}">{{site.name}}</a>.</p>
     {%- if site.ownership.email -%}
             <p><a href="mailto:{{site.ownership.email}}?body={{absolutePostUrl}}">Reply via email</a></p>
           {%- endif -%}
+  {% endset %}
+  <entry>
+    <title>{{ post.data.title }}</title>
+    <link href="{{ absolutePostUrl }}" />
+    <published>{{ post.date | dateToRfc3339 }}</published>
+    <updated>{{ post.data.modifiedDate | dateToRfc3339 }}</updated>
+    <id>{{ absolutePostUrl }}</id>
+    <content type="html">{{post.data.abstract | markdown | renderTransforms(post.data.page, site.origin)}} {{ post.content | renderTransforms(post.data.page, site.origin) }}
+    {{ footer | forceescape }}
     </content>
   </entry>
   {%- endfor %}
