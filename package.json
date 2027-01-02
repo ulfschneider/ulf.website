@@ -34,6 +34,7 @@
     "markdown-it-cooklang": "^0.4.0",
     "markdown-it-deflist": "^4.0.1",
     "markdown-it-emoji": "^3.1.1",
+    "markdown-it-fence-line": "^1.0.0",
     "markdown-it-fitvids": "^0.2.0",
     "markdown-it-footnote": "^4.2.0",
     "markdown-it-mark": "^4.0.0",

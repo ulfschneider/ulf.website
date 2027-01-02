@@ -7,6 +7,7 @@ import markdownItContainer from "markdown-it-container"
 import markdownItCooklang from "markdown-it-cooklang"
 import markdownItDeflist from "markdown-it-deflist"
 import { full as markdownItEmoji } from "markdown-it-emoji"
+import markdownItFenceLine from "markdown-it-fence-line"
 import markdownItFitVids from "markdown-it-fitvids"
 import markdownItFootnote from "markdown-it-footnote"
 import markdownItMark from "markdown-it-mark"
@@ -125,6 +126,12 @@ export function configureMarkdown(eleventyConfig) {
       cookware: {
         startWith: "+" //do not interfere with the #, which is used for tags in iA Writer
       }
+    })
+
+    // after all plugins that change the rendering of fences
+    mdLib.use(markdownItFenceLine, {
+      exclude: [""], // code blocks without a language
+      padZeros: true
     })
   })
 

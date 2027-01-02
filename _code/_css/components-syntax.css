@@ -16,6 +16,44 @@
     }
   }
 
+  /* line numbers: a column next to the code, which stays in place when the
+     code scrolls. Used instead of the stylesheet of
+     markdown-it-fence-line */
+  pre:has(> .line-numbers) {
+    display: grid;
+    /* the code starts at the indent, the column grows for long numbers */
+    grid-template-columns: minmax(var(--outdent-indent-space), auto) minmax(0, 1fr);
+
+    &::before {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+  }
+
+  /* same as for lists: the numbers are outside of the text, which keeps the
+     code and its language aligned with the text */
+  .content > pre:has(> .line-numbers),
+  .content > figure > pre:has(> .line-numbers) {
+    @apply md:outdent;
+
+    &::before {
+      @apply md:ms-(--outdent-indent-space);
+    }
+  }
+
+  .line-numbers {
+    justify-self: start;
+    padding-inline-end: var(--spacing-sm);
+    @apply text-end;
+  }
+
+  /* inline, and not block: each line keeps the height and the baseline of the
+     code, although the numbers are smaller */
+  .line-numbers::before {
+    content: attr(data-numbers);
+    @apply text-smaller whitespace-pre select-none;
+  }
+
   /* Token colors are defined in tokens.css as --syntax-*.
      The selectors are based on the PrismJS 1.29.0 default theme by Lea Verou
      and the PrismJS tomorrow theme. */
