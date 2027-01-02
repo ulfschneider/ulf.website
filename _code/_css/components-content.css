@@ -59,8 +59,9 @@
 
     /* One text style for all charts, and one for chart titles. Mermaid sets
     different ones per chart type, with id selectors, therefore !important.
-    markdown.mjs has the same sizes, to calculate the layout. */
-    svg :is(text, tspan, foreignObject *) {
+    markdown.mjs has the same sizes, to calculate the layout. Cynefin has no
+    setting for the sizes, its labels would be larger than their boxes. */
+    svg:where(:not(.mermaid-cynefin)) :is(text, tspan, foreignObject *) {
       font-size: 16px !important;
       font-weight: var(--font-weight-normal) !important;
     }
@@ -82,9 +83,10 @@
     }
 
     /* shapes with a fixed pale color, unreadable with light text */
-    :is([data-color-id], .mindmap-node)
+    :is([data-color-id], .mindmap-node, .mermaid-agentflow .node)
       > :is(rect, path, polygon, circle, ellipse):not([fill="none"]),
-    rect.actor,
+    .mermaid-er .node :is(rect, path):not([fill="none"]),
+    rect:is(.actor, [class^="activation"]),
     .branchLabelBkg {
       fill: var(--canvas);
     }
@@ -102,6 +104,11 @@
       :is(.cluster, .outer-box) > rect {
         stroke: var(--write);
       }
+    }
+
+    /* Venn: names of the sets have a fixed dark color */
+    .mermaid-venn .label {
+      fill: var(--write);
     }
 
     /* Gantt: dates in the same color as other text */

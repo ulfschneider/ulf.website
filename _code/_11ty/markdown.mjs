@@ -52,7 +52,7 @@ export function configureMarkdown(eleventyConfig) {
     mdLib.use(markdownItCollapsible)
     mdLib.use(markdownItTableOfContents, {
       listType: "ol",
-      includeLevel: [2, 3]
+      includeLevel: [2, 3, 4]
     })
     mdLib.use(markdownItTrimmer)
     mdLib.use(markdownItContainer)
@@ -64,6 +64,7 @@ export function configureMarkdown(eleventyConfig) {
     // to size the shapes. When the font files change, create the widths again:
     // npx mermaid font-table _code/_fonts/iAWriterQuattroS-Regular.woff2 --bold _code/_fonts/iAWriterQuattroS-Bold.woff2 --family "iA Writer Quattro" --ranges latin-ext -o _code/_11ty/mermaid-font.json
     mermaid.initialize({
+      theme: "auto", // colors for light and dark mode
       fontFamily: '"iA Writer Quattro", sans-serif',
       fontTables: [mermaidFont],
       // The same text sizes in all charts, to calculate the layout.
