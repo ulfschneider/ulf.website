@@ -53,3 +53,5 @@ The following alerts are available: [!NOTE] [!TIP] [!IMPORTANT] [!WARNING] [!CAU
 > Negative potential consequences of an action.
 
 I found this works well for a webpage, where you have full control of your styling, but in case your content is delivered through an RSS feed (it _should_), the resulting formatting is not ideal. E.g. there is no space between the icon and the title, the color of the icon does not adapt to the text color, and the rendering as a `div` might not help for reading, a `blockquote` would be better in my view for this case.
+
+That is why I made my own version of the plugin, which also looks good in RSS readers: [<cite>markdown-it-rss-friendly-github-alerts</cite>](/tools/markdown-it-rss-friendly-github-alerts/).
