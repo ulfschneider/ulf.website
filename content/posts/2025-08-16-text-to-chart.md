@@ -6,7 +6,7 @@ abstract: |
   Along the way I couldn't resist writing two markdown-it plugins, allowing you to integrate the charting solutions into your [Markdown](https://daringfireball.net/projects/markdown/syntax) writing:
 
   - [markdown-it-mermaid-server](https://www.npmjs.com/package/markdown-it-mermaid-server). **New in December 2026:** Unlike previous 0.* versions of the plugin, version 1.0 uses Mermaid 13 as a peer dependency, so you can update your Mermaid independently of the plugin version. Builds are a lot simpler and faster, with fewer dependencies, and the charts can follow the colors, the dark mode, and the typeface of your website.
-  - [markdown-it-responsive-echarts](https://www.npmjs.com/package/markdown-it-responsive-echarts).
+  - [markdown-it-responsive-echarts](https://www.npmjs.com/package/markdown-it-responsive-echarts). **New in January 2027:** Version 1.0 loads ECharts only once per page, and only when a visitor gets close to a chart. Syntax errors in a chart definition are found when the page is built, and you can update your ECharts independently of the plugin version.
 
 
   This document is my current state of learning the topic. All example charts are rendered by the mentioned plugins.
@@ -1224,6 +1224,14 @@ const config = {
 ````
 
 +++
+
+### Update on January 2, 2027: ECharts pages got lighter
+
+I published version 1.0 of [<cite>markdown-it-responsive-echarts</cite>](https://www.npmjs.com/package/markdown-it-responsive-echarts), and the ECharts on this page are now rendered with it. A few things work better behind the scenes:
+
+- **Loading**: ECharts is loaded only once per page, no matter how many charts the page has, and only when you get close to a chart. If you never scroll down to a chart, your browser does not load ECharts at all.
+- **Mistakes**: Syntax errors in a chart definition are found when the page is built, and reported with the line of the chart. Before, you only noticed them in the browser. Other mistakes, like a wrong option, still only show up there.
+- **ECharts version**: You can choose the version of ECharts with `npm install echarts`, and update it at any time, without waiting for a new version of the plugin. Without it, the newest version 6 is used.
 
 ## Conclusion
 

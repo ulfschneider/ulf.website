@@ -1,5 +1,6 @@
 //The look of the charts in markdown
 export default {
+  throwOnError: true, // stop the build for a broken chart
   defaults: {
     color: [
       "#007affa0",
@@ -98,11 +99,6 @@ export default {
         }
       },
       series: {
-        name: {
-          textStyle: {
-            color: "#c3c3c3"
-          }
-        },
         label: {
           textStyle: {
             color: "#c3c3c3"

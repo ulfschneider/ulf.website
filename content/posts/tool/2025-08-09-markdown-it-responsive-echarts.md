@@ -25,6 +25,17 @@ md.use(markdownItECharts)
 
 to render charts like the one below. 
 
+> [!WARNING]
+> Only use the plugin for Markdown you trust. A chart definition is not just data, it is JavaScript. The plugin puts it into your page, and it runs in the browser of everybody who visits the page.
+>
+> If you write the Markdown yourself, like in a blog, there is nothing to worry about. It becomes a problem when other people can write Markdown for your website, for example in comments, a forum, or a wiki. Instead of a chart, somebody could write code that reads what your visitors type, acts in the name of visitors who are logged in, or sends them to another website. The plugin doesn't check what the code does. For Markdown like that, leave the plugin out.
+
+Since version 1.0:
+
+- ECharts is loaded only once per page, and only when a visitor gets close to a chart.
+- Syntax errors in a chart are found when the page is built, and reported with the line of the chart.
+- You can choose the version of ECharts with `npm install echarts`. Without it, the newest version 6 is used.
+
 Visit the [plugin page](https://www.npmjs.com/package/markdown-it-responsive-echarts) to learn about the configuration options.
 
 ~~~echarts
@@ -37,7 +48,7 @@ for (var i = 0; i < 100; i++) {
   data2.push((Math.cos(i / 5) * (i / 5 - 10) + i / 6) * 5);
 }
 const config = {
-  figcaption: "An EChart rendered with markdown-it-interactive-echarts. The chart definition is taken from the ECharts example titled <a href='https://echarts.apache.org/examples/en/editor.html?c=bar-animation-delay'><cite>Bar Animation Delay</cite></a>.",
+  figcaption: "An EChart rendered with markdown-it-responsive-echarts. The chart definition is taken from the ECharts example titled <a href='https://echarts.apache.org/examples/en/editor.html?c=bar-animation-delay'><cite>Bar Animation Delay</cite></a>.",
   title: {
     text: 'Bar Animation Delay'
   },
@@ -113,7 +124,7 @@ for (var i = 0; i < 100; i++) {
 //your chart definition must be stored in an object named config
 //you cannot choose a different name
 const config = {
-  figcaption: "An EChart rendered with markdown-it-interactive-echarts. The chart definition is taken from the ECharts example titled <a href='https://echarts.apache.org/examples/en/editor.html?c=bar-animation-delay'><cite>Bar Animation Delay</cite></a>.",
+  figcaption: "An EChart rendered with markdown-it-responsive-echarts. The chart definition is taken from the ECharts example titled <a href='https://echarts.apache.org/examples/en/editor.html?c=bar-animation-delay'><cite>Bar Animation Delay</cite></a>.",
   title: {
     text: 'Bar Animation Delay'
   },
