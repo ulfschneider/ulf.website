@@ -6,5 +6,5 @@ tags: font
 ---
 <figure>
 <img src="/img/fonts/shake-typeface.jpg" alt="">
-<figcaption>Shake poster from <a href="https://writewithparkinsons.com">writewithparkinsons.com</figcaption>
+<figcaption>Shake poster from <a href="https://writewithparkinsons.com">writewithparkinsons.com</a></figcaption>
 </figure>

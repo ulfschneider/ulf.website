@@ -305,7 +305,7 @@ Please note that I only found the total weights of the Shimano cranksets for the
 <div class="hero">
 <table>
   <caption>
-    <strong>My shortlist of wheels</caption>
+    <strong>My shortlist of wheels</strong>
   </caption>
 <thead>
   <tr><th>Model</th><th>Weight</th><th>Rim depth</th><th>Internal width</th><th>Spokes front/rear</th><th>Hub</th><th>Ratchet freewheel</th><th>Hooked rim</th><th>Comment</th></tr>

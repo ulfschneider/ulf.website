@@ -7,7 +7,7 @@ That's crazy! [<cite>Lighthouse map</cite>](https://geodienst.github.io/lighthou
 
 > It asks the [Overpass API](https://www.overpass-api.de) for all elements with an `seamark:light:sequence` or `seamark:light:1:sequence` attribute, decodes these, and displays them as coloured circles on the map using Leaflet. It also tries to take the `seamark:light:range` and `seamark:light:colour` into account.
 >
-> <footer>The <a href="https://github.com/geodienst/lighthousemap">GitHub README of the project</a></foter>
+> <footer>The <a href="https://github.com/geodienst/lighthousemap">GitHub README of the project</a></footer>
 
 It's provided by [Geodienst](https://www.geodienst.xyz/index.html), which belongs to the Center of Information Technology of the University of Groningen.
 

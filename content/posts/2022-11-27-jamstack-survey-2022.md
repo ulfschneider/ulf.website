@@ -7,7 +7,7 @@ Interesting results of the [<cite>2022 Jamstack survey</cite>](https://jamstack.
 
 > If you’re looking for interactivity with high performance and a low resource footprint, such as if your user base is primarily mobile, you might want to look at Astro or Sveltekit.
 >
-> <footer>Part of the conclusion of the Jamstack 2022 Survey
+> <footer>Part of the conclusion of the Jamstack 2022 Survey</footer>
 
 [Astro](https://astro.build) is something I've been interested in for some time. This is a nudge. I also find noticeable:
 

@@ -65,9 +65,9 @@ To settle on a somewhat lengthy and not super-elegant description, for now, I'd 
 
 I'm referring often to Netlify in this text. I think that's because Netlify is at the heart of the Jamstack and they are heavily pushing the topic in a direction that makes sense to me (static rendering first, keeping things simple, atomic and immutable deploys).
 
-[^rendering]: [<cite>Rendering on the Web](https://web.dev/rendering-on-the-web/) by Jason Miller and Addy Osmani, updated August 18, 2022
+[^rendering]: [<cite>Rendering on the Web</cite>](https://web.dev/rendering-on-the-web/) by Jason Miller and Addy Osmani, updated August 18, 2022
 
-[^growing-up]: [<cite>Jamstack growing up](https://noti.st/philhawksworth/5Zh3rm/jamstack-growing-up), Phil Hawksworth at Jamstack Toronto, June 2021
+[^growing-up]: [<cite>Jamstack growing up</cite>](https://noti.st/philhawksworth/5Zh3rm/jamstack-growing-up), Phil Hawksworth at Jamstack Toronto, June 2021
 
 [^intersection-observer]: Use the [<cite>Intersection Observer API</cite>](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API) to load the comments only when the user scrolls to that area of the page where the comments reside.
 

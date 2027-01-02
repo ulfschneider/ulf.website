@@ -277,7 +277,7 @@ I'm posting a timeline of images here to document the progress.
 <figcaption>Mar 12, 2021: I cannot believe it, today we moved into the house. After the movers went into their weekend while wishing us the best, we bought some sushi from our preferred sushi cook Hakan (strongly recommended) and enjoyed just being there.</figcaption>
 <figure class="rg:split">
 <img src="/img/house/IMG_0461.jpg">
-<figcaption>👌😊 I will have my own dedicated office-space. I cannot tell how much I was looking forward to this.</figure>
+<figcaption>👌😊 I will have my own dedicated office-space. I cannot tell how much I was looking forward to this.</figcaption></figure>
 <figure class="rg:split">
 </figure>
 <figure class="rg:split">
@@ -293,7 +293,7 @@ I'm posting a timeline of images here to document the progress.
 ## Green rooftops
 
 <figure>
-<figcaption>May 27, 2021: Our two flat rooftops have been prepared to become green. See the growth process at <em><a href="/2021-05-27-sedum-sprouts/">The green rooftop</a><em></figcaption>
+<figcaption>May 27, 2021: Our two flat rooftops have been prepared to become green. See the growth process at <em><a href="/2021-05-27-sedum-sprouts/">The green rooftop</a></em></figcaption>
 <img src="/img/journal/2021-05-27-sedum-sprouts.jpg">
 </figure>
 

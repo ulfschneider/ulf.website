@@ -43,7 +43,7 @@ updated: 2022-03-07
 		<img src="/img/journal/IMG_1735.jpg" class="w-100" alt="">
 		<figcaption>Hair drying</figcaption>
 	</figure></dd>
-	<dt>6 Mar 2022</td>
+	<dt>6 Mar 2022</dt>
 	<dd>
 	<p class="fs-3">
 	🏆

@@ -12,7 +12,7 @@ This Sunday morning ride started out misty but became so wet that sometimes I co
 <img src="/img/strael/IMG_5762.jpg" alt="A green rape field after flowering with a gray and deep fog. A telephone line with three high masts is visible.">
 </figure>
 
-</figure>
+<figure>
 <img src="/img/strael/IMG_5763.jpg" alt="The intersection of a paved country lane with a small wood on the left and a telephone line on the right, in the middle of a green field of rape.">
 </figure>
 

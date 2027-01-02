@@ -19,4 +19,4 @@ Ask yourself:
 >   provided a detailed plan is in place to respond to the change, and it is followed precisely
 > 
 > That is, while the items on the left sound nice in theory, we’re an enterprise company, and there’s no way we’re letting go of the items on the right.
-> <footer><cite><a href="https://www.halfarsedagilemanifesto.org">Manifesto for Half-Arsed Agile Software Development</cite></a>, by <a href="https://www.kerrybuckley.org">Kerry Buckley</a></footer>
+> <footer><cite><a href="https://www.halfarsedagilemanifesto.org">Manifesto for Half-Arsed Agile Software Development</a></cite>, by <a href="https://www.kerrybuckley.org">Kerry Buckley</a></footer>

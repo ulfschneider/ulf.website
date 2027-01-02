@@ -37,7 +37,7 @@ body {
 
 ## The solution
 
-The solution requires a little bit more code, but it is worth it to reach way more users. Credits go to Dave Rupert for his [<cite>quick light-dark() experiment<cite>](https://daverupert.com/2024/05/light-dark-experiment/)!
+The solution requires a little bit more code, but it is worth it to reach way more users. Credits go to Dave Rupert for his [<cite>quick light-dark() experiment</cite>](https://daverupert.com/2024/05/light-dark-experiment/)!
 
 First, set the colors to be used when `light-dark()` is not supported:
 
