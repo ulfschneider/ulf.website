@@ -8,7 +8,6 @@ tags:
   - tool
   - code
   - agile
-permalink: /tools/box-dot-line/
 ---
 
 [[toc]]
