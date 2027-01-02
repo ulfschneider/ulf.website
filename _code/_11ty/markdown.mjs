@@ -47,7 +47,7 @@ export function configureMarkdown(eleventyConfig) {
     mdLib.disable("code")
     mdLib.use(markdownItDeflist)
     mdLib.use(markdownItMark)
-    mdLib.use(markdownItRSSFriendlyGitHubAlerts)
+    mdLib.use(markdownItRSSFriendlyGitHubAlerts, { eleventyConfig })
     mdLib.use(markdownItAnchor)
     mdLib.use(markdownItCollapsible)
     mdLib.use(markdownItTableOfContents, {
@@ -58,7 +58,7 @@ export function configureMarkdown(eleventyConfig) {
     mdLib.use(markdownItContainer)
     mdLib.use(markdownItEmoji)
     mdLib.use(markdownItMathjax)
-    mdLib.use(markdownItScrolltable)
+    mdLib.use(markdownItScrolltable, { eleventyConfig })
 
     // Use the font of the blog in charts. Mermaid needs the widths of the letters
     // to size the shapes. When the font files change, create the widths again:
@@ -102,9 +102,9 @@ export function configureMarkdown(eleventyConfig) {
     })
     await mermaid.registerPlugins([boxDotLine])
     await mermaid.preload({})
-    mdLib.use(markdownItMermaidServer, { throwOnError: true })
+    mdLib.use(markdownItMermaidServer, { throwOnError: true, eleventyConfig })
 
-    mdLib.use(markdownItEcharts, echartsOptions)
+    mdLib.use(markdownItEcharts, { ...echartsOptions, eleventyConfig })
 
     mdLib.use(markdownItFootnote)
     //customizing how footnote captions appear in the text
@@ -121,6 +121,7 @@ export function configureMarkdown(eleventyConfig) {
 
     mdLib.use(markdownItAttrs)
     mdLib.use(markdownItFitVids, {
+      eleventyConfig,
       applyStyle: " width:65ch;" // same as the Tailwind class max-w-prose
     })
     mdLib.use(markdownItCooklang, {
@@ -131,6 +132,7 @@ export function configureMarkdown(eleventyConfig) {
 
     // after all plugins that change the rendering of fences
     mdLib.use(markdownItFenceLine, {
+      eleventyConfig,
       exclude: [""], // code blocks without a language
       padZeros: true
     })
