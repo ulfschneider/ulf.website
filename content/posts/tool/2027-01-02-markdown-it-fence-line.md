@@ -45,7 +45,7 @@ All numbers are in the attribute `data-numbers`, separated by line breaks, and C
 - **Free choice of the highlighter**: All it takes is a `<pre>` with a `<code>` inside. I tested it with [highlight.js](https://highlightjs.org), [Prism](https://prismjs.com), and [Shiki](https://shiki.style). This website uses Prism. You can change the highlighter later, and the line numbers stay the same.
 - **Only the code is copied**: The numbers are not part of the text. They don't show up in copied code or in a search index, and screen readers skip them.
 - **Long lines scroll**: The numbers stay in place while the code scrolls.
-- **No JavaScript in the browser**: The numbers are added when the Markdown is converted to HTML.
+- **No JavaScript in the browser**: The numbers are added when the Markdown is converted to HTML during build time.
 
 ## Install
 
@@ -84,7 +84,7 @@ export default function (eleventyConfig) {
 and add the stylesheet to your page template:
 
 ```html
-<link rel="stylesheet" href="/css/line-numbers.css">
+<link rel="stylesheet" href="/css/line-numbers.css" />
 ```
 
 You can also write the CSS yourself. This website does that, to place the numbers outside of the text, like the numbers of a list. The README explains [which rules you need](https://github.com/ulfschneider/markdown-it-fence-line#use-your-own-stylesheet).
@@ -93,12 +93,12 @@ You can also write the CSS yourself. This website does that, to place the number
 
 A single line has no number, because there is nothing to count. To switch off the numbers for a longer code block, write `no-line-numbers`, or the short form `nln`, after the language:
 
-~~~markdown
+````markdown
 ```js nln
 const a = 1
 const b = 2
 ```
-~~~
+````
 
 and get the code without numbers:
 
@@ -106,6 +106,28 @@ and get the code without numbers:
 const a = 1
 const b = 2
 ```
+
+## Start with another number
+
+When you show a part of a longer file, the numbers can match the lines of that file. Write `start=` with the number of the first line after the language:
+
+````markdown
+```js start=40
+function add(a, b) {
+  return a + b
+}
+```
+````
+
+and get the code with these numbers:
+
+```js start=40
+function add(a, b) {
+  return a + b
+}
+```
+
+## Options
 
 For all code blocks, there are three options. These are the default values:
 
