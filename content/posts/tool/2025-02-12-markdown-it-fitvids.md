@@ -67,13 +67,25 @@ But this rule gives the same shape to every iframe. An old film gets black bars 
 
 The right shape is in the `width` and `height` of each iframe. Browsers use them for images and videos, but not for iframes. The plugin reads them while your Markdown is converted, and writes them into the `style` attribute.
 
+## Small and without dependencies
+
+The plugin is a single package of less than 20 KB, and installs nothing else. Earlier versions needed [cheerio](https://cheerio.js.org) to read the HTML, which brought 22 more packages with it:
+
+| | Version 0.2 | Since version 1.0 |
+| --- | --- | --- |
+| Installed packages | 24 | 1 |
+| Files | 1216 | 5 |
+| Size | 6.1 MB | less than 20 KB |
+
+That means faster installs, and no updates or security warnings because of packages I never chose myself.
+
 ## Install
 
 ```sh
 npm install markdown-it-fitvids
 ```
 
-The plugin requires Node.js 20 or later and has no dependencies.
+The plugin requires Node.js 20 or later.
 
 ## Use
 
@@ -108,5 +120,22 @@ By default, a video gets smaller on a narrow screen, but never larger than its `
 ```js
 md.use(markdownItFitVids, { applyStyle: "width:100%;" })
 ```
+
+## Your own video files
+
+The plugin also changes `<video>` elements, for videos that are on your own website. Give them a preview image with the attribute `poster`:
+
+```html
+<video src="/videos/ride.mp4" poster="/videos/ride.jpg" width="480" height="848" controls></video>
+```
+
+- **Without a `poster`, the video can be blank** until somebody starts it. Every browser decides for itself what to show. Some load the first frame, others, like Safari on the iPhone, often show nothing, to save data.
+- **The `poster` belongs to the `<video>`.** If you use `<source>` elements inside of it, don't put it there, because browsers ignore it.
+- **Use an image with the same proportions as the video.** Otherwise there are empty areas next to it. A JPG in the size of the video is enough.
+- **Set `width` and `height`.** With them, the plugin can set the aspect ratio, and the browser keeps the space free. The text below doesn't jump when the image or the video is loaded.
+
+The plugin doesn't create the image, and leaves the `poster` as it is. Embedded videos, like those from YouTube and Vimeo, bring their own preview image.
+
+I made the mistake with the `<source>` myself, in [<cite>Riding with the RMC</cite>](/2025-09-18-riding-with-the-rmc/). Now the video there has its preview image.
 
 Visit the [plugin page](https://www.npmjs.com/package/markdown-it-fitvids) to learn about all options, and how to use your own CSS.
