@@ -26,10 +26,12 @@ Shop --> Warehouse
 
 <figure>
 
-```
+````markdown
+```mermaid
 flowchart LR
 Shop --> Warehouse
 ```
+````
 
 <figcaption><code>--&gt;</code> is the arrow of a flowchart</figcaption>
 </figure>
@@ -61,10 +63,12 @@ Shop ->* Warehouse : new orders
 
 <figure>
 
-```
+````markdown
+```mermaid
 box-dot-line
 Shop ->* Warehouse : new orders
 ```
+````
 
 <figcaption><code>-&gt;*</code> puts the dot at the warehouse</figcaption>
 </figure>
@@ -85,10 +89,12 @@ Shop *-> Warehouse : new orders
 
 <figure>
 
-```
+````markdown
+```mermaid
 box-dot-line
 Shop *-> Warehouse : new orders
 ```
+````
 
 <figcaption><code>*-&gt;</code> puts the dot at the shop</figcaption>
 </figure>
@@ -127,12 +133,14 @@ Shop -- Warehouse
 
 <figure>
 
-```
+````markdown
+```mermaid
 box-dot-line
 Shop -- Billing
 Billing -- Bank
 Shop -- Warehouse
 ```
+````
 
 <figcaption><code>--</code> is a plain line</figcaption>
 </figure>
@@ -155,12 +163,14 @@ Shop -> Warehouse : new orders
 
 <figure>
 
-```
+````markdown
+```mermaid
 box-dot-line
 Shop -> Billing : order
 Billing <-> Bank : payment
 Shop -> Warehouse : new orders
 ```
+````
 
 <figcaption>Arrows, and the names of the data after the colon</figcaption>
 </figure>
@@ -183,12 +193,14 @@ box-dot-line
 
 <figure>
 
-```
+````markdown
+```mermaid
 box-dot-line
 1: Shop *-> Billing : order
 2: Billing *<-> Bank : payment
 3: Shop ->* Warehouse : new orders
 ```
+````
 
 <figcaption>Dots for the callers, and numbers for the order</figcaption>
 </figure>
@@ -213,10 +225,12 @@ Billing *<->> Bank : payment
 
 <figure>
 
-```
+````markdown
+```mermaid
 box-dot-line
 Billing *<->> Bank : payment
 ```
+````
 
 <figcaption><code>&lt;-&gt;&gt;</code> points the double arrow to the bank</figcaption>
 </figure>
@@ -237,10 +251,12 @@ Shop *<<-> Warehouse : stock
 
 <figure>
 
-```
+````markdown
+```mermaid
 box-dot-line
 Shop *<<-> Warehouse : stock
 ```
+````
 
 <figcaption><code>&lt;&lt;-&gt;</code> points the double arrow to the shop</figcaption>
 </figure>
@@ -273,7 +289,8 @@ Warehouse -- Supplier
 
 <figure>
 
-```
+````markdown
+```mermaid
 box-dot-line TB
 shop["Online shop"] {
   1: Cart *-> Checkout : order
@@ -283,6 +300,7 @@ shop["Online shop"] {
 4: shop ->* Reporting : sales
 Warehouse -- Supplier
 ```
+````
 
 <figcaption><code>{…}</code> puts boxes into another box, and <code>["…"]</code> shows a text instead of the name</figcaption>
 </figure>
